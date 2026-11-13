@@ -18,6 +18,15 @@ public class Game extends Application{
         GameSettings.setScreenScale(5);
         Pane screen = new Pane();
         stage.setScene(new Scene(screen, GameSettings.getScreenWidth(), GameSettings.getScreenHeight()));
+
+        // Animation test
+        SpriteSheet spriteSheet = new SpriteSheet("pixil-frame-0.png", 32, 32)
+                .define("smile", 0, 1000)
+                .define("frown", 1, 50);
+        Sprite smiley = new Sprite(spriteSheet,"frown");
+        smiley.setPosition(30, 30);
+        screen.getChildren().add(smiley);
+        smiley.loop();
         stage.setTitle("ExamGraderTheGame");
         stage.show();
     }

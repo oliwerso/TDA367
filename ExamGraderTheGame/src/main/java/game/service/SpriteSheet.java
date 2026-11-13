@@ -15,19 +15,21 @@ public class SpriteSheet {
     private final int spriteWidth, spriteHeight;
     private Map<String, SpriteAnimation> animations = new HashMap<>();
 
-    public SpriteSheet(String fileName, int spriteWidth, int spriteHeight){
-        image = new Image(getClass().getResourceAsStream("/game/sprites/" + fileName));
+    public SpriteSheet(String fileName, int spriteWidth, int spriteHeight) {
+        Image original = new Image(getClass().getResourceAsStream("/game/sprites/" + fileName));
         this.spriteWidth = spriteWidth;
         this.spriteHeight = spriteHeight;
-        image = scaleNearest(image, GameSettings.getScreenScale());
+        this.image = scaleNearest(original, GameSettings.getScreenScale());
     }
 
     private ArrayList<Rectangle2D> chopUpFrames(int row) {
         int scale = GameSettings.getScreenScale();
-        int count = (int) image.getWidth() / spriteWidth;
+        int frameW = spriteWidth * scale;
+        int frameH = spriteHeight * scale;
+        int count = (int) image.getWidth() / frameW;     // image is the SCALED sheet
         ArrayList<Rectangle2D> frames = new ArrayList<>();
         for (int i = 0; i < count; i++) {
-            frames.add(new Rectangle2D(i * spriteWidth * scale, row * scale, spriteWidth * scale, row * scale + spriteHeight * scale));
+            frames.add(new Rectangle2D(i * frameW, row * frameH, frameW, frameH));
         }
         return frames;
     }
@@ -41,7 +43,7 @@ public class SpriteSheet {
     public SpriteSheet define(String name, int row, double duration) {
         SpriteAnimation animation = new SpriteAnimation(chopUpFrames(row), duration);
         animations.put(name, animation);
-        return this;                       // lets you chain define() calls
+        return this;
     }
 
     private static Image scaleNearest(Image img, int scaleFactor) {
