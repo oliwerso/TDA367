@@ -24,6 +24,12 @@ public class SpriteAnimation {
         frames.add(frame);
     }
 
+    public void removeFrame(int index) {
+        if (index < 0 || index >= getFrameCount())
+            throw new RuntimeException("Frame index out of range");
+        frames.remove(index);
+    }
+
     public ArrayList<Rectangle2D> getFrames(){
         return frames;
     }
