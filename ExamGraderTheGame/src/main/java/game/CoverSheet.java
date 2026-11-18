@@ -6,9 +6,9 @@ public class CoverSheet{
     private boolean InvigillatorApproval;
     private boolean StudentApproval;
     private String StudentID;
-    private int Date;
+    private String Date;
 
-    public coversheet(){
+    public CoverSheet(){
 
     }
 
@@ -17,8 +17,8 @@ public class CoverSheet{
     public int getSheetsAmount() {return SheetsAmount;}
     public boolean getInvigillatorApproval() {return InvigillatorApproval;}
     public boolean getStudentApproval() {return StudentApproval;}
-    public string getStudentID(string studentID){return studentID;}
-    public int getDate() {return Date;}
+    public String getStudentID(String studentID){return studentID;}
+    public String getDate() {return Date;}
     //setters
     protected int setAnswersAmount(int answersAmount) {
         AnswersAmount = answersAmount;
@@ -34,10 +34,10 @@ public class CoverSheet{
         StudentApproval = studentApproval;
     }
 
-    protected int setStudentID(string studentID) {
+    protected int setStudentID(String studentID) {
         StudentID = studentID;
     }
 
-    protected int setDate(string date) {Date = date;}
+    protected int setDate(String date) {Date = date;}
 
 }
