@@ -7,10 +7,6 @@ private int levelNumber;
 private String examCategory;
 private int time;
 
-public Level(){
-
-}
-
 
 //getters
 public boolean getIsLocked() {return isLocked;}
