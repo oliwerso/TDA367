@@ -16,14 +16,25 @@ public class Game extends Application{
         Pane screen = new Pane();
         stage.setScene(new Scene(screen, GameSettings.getScreenWidth(), GameSettings.getScreenHeight()));
 
+        //Set up example background
+        int width = GameSettings.getScreenWidth() / GameSettings.getScreenScale();
+        int height = GameSettings.getScreenHeight() / GameSettings.getScreenScale();
+        SpriteSheet roomSheet = new SpriteSheet("room.png", width, height)
+                .define("room", 0, 100);
+
+        Sprite room = new Sprite(roomSheet, "room");
+        screen.getChildren().add(room);
+
         // Animation test
-        SpriteSheet spriteSheet = new SpriteSheet("pixil-frame-0.png", 32, 32)
+        SpriteSheet smileySheet = new SpriteSheet("pixil-frame-0.png", 32, 32)
                 .define("smile", 0, 1000)
                 .define("frown", 1, 50);
-        Sprite smiley = new Sprite(spriteSheet,"frown");
+        Sprite smiley = new Sprite(smileySheet,"frown");
         smiley.setPosition(30, 30);
         screen.getChildren().add(smiley);
         smiley.loop();
+        Draggable.enable(smiley);
+
         stage.setTitle("ExamGraderTheGame");
         stage.show();
     }
