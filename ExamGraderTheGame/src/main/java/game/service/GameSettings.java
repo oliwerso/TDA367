@@ -1,8 +1,8 @@
 package game.service;
 
 public class GameSettings {
-    private static int screenWidth = 320;
-    private static int screenHeight = 180;
+    private static int screenWidth = 480;
+    private static int screenHeight = 270;
     private static int screenScale = 1;
 
     public static int getScreenWidth() {
