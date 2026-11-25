@@ -1,5 +1,6 @@
 package game.controller;
 
+import game.service.Clickable;
 import game.view.HomeView;
 
 public class HomeController {
@@ -12,16 +13,18 @@ public class HomeController {
     }
 
     public void setUpListeners(){
-        view.getPlayButton().setOnMouseClicked(event -> playGame());
 
-
-        view.getPlayButton().setOnMouseEntered(event -> {
-            view.setPlayButtonGlow(true);
-        });
-
-        view.getPlayButton().setOnMouseExited(event -> {
-            view.setPlayButtonGlow(false);
-        });
+        Clickable.enable(view.getPlayButton(),this::playGame);
+//        view.getPlayButton().setOnMouseClicked(event -> playGame());
+//
+//
+//        view.getPlayButton().setOnMouseEntered(event -> {
+//            view.setPlayButtonGlow(true);
+//        });
+//
+//        view.getPlayButton().setOnMouseExited(event -> {
+//            view.setPlayButtonGlow(false);
+//        });
     }
 
     public void playGame(){
