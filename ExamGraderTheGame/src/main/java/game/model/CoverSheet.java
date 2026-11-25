@@ -1,12 +1,14 @@
 package game.model;
 
+import java.time.LocalDate;
+
 public class CoverSheet{
     private int answersAmount;
     private int sheetsAmount;
     private boolean invigilatorApproval;
     private boolean studentApproval;
     private String studentID;
-    private String date;
+    private LocalDate date;
 
 
     //getters
@@ -15,7 +17,7 @@ public class CoverSheet{
     public boolean getInvigilatorApproval() {return invigilatorApproval;}
     public boolean getStudentApproval() {return studentApproval;}
     public String getStudentID(String studentID){return studentID;}
-    public String getDate() {return date;}
+    public LocalDate getDate() {return date;}
 
     //setters
     protected void setAnswersAmount(int answersAmount) {
@@ -36,6 +38,6 @@ public class CoverSheet{
         this.studentID = studentID;
     }
 
-    protected void setDate(String date) {this.date = date;}
+    protected void setDate(LocalDate date) {this.date = date;}
 
 }
