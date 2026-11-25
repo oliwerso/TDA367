@@ -1,15 +1,9 @@
 package game;
 
-import game.controller.HomeController;
-import game.service.GameSettings;
-import game.service.Sprite;
-import game.service.SpriteSheet;
-import game.view.HomeView;
+import game.service.*;
 import javafx.application.Application;
-import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
-import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -17,20 +11,31 @@ import java.io.IOException;
 public class Game extends Application{
 
     @Override
-    public void start(Stage stage) {
+    public void start(Stage stage)  throws IOException, InterruptedException {
         GameSettings.setScreenScale(3);
+        Pane screen = new Pane();
+        stage.setScene(new Scene(screen, GameSettings.getScreenWidth(), GameSettings.getScreenHeight()));
 
-        HomeView homeView = new HomeView();
-        HomeController homeController = new HomeController(homeView);
+        //Set up example background
+        int width = GameSettings.getScreenWidth() / GameSettings.getScreenScale();
+        int height = GameSettings.getScreenHeight() / GameSettings.getScreenScale();
+        SpriteSheet roomSheet = new SpriteSheet("room.png", width, height)
+                .define("room", 0, 100);
 
-        stage.setScene(new Scene(
-                homeView,
-                GameSettings.getScreenWidth() * GameSettings.getScreenScale(),
-                GameSettings.getScreenHeight() * GameSettings.getScreenScale()
-        ));
+        Sprite room = new Sprite(roomSheet, "room");
+        screen.getChildren().add(room);
+
+        // Animation test
+        SpriteSheet smileySheet = new SpriteSheet("pixil-frame-0.png", 32, 32)
+                .define("smile", 0, 1000)
+                .define("frown", 1, 50);
+        Sprite smiley = new Sprite(smileySheet,"frown");
+        smiley.setPosition(30, 30);
+        screen.getChildren().add(smiley);
+        smiley.loop();
+        Draggable.enable(smiley);
 
         stage.setTitle("ExamGraderTheGame");
-        stage.setMaximized(true);
         stage.show();
     }
 
