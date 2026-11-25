@@ -16,7 +16,7 @@ public class CoverSheet{
     public int getSheetsAmount() {return sheetsAmount;}
     public boolean getInvigilatorApproval() {return invigilatorApproval;}
     public boolean getStudentApproval() {return studentApproval;}
-    public String getStudentID(String studentID){return studentID;}
+    public String getStudentID(){return studentID;}
     public LocalDate getDate() {return date;}
 
     //setters
