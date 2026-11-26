@@ -4,6 +4,7 @@ public class GameSettings {
     private static int screenWidth = 480;
     private static int screenHeight = 270;
     private static int screenScale = 1;
+    private static int screenHeightOffset = 40;
 
     public static int getScreenWidth() {
         return screenWidth;
@@ -12,6 +13,7 @@ public class GameSettings {
         return screenHeight;
     }
     public static int getScreenScale() { return screenScale; }
+    public static  int getScreenHeightOffset(){return screenHeightOffset;}
 
     public static void setScreenWidth(int width){
         if(width > 0){

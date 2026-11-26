@@ -1,6 +1,9 @@
 package game;
 
+import game.controller.LevelController;
+import game.model.LevelManager;
 import game.service.*;
+import game.view.LevelView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
@@ -14,7 +17,12 @@ public class Game extends Application{
     public void start(Stage stage)  throws IOException, InterruptedException {
         GameSettings.setScreenScale(3);
         Pane screen = new Pane();
-        stage.setScene(new Scene(screen, GameSettings.getScreenWidth(), GameSettings.getScreenHeight()));
+
+        LevelView level = new LevelView();
+        LevelManager levelManager = new LevelManager();
+        LevelController levelController = new LevelController(level, levelManager);
+
+        stage.setScene(new Scene(levelController.getView(), GameSettings.getScreenWidth(), GameSettings.getScreenHeight()));
 
         //Set up example background
         int width = GameSettings.getScreenWidth() / GameSettings.getScreenScale();
@@ -31,7 +39,7 @@ public class Game extends Application{
                 .define("frown", 1, 50);
         Sprite smiley = new Sprite(smileySheet,"frown");
         smiley.setPosition(30, 30);
-        screen.getChildren().add(smiley);
+        level.getChildren().add(smiley);
         smiley.loop();
         Draggable.enable(smiley);
 

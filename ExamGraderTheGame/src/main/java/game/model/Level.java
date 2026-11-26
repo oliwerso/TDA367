@@ -1,11 +1,22 @@
 package game.model;
 
 public class Level {
-private boolean isLocked;
-private int stars;
-private int levelNumber;
-private ExamType examCategory;
-private int time;
+    private boolean isLocked;
+    private int stars;
+    private int levelNumber;
+    private ExamType examCategory;
+    private int time;
+    private int numberOfExams;
+
+
+    public Level(int levelNumber,boolean isLocked, ExamType examCategory, int time, int numberofExams){
+        this.levelNumber = levelNumber;
+        this.isLocked = isLocked;
+        this.examCategory = examCategory;
+        this.time = time;
+        this.numberOfExams = numberofExams;
+        stars = 0;
+    }
 
 //getters
 public boolean getIsLocked() {return isLocked;}
