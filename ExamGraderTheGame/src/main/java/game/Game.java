@@ -1,6 +1,8 @@
 package game;
 
 import game.controller.HomeController;
+import game.controller.ScreenController;
+import game.model.LevelManager;
 import game.service.*;
 import game.view.HomeView;
 import javafx.application.Application;
@@ -15,32 +17,12 @@ public class Game extends Application{
     @Override
     public void start(Stage stage)  throws IOException, InterruptedException {
         GameSettings.setScreenScale(3);
-        Pane screen = new Pane();
 
-        HomeController h = new HomeController(new HomeView());
-        stage.setScene(new Scene(h.getView(), GameSettings.getScreenWidth(), GameSettings.getScreenHeight()));
+        LevelManager levelManager = new LevelManager();
 
-        //Set up example background
-        int width = GameSettings.getScreenWidth() / GameSettings.getScreenScale();
-        int height = GameSettings.getScreenHeight() / GameSettings.getScreenScale();
-        SpriteSheet roomSheet = new SpriteSheet("room.png", width, height)
-                .define("room", 0, 100);
+        ScreenController controller = new ScreenController(stage,levelManager);
+        controller.showHomeScreen();
 
-        Sprite room = new Sprite(roomSheet, "room");
-        screen.getChildren().add(room);
-
-        // Animation test
-        SpriteSheet smileySheet = new SpriteSheet("pixil-frame-0.png", 32, 32)
-                .define("smile", 0, 1000)
-                .define("frown", 1, 50);
-        Sprite smiley = new Sprite(smileySheet,"frown");
-        smiley.setPosition(30, 30);
-        screen.getChildren().add(smiley);
-        smiley.loop();
-        Draggable.enable(smiley);
-
-        stage.setTitle("ExamGraderTheGame");
-        stage.show();
     }
 
     public static void main(String[] args) {

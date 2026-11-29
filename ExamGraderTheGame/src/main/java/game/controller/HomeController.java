@@ -5,18 +5,24 @@ import game.view.HomeView;
 
 public class HomeController {
 
-    private HomeView view;
+    private final HomeView view;
+    private final ScreenNavigator screenNavigator;
 
-    public HomeController(HomeView view){
+
+    public HomeController( ScreenNavigator screenNavigator,HomeView view){
         this.view= view;
+        this.screenNavigator = screenNavigator;
+
         setUpListeners();
+
     }
 
-    public HomeView getView(){return view;}
 
     public void setUpListeners(){
 
-        Clickable.enable(view.getPlayButton(),this::playGame);
+        Clickable.enable(view.getPlayButton(),() -> screenNavigator.showLevelScreen());
+
+        //TODO: ändra action vid implementerad shop och settings sidor.
         Clickable.enable(view.getShopButton(), this::playGame);
         Clickable.enable(view.getSettings(),this:: playGame);
 

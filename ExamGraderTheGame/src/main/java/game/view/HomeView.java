@@ -12,8 +12,6 @@ public class HomeView extends Pane {
     private Sprite shopButtonSprite;
     private Sprite settingsButtonSprite;
 
-    private StaticImage background;
-
 
 
     public HomeView(){
@@ -27,7 +25,7 @@ public class HomeView extends Pane {
     public void createPlayButton(){
 
         SpriteSheet startButtonSpriteSheet = new SpriteSheet("playButton.png",88,88);
-        startButtonSpriteSheet.define("default",0,200);
+        startButtonSpriteSheet.define("default",0,0);
         playButtonSprite = new Sprite(startButtonSpriteSheet,"default");
 
         playButtonSprite.setPosition(196,160);
@@ -38,8 +36,8 @@ public class HomeView extends Pane {
         SpriteSheet shopSheet = new SpriteSheet("HomeShopButton.png",60,60);
         SpriteSheet settingSheet = new SpriteSheet("HomeSettingButton.png",60,60);
 
-        shopSheet.define("default",0,200);
-        settingSheet.define("defualt",0,200);
+        shopSheet.define("default",0,0);
+        settingSheet.define("defualt",0,0);
 
         shopButtonSprite = new Sprite(shopSheet,"default");
         settingsButtonSprite = new Sprite(settingSheet,"defualt");
@@ -56,7 +54,7 @@ public class HomeView extends Pane {
 
     public void createBackground(){
         SpriteSheet backgroundSheet = new SpriteSheet("homebackground.png",480,270);
-        backgroundSheet.define("default",0,200);
+        backgroundSheet.define("default",0,0);
 
         backgroundSprite = new Sprite(backgroundSheet,"default");
 

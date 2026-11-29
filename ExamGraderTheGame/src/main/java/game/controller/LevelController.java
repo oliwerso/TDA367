@@ -5,12 +5,16 @@ import game.service.Clickable;
 import game.view.LevelView;
 
 public class LevelController {
-    private LevelView view;
-    private LevelManager levelManager;
 
-    public LevelController(LevelView view, LevelManager levelManager){
+    private final LevelView view;
+    private final LevelManager levelManager;
+
+    private final ScreenNavigator screenNavigator;
+
+    public LevelController(ScreenNavigator screenNavigator,LevelView view, LevelManager levelManager){
         this.view = view;
         this.levelManager = levelManager;
+        this.screenNavigator = screenNavigator;
         setUpListners();
     }
 
@@ -22,9 +26,7 @@ public class LevelController {
         }
     }
 
-    public LevelView getView(){
-        return view;
-    }
+
 
 
 
