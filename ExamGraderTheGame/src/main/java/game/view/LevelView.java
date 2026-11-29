@@ -8,6 +8,7 @@ import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.control.ScrollPane;
 
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,6 +37,8 @@ public class LevelView extends Pane {
         enableHorizontalScrolling();
 
         getChildren().add(scrollPane);
+
+        creatArrows();
 
     }
 
@@ -106,6 +109,48 @@ public class LevelView extends Pane {
 
             event.consume();
         });
+    }
+ 
+    private void creatArrows() {
+       SpriteSheet arrowSheet = new SpriteSheet("arrow.jpg", 612 , 612);
+
+       arrowSheet.define("default", 0, 200);
+
+       
+        Sprite leftArrow = new Sprite(arrowSheet, "default");
+        Sprite rightArrow = new Sprite(arrowSheet, "default");
+
+        int scale = GameSettings.getScreenScale();
+
+        // Storlek
+        leftArrow.setFitWidth(40 * scale);
+        leftArrow.setFitHeight(40 * scale);
+
+        rightArrow.setFitWidth(40 * scale);
+        rightArrow.setFitHeight(40 * scale);
+
+        // Rotation
+        leftArrow.setRotate(90);
+        rightArrow.setRotate(-90);
+        
+        // Position
+        leftArrow.setPosition(10, 115);
+        rightArrow.setPosition(430, 115);
+
+        // Scrolling
+        leftArrow.setOnMouseClicked( event -> { 
+            scrollPane.setHvalue(
+                Math.max(0, scrollPane.getHvalue() - 0.1)
+                );
+        });
+
+        rightArrow.setOnMouseClicked( event -> { 
+            scrollPane.setHvalue(
+                Math.min(1, scrollPane.getHvalue() + 0.1)
+                );
+        });     
+
+        getChildren().addAll(leftArrow, rightArrow);
     }
 
 }
