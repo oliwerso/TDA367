@@ -54,7 +54,7 @@ public class SpriteSheet {
         return this;
     }
 
-    private static Image scaleNearest(Image img, int scaleFactor) {
+    public static Image scaleNearest(Image img, int scaleFactor) {
         int w = (int) img.getWidth();
         int h = (int) img.getHeight();
         WritableImage out = new WritableImage(w * scaleFactor, h * scaleFactor);
