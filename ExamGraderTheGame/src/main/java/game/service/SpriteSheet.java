@@ -39,7 +39,7 @@ public class SpriteSheet {
 
     public Image getOutlinedImage(Color color) {
         return outlined.computeIfAbsent(color, c ->
-                scaleNearest(outlineInPlace(original, c), GameSettings.getScreenScale()));
+                scaleNearest(createOutline(original, c), GameSettings.getScreenScale()));
     }
 
     public Image getImage() {
@@ -66,7 +66,11 @@ public class SpriteSheet {
         return out;
     }
 
-    public static Image outlineInPlace(Image img, Color color) {
+    public static Image createOutline(Image img, Color color) {
+        /*
+        Create an outline for the specified image by checking every pixel
+        and adding an "extra" pixel besides it, in chosen color.
+         */
         int w = (int) img.getWidth();
         int h = (int) img.getHeight();
         PixelReader reader = img.getPixelReader();
@@ -91,11 +95,17 @@ public class SpriteSheet {
     }
 
     private static boolean isOpaque(PixelReader r, int x, int y, int w, int h) {
+        /*
+        Checks if pixels are opaque
+         */
         if (x < 0 || y < 0 || x >= w || y >= h) return false;
-        return (r.getArgb(x, y) >>> 24) != 0;
+        return (r.getArgb(x, y) >>> 24) != 0; // ">>> 24" shifts it right to see if alpha channel is 0
     }
 
     private static int toArgb(Color c) {
+        /*
+        This method shifts each value and converts from a double to int
+         */
         return ((int) Math.round(c.getOpacity() * 255) << 24)
                 | ((int) Math.round(c.getRed()     * 255) << 16)
                 | ((int) Math.round(c.getGreen()   * 255) << 8)
