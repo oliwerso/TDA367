@@ -3,17 +3,13 @@ package game.view;
 import game.service.Sprite;
 import game.service.SpriteSheet;
 import game.service.StaticImage;
-import javafx.scene.effect.DropShadow;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
 
 public class HomeView extends Pane {
 
-    //private StaticImage playButton;
+    private Sprite backgroundSprite;
     private Sprite playButtonSprite;
-    private Sprite levelButtonSprite;
+    private Sprite shopButtonSprite;
     private Sprite settingsButtonSprite;
 
     private StaticImage background;
@@ -22,6 +18,7 @@ public class HomeView extends Pane {
 
     public HomeView(){
         createBackground();
+        createSettingAndShopButton();
         createPlayButton();
 
 
@@ -33,47 +30,45 @@ public class HomeView extends Pane {
         startButtonSpriteSheet.define("default",0,200);
         playButtonSprite = new Sprite(startButtonSpriteSheet,"default");
 
-        playButtonSprite.setPosition(196,130);
-
-
-//        playButton = new StaticImage("/game/sprites/playButton.png");
-//
-//        playButton.setPosition(196,130);
+        playButtonSprite.setPosition(196,160);
 
         getChildren().add(playButtonSprite);
     }
+    public void createSettingAndShopButton(){
+        SpriteSheet shopSheet = new SpriteSheet("HomeShopButton.png",60,60);
+        SpriteSheet settingSheet = new SpriteSheet("HomeSettingButton.png",60,60);
+
+        shopSheet.define("default",0,200);
+        settingSheet.define("defualt",0,200);
+
+        shopButtonSprite = new Sprite(shopSheet,"default");
+        settingsButtonSprite = new Sprite(settingSheet,"defualt");
+
+        shopButtonSprite.setPosition(300,170);
+        settingsButtonSprite.setPosition(120,170);
+
+
+        getChildren().add(shopButtonSprite);
+        getChildren().add(settingsButtonSprite);
+
+
+    }
 
     public void createBackground(){
+        SpriteSheet backgroundSheet = new SpriteSheet("homebackground.png",480,270);
+        backgroundSheet.define("default",0,200);
 
-        background = new StaticImage("/game/scene/homebackground.png");
+        backgroundSprite = new Sprite(backgroundSheet,"default");
 
-       background.setPosition(0,0);
+        backgroundSprite.setPosition(0,0);
 
-        getChildren().add(background);
+        getChildren().add(backgroundSprite);
     }
 
-    public Sprite getPlayButton(){
-        return playButtonSprite;
-    }
+    public Sprite getPlayButton(){return playButtonSprite;}
 
-    public Sprite getLevelButtonSprite() {
-        return levelButtonSprite;
-    }
+    public Sprite getShopButton() {return shopButtonSprite;}
 
-    public Sprite getSettingsButtonSprite() {
-        return settingsButtonSprite;
-    }
-    
-    //    public void setPlayButtonGlow(boolean enabled) {
-//        if (enabled) {
-//            DropShadow glow = new DropShadow();
-//            glow.setColor(Color.YELLOW);
-//            glow.setRadius(20);
-//            glow.setSpread(0.4);
-//
-//            playButton.setEffect(glow);
-//        } else {
-//            playButton.setEffect(null);
-//        }
-//    }
+    public Sprite getSettings() {return settingsButtonSprite;}
+
 }

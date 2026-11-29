@@ -1,6 +1,8 @@
 package game;
 
+import game.controller.HomeController;
 import game.service.*;
+import game.view.HomeView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
@@ -14,7 +16,9 @@ public class Game extends Application{
     public void start(Stage stage)  throws IOException, InterruptedException {
         GameSettings.setScreenScale(3);
         Pane screen = new Pane();
-        stage.setScene(new Scene(screen, GameSettings.getScreenWidth(), GameSettings.getScreenHeight()));
+
+        HomeController h = new HomeController(new HomeView());
+        stage.setScene(new Scene(h.getView(), GameSettings.getScreenWidth(), GameSettings.getScreenHeight()));
 
         //Set up example background
         int width = GameSettings.getScreenWidth() / GameSettings.getScreenScale();

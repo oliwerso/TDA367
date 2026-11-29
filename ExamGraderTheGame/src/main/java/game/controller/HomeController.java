@@ -12,19 +12,14 @@ public class HomeController {
         setUpListeners();
     }
 
+    public HomeView getView(){return view;}
+
     public void setUpListeners(){
 
         Clickable.enable(view.getPlayButton(),this::playGame);
-//        view.getPlayButton().setOnMouseClicked(event -> playGame());
-//
-//
-//        view.getPlayButton().setOnMouseEntered(event -> {
-//            view.setPlayButtonGlow(true);
-//        });
-//
-//        view.getPlayButton().setOnMouseExited(event -> {
-//            view.setPlayButtonGlow(false);
-//        });
+        Clickable.enable(view.getShopButton(), this::playGame);
+        Clickable.enable(view.getSettings(),this:: playGame);
+
     }
 
     public void playGame(){
