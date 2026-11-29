@@ -6,7 +6,6 @@ import game.model.Generator.NameGenerator;
 import game.model.Student;
 
 public class StudentFactory {
-    Student student;
     private final NameGenerator nameGenerator;
     private final IDGenerator idGenerator;
 
@@ -14,6 +13,7 @@ public class StudentFactory {
         this.idGenerator = new IDGenerator();
         this.nameGenerator = new NameGenerator();
     }
+
     public Student createStudent(){
         String name = nameGenerator.GenerateName();
         String id = idGenerator.generateID();
