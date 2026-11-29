@@ -4,10 +4,8 @@ import game.service.Clickable;
 import game.view.HomeView;
 
 public class HomeController {
-
     private final HomeView view;
     private final ScreenNavigator screenNavigator;
-
 
     public HomeController( ScreenNavigator screenNavigator,HomeView view){
         this.view= view;
@@ -16,8 +14,6 @@ public class HomeController {
         setUpListeners();
 
     }
-
-
     public void setUpListeners(){
 
         Clickable.enable(view.getPlayButton(),() -> screenNavigator.showLevelScreen());
@@ -27,7 +23,6 @@ public class HomeController {
         Clickable.enable(view.getSettings(),this:: playGame);
 
     }
-
     public void playGame(){
         System.out.println("play GAme!!!!");
     }

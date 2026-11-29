@@ -2,7 +2,6 @@ package game.view;
 
 import game.service.Sprite;
 import game.service.SpriteSheet;
-import game.service.StaticImage;
 import javafx.scene.layout.Pane;
 
 public class HomeView extends Pane {

@@ -5,10 +5,8 @@ import game.service.Clickable;
 import game.view.LevelView;
 
 public class LevelController {
-
     private final LevelView view;
     private final LevelManager levelManager;
-
     private final ScreenNavigator screenNavigator;
 
     public LevelController(ScreenNavigator screenNavigator,LevelView view, LevelManager levelManager){
@@ -17,7 +15,6 @@ public class LevelController {
         this.screenNavigator = screenNavigator;
         setUpListners();
     }
-
     private void setUpListners(){
         // level cirkel
         for (int i = 0; i<9; i++) {
@@ -25,12 +22,4 @@ public class LevelController {
             Clickable.enable(view.getLevelCircle(i), () -> levelManager.tryStartLevel(levelNum));
         }
     }
-
-
-
-
-
-
-
-
 }
