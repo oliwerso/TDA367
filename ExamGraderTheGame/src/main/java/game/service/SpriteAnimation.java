@@ -8,10 +8,6 @@ public class SpriteAnimation {
     private ArrayList<Rectangle2D> frames = new ArrayList<>();
     private double duration;
 
-    public SpriteAnimation (double duration) {
-        this.duration = duration;
-    }
-
     public SpriteAnimation (ArrayList<Rectangle2D> frames, double duration) {
         this.frames = frames;
         this.duration = duration;
