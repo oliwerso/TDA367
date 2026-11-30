@@ -4,6 +4,7 @@ import javafx.animation.Animation;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.image.ImageView;
+import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
 public class Sprite extends ImageView {
@@ -17,6 +18,10 @@ public class Sprite extends ImageView {
         this.spriteSheet = spriteSheet;
         setCurrentAnimation(startAnimation);
         setViewport(spriteSheet.getAnimation(currentAnimation).getFrame(0));
+    }
+
+    public void setOutline(Color color) {
+        setImage(color == null ? spriteSheet.getImage() : spriteSheet.getOutlinedImage(color));
     }
 
     public void setPosition(double x, double y){
