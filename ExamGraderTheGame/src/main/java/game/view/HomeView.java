@@ -12,8 +12,10 @@ public class HomeView extends Pane {
 
     public HomeView(){
         createBackground();
-        createSettingAndShopButton();
+        createSettingButton();
         createPlayButton();
+        createShopButton();
+
     }
 
     public void createPlayButton(){
@@ -25,7 +27,7 @@ public class HomeView extends Pane {
 
         getChildren().add(playButtonSprite);
     }
-    public void createSettingAndShopButton(){
+    public void createSettingButton(){
         SpriteSheet settingSheet = new SpriteSheet("HomeSettingButton.png",60,60);
 
         settingSheet.define("defualt",0,0);
