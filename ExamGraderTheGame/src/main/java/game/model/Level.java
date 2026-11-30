@@ -4,7 +4,6 @@ public class Level {
     private boolean isLocked;
     private int stars = 0;
     private int levelNumber;
-    private ExamType examCategory;
     private int time;
     private int numberOfExams;
 
@@ -20,7 +19,6 @@ public class Level {
     public boolean getIsLocked() {return isLocked;}
     public int getStars() {return stars;}
     public int getLevelNumber() {return levelNumber;}
-    public ExamType setExamCategory() {return examCategory;}
     public int getTime() {return time;}
     public int getNumberOfExams() {
         return numberOfExams;
