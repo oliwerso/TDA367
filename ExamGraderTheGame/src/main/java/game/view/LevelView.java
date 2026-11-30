@@ -7,7 +7,9 @@ import javafx.application.Platform;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.control.ScrollPane;
-
+import javafx.animation.Timeline;
+import javafx.animation.KeyFrame;
+import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -110,11 +112,12 @@ public class LevelView extends Pane {
             event.consume();
         });
     }
- 
+    private  Timeline holdScroll;
+
     private void creatArrows() {
        SpriteSheet arrowSheet = new SpriteSheet("arrow.jpg", 612 , 612);
 
-       arrowSheet.define("default", 0, 200);
+       arrowSheet.define("default", 0, 100);
 
        
         Sprite leftArrow = new Sprite(arrowSheet, "default");
@@ -138,19 +141,75 @@ public class LevelView extends Pane {
         rightArrow.setPosition(430, 115);
 
         // Scrolling
-        leftArrow.setOnMouseClicked( event -> { 
-            scrollPane.setHvalue(
-                Math.max(0, scrollPane.getHvalue() - 0.1)
-                );
-        });
+        leftArrow.setOnMousePressed( event -> {
+            startScrolling(-1);
 
-        rightArrow.setOnMouseClicked( event -> { 
-            scrollPane.setHvalue(
-                Math.min(1, scrollPane.getHvalue() + 0.1)
-                );
-        });     
+        } );
+        leftArrow.setOnMouseReleased( event -> {
+            stopScrolling();
 
+        } );
+        rightArrow.setOnMousePressed( event -> {
+            startScrolling(1);
+
+        } );
+        rightArrow.setOnMouseReleased( event -> {
+            stopScrolling();
+
+        } );        
         getChildren().addAll(leftArrow, rightArrow);
     }
 
+    private   void scrollPixels(double pixels) {
+
+        double scrollWith = 
+            levelContent.getLayoutBounds().getWidth() 
+                -  scrollPane.getViewportBounds().getWidth();
+        
+        if (scrollWith <= 0 ) {
+        return ;
+        } 
+
+        double newValue = 
+            scrollPane.getHvalue() + pixels / scrollWith;
+        
+
+        scrollPane.setHvalue(
+                Math.max(0, Math.min(1, newValue))
+        );
+
+        //scrollPixels(1); // Scrolla Vänster
+        //scrollPixels(-1); // Scrolla Höger
+        //scrollPixels(3); // Scroll 3x år vänster
+     }
+
+    
+
+    // Funktion som styr hålla inne
+    private void startScrolling(double direction) {
+
+        stopScrolling();
+
+        // Flytta en pixle direkt
+        scrollPixels(direction);
+
+        // Fortästta flytta när knappen hålls in
+        holdScroll = new Timeline( new KeyFrame(Duration.millis(16), event -> {
+            scrollPixels(direction * 3);
+        }));
+
+        holdScroll.setDelay(Duration.millis(200));
+        holdScroll.setCycleCount(Timeline.INDEFINITE);
+        holdScroll.play();
+    }  
+
+    private void stopScrolling() {
+        
+        if (holdScroll != null) {
+            holdScroll.stop();
+        }
+    } 
 }
+    
+    
+
