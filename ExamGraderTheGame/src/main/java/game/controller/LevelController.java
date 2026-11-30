@@ -1,0 +1,26 @@
+package game.controller;
+
+import game.model.LevelManager;
+import game.service.Clickable;
+import game.view.LevelView;
+import javafx.scene.paint.Color;
+
+public class LevelController {
+    private final LevelView view;
+    private final LevelManager levelManager;
+    private final ScreenNavigator screenNavigator;
+
+    public LevelController(ScreenNavigator screenNavigator,LevelView view, LevelManager levelManager){
+        this.view = view;
+        this.levelManager = levelManager;
+        this.screenNavigator = screenNavigator;
+        setUpListners();
+    }
+    private void setUpListners(){
+        // level cirkel
+        for (int i = 0; i<9; i++) {
+            int levelNum= i+1;
+            Clickable.enable(view.getLevelCircle(i), () -> levelManager.tryStartLevel(levelNum), Color.WHITE);
+        }
+    }
+}

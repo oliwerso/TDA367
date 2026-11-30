@@ -1,6 +1,10 @@
 package game;
 
+import game.controller.HomeController;
+import game.controller.ScreenController;
+import game.model.LevelManager;
 import game.service.*;
+import game.view.HomeView;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
@@ -12,29 +16,12 @@ public class Game extends Application{
     @Override
     public void start(Stage stage){
         GameSettings.setScreenScale(3);
-        Pane screen = new Pane();
-        stage.setScene(new Scene(screen, GameSettings.getScreenWidth(), GameSettings.getScreenHeight()));
 
-        //Set up example background
-        int width = GameSettings.getScreenWidth() / GameSettings.getScreenScale();
-        int height = GameSettings.getScreenHeight() / GameSettings.getScreenScale();
-        SpriteSheet roomSheet = new SpriteSheet("room.png", width, height)
-                .define("room", 0, 100);
+        LevelManager levelManager = new LevelManager();
 
-        Sprite room = new Sprite(roomSheet, "room");
-        screen.getChildren().add(room);
+        ScreenController controller = new ScreenController(stage,levelManager);
+        controller.showHomeScreen();
 
-        // Animation test
-        SpriteSheet smileySheet = new SpriteSheet("pixilart-sprite.png", 34, 34)
-                .define("smile", 0, 100);
-        Sprite smiley = new Sprite(smileySheet,"smile");
-        smiley.setPosition(30, 30);
-        screen.getChildren().add(smiley);
-        smiley.loop();
-        Draggable.enable(smiley, Color.WHITE);
-
-        stage.setTitle("ExamGraderTheGame");
-        stage.show();
     }
 
     public static void main(String[] args) {
