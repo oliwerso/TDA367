@@ -52,6 +52,12 @@ public class SpriteSheet {
 
     public SpriteAnimation getAnimation(String name) { return animations.get(name); }
 
+    public SpriteSheet define(String name, int row) {
+        SpriteAnimation animation = new SpriteAnimation(chopUpFrames(row), 0);
+        animations.put(name, animation);
+        return this;
+    }
+
     public SpriteSheet define(String name, int row, double duration) {
         SpriteAnimation animation = new SpriteAnimation(chopUpFrames(row), duration);
         animations.put(name, animation);

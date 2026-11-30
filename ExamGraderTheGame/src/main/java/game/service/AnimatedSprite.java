@@ -21,10 +21,12 @@ public class AnimatedSprite extends Sprite {
         setViewport(spriteSheet.getAnimation(currentAnimation).getFrame(i));
     }
 
-    public void setCurrentAnimation(String currentAnimation) {
-        this.currentAnimation = currentAnimation;
+    public void setCurrentAnimation(String name) {
+        stop();
+        this.currentAnimation = name;
+        this.currentFrame = 0;
+        setViewport(spriteSheet.getAnimation(name).getFrame(0));
     }
-
     public void loop() {
         play(Animation.INDEFINITE);
     }
@@ -36,9 +38,12 @@ public class AnimatedSprite extends Sprite {
     public void play(int cycles) {
         stop();
         SpriteAnimation ani = spriteSheet.getAnimation(currentAnimation);
+        if (ani.isStatic()) return;
+
         timeline = new Timeline(new KeyFrame(Duration.millis(ani.getDuration()),
                 e -> setFrame((currentFrame + 1) % ani.getFrameCount())));
-        timeline.setCycleCount(cycles == Animation.INDEFINITE ? cycles : ani.getFrameCount() * cycles);
+        timeline.setCycleCount(cycles == Animation.INDEFINITE
+                ? cycles : (ani.getFrameCount() - 1) * cycles);
         timeline.play();
     }
 

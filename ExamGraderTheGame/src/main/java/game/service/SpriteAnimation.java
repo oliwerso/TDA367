@@ -44,4 +44,8 @@ public class SpriteAnimation {
             throw new IndexOutOfBoundsException();
         return frames.get(i);
     }
+
+    public boolean isStatic() {
+        return (duration == 0 || frames.size() <= 1);
+    }
 }
