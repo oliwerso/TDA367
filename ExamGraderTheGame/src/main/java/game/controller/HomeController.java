@@ -12,16 +12,13 @@ public class HomeController {
         this.screenNavigator = screenNavigator;
 
         setUpListeners();
-
     }
     public void setUpListeners(){
-
         Clickable.enable(view.getPlayButton(),() -> screenNavigator.showLevelScreen());
 
         //TODO: ändra action vid implementerad shop och settings sidor.
         Clickable.enable(view.getShopButton(), this::playGame);
         Clickable.enable(view.getSettings(),this:: playGame);
-
     }
     public void playGame(){
         System.out.println("play GAme!!!!");

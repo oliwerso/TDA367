@@ -64,9 +64,6 @@ public class LevelManager {
         }
     }
 
-
-
-
     private  void createGameLevel(int levelNumber){
         if (0<=levelNumber && amountOfLevels > levelNumber){
             // TODO: Färdigställ när vi har cheaklist implementerad och examfactory klar.
@@ -74,8 +71,5 @@ public class LevelManager {
         }
 
         else throw new IllegalArgumentException("invalid levelNumber: " + levelNumber);
-
     }
-
-
 }

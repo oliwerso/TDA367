@@ -12,10 +12,7 @@ public class ScreenController implements ScreenNavigator{
 
     private final Stage stage;
     private final Scene scene;
-
     private LevelManager levelManager;
-
-
 
     public ScreenController(Stage stage, LevelManager levelManager){
         this.stage = stage;
@@ -24,8 +21,6 @@ public class ScreenController implements ScreenNavigator{
         this.stage.setTitle("ExamGraderTheGame");
         this.stage.setScene(scene);
         this.stage.show();
-
-
     }
 
     public void showHomeScreen(){
@@ -33,7 +28,6 @@ public class ScreenController implements ScreenNavigator{
         HomeController homeController = new HomeController(this,view);
 
         scene.setRoot(view);
-
     }
 
     public void showLevelScreen(){
@@ -41,7 +35,6 @@ public class ScreenController implements ScreenNavigator{
         LevelController levelController = new LevelController(this, view, levelManager);
 
         scene.setRoot(view);
-
     }
 
 }
