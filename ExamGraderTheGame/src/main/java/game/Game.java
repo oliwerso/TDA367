@@ -4,14 +4,13 @@ import game.service.*;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-
-import java.io.IOException;
 
 public class Game extends Application{
 
     @Override
-    public void start(Stage stage)  throws IOException, InterruptedException {
+    public void start(Stage stage){
         GameSettings.setScreenScale(3);
         Pane screen = new Pane();
         stage.setScene(new Scene(screen, GameSettings.getScreenWidth(), GameSettings.getScreenHeight()));
@@ -26,14 +25,13 @@ public class Game extends Application{
         screen.getChildren().add(room);
 
         // Animation test
-        SpriteSheet smileySheet = new SpriteSheet("pixil-frame-0.png", 32, 32)
-                .define("smile", 0, 1000)
-                .define("frown", 1, 50);
-        Sprite smiley = new Sprite(smileySheet,"frown");
+        SpriteSheet smileySheet = new SpriteSheet("pixilart-sprite.png", 34, 34)
+                .define("smile", 0, 100);
+        Sprite smiley = new Sprite(smileySheet,"smile");
         smiley.setPosition(30, 30);
         screen.getChildren().add(smiley);
         smiley.loop();
-        Draggable.enable(smiley);
+        Draggable.enable(smiley, Color.WHITE);
 
         stage.setTitle("ExamGraderTheGame");
         stage.show();
