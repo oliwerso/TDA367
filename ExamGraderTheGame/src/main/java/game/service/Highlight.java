@@ -4,6 +4,8 @@ import javafx.scene.Cursor;
 import javafx.scene.paint.Color;
 
 public final class Highlight {
+    private Highlight(){}
+
     public static void enableHighlight(Sprite sprite, Color outline){
         sprite.setOnMouseEntered(e -> {
             sprite.setOutline(outline);

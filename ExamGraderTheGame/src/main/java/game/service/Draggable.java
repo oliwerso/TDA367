@@ -3,6 +3,8 @@ package game.service;
 import javafx.scene.paint.Color;
 
 public final class Draggable{
+    private Draggable(){}
+
     public static void enable(Sprite sprite) {
         enable(sprite, null);
     }

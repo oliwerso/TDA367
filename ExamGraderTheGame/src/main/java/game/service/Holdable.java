@@ -2,7 +2,9 @@ package game.service;
 
 import javafx.scene.paint.Color;
 
-public class Holdable {
+public final class Holdable {
+    private Holdable(){}
+
     public static void enable(Sprite sprite, Runnable startAction, Runnable stopAction) {
         enable(sprite, startAction, stopAction, null);
     }

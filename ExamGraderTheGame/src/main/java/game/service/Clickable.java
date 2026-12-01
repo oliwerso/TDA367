@@ -3,6 +3,8 @@ package game.service;
 import javafx.scene.paint.Color;
 
 public final class Clickable {
+    private Clickable(){}
+
     public static void enable(Sprite sprite, Runnable action) {
         enable(sprite, action, null);
     }
