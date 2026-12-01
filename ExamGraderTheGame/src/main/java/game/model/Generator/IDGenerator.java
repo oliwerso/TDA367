@@ -31,4 +31,6 @@ public class IDGenerator {
     public static String generateID(String ExamCategory){
        return ExamCategory + "-" + generateints() + "-" + generatechars();
     }
+
+
 }
