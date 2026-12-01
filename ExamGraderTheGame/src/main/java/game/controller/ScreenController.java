@@ -1,12 +1,17 @@
 package game.controller;
 
-import game.model.LevelManager;
+import game.model.*;
 import game.service.GameSettings;
+import game.view.ExamView;
+import game.view.GameView;
 import game.view.HomeView;
 import game.view.LevelView;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ScreenController implements ScreenNavigator{
 
@@ -34,6 +39,23 @@ public class ScreenController implements ScreenNavigator{
         LevelView view = new LevelView();
         LevelController levelController = new LevelController(this, view, levelManager);
 
+        scene.setRoot(view);
+    }
+
+    public void showGameScreen(){
+        // TODO flytta senare. endast för test.
+        CoverSheet coverSheet = new CoverSheet(3,3,true,true,"6tsywg1kk");
+        List<AnswerSheet> answers = new ArrayList<>();
+        for(int i = 1; i<4;i++) {
+            AnswerSheet answerSheet = new AnswerSheet("6tsywg1kk", "4", i, i);
+            answers.add(answerSheet);
+        }
+        Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING, ExamType.MATH);
+
+        ExamView examView = new ExamView(exam);
+        GameView view = new GameView(examView);
+        ExamController examC = new ExamController(exam,examView);
+        GameController controller = new GameController(this, view);
         scene.setRoot(view);
     }
 

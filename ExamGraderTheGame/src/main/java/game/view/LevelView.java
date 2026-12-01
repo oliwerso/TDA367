@@ -17,10 +17,12 @@ public class LevelView extends Pane {
     private Pane levelContent;
 
 
+
     public LevelView() {
         levelContent = new Pane();
         scrollPane = new ScrollPane(levelContent);
         levelCirkelSprites = new ArrayList<>();
+
 
         createLevelContent();
 
