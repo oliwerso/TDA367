@@ -18,24 +18,24 @@ public class CoverSheet{
     public String getDate() {return date;}
 
     //setters
-    protected void setAnswersAmount(int answersAmount) {
+    public void setAnswersAmount(int answersAmount) {
         this.answersAmount = answersAmount;
     }
-    protected void setSheetsAmount(int sheetsAmount) {
+    public void setSheetsAmount(int sheetsAmount) {
          this.sheetsAmount = sheetsAmount;
     }
-    protected void setInvigilatorApproval(boolean invigilatorApproval) {
+    public void setInvigilatorApproval(boolean invigilatorApproval) {
         this.invigilatorApproval = invigilatorApproval;
     }
 
-    protected void setStudentApproval(boolean studentApproval){
+    public void setStudentApproval(boolean studentApproval){
         this.studentApproval = studentApproval;
     }
 
-    protected void setStudentID(String studentID) {
+    public void setStudentID(String studentID) {
         this.studentID = studentID;
     }
 
-    protected void setDate(String date) {this.date = date;}
+    public void setDate(String date) {this.date = date;}
 
 }
