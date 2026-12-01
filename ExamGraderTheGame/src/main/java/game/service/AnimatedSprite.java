@@ -43,7 +43,8 @@ public class AnimatedSprite extends Sprite {
         timeline = new Timeline(new KeyFrame(Duration.millis(ani.getDuration()),
                 e -> setFrame((currentFrame + 1) % ani.getFrameCount())));
         timeline.setCycleCount(cycles == Animation.INDEFINITE
-                ? cycles : (ani.getFrameCount() - 1) * cycles);
+                ? cycles : ani.getFrameCount() * cycles);
+        timeline.setOnFinished(e -> setFrame(0));
         timeline.play();
     }
 
