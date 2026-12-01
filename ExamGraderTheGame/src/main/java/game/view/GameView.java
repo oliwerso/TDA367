@@ -33,10 +33,16 @@ public class GameView extends Pane {
 
         getChildren().add(examSprite);
 
+
     }
     public void createExamView(){
         getChildren().add(examView);
 
     }
+    public void closeExamView(){
+        getChildren().remove(examView);
+    }
+    public ExamView getExamView(){return examView;}
+
     public Sprite getExamSprite(){return examSprite;}
 }

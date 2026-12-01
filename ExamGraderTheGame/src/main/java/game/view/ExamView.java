@@ -14,19 +14,20 @@ public class ExamView extends Pane {
     private List<Sprite> pages = new ArrayList<>();
     private Sprite turnPageForwardSprite;
     private Sprite turnPageBackwardSprite;
-
+    private Sprite backgroundSprite;
 
     public ExamView(Exam exam){
         this.exam = exam;
         createBackground();
-        //createCoverSheet(this.exam.getCoverSheet());
+        createCoverSheet(this.exam.getCoverSheet());
         createAnswerSheets(this.exam.getAnswerSheets());
+        showPage(0);
         createTurnPageForwardArrow();
     }
 
     private void createBackground(){
         SpriteSheet backgroundSheet = new SpriteSheet("gameExamViewBackground.png",480,350);
-        Sprite backgroundSprite = new Sprite(backgroundSheet);
+        backgroundSprite = new Sprite(backgroundSheet);
 
         backgroundSprite.setPosition(0,-GameSettings.getScreenHeightOffset());
 
@@ -34,8 +35,15 @@ public class ExamView extends Pane {
     }
 
     private void createCoverSheet(CoverSheet coverSheet){
+        SpriteSheet coverSheetSheet = new SpriteSheet("gameExamCoverSheet.png",230,250);
+        coverSheetSheet.define("turnPage",0,100);
 
+        AnimatedSprite cover = new AnimatedSprite(coverSheetSheet,"turnPage");
+        cover.setPosition(180,40-GameSettings.getScreenHeightOffset());
 
+        // TODO fyll i pappret utifrån givet argument
+
+        pages.add(cover);
     }
     private void createAnswerSheets(List<AnswerSheet> answers){
         SpriteSheet answersSheet = new SpriteSheet("gameExamSpriteSheet.png",230,250);
@@ -43,22 +51,25 @@ public class ExamView extends Pane {
 
         for (int i = 0; i< answers.size(); i++){
             AnimatedSprite paper = new AnimatedSprite(answersSheet,"turnPage");
-            //Clickable.enable(paper, () -> paper.play(1));
-            paper.setPosition(0,0);
+            paper.setPosition(180,40-GameSettings.getScreenHeightOffset());
             pages.add(paper);
         }
+
+        //TODO lägg in svars texter på alla sidor
+
         getChildren().addAll(pages); // Ordning på dessa?? kanske kan bli fel.
+
     }
 
     private void createTurnPageForwardArrow(){
         SpriteSheet turnPageArrowSheet = new SpriteSheet("turnPageArrow.png",24,24);
         turnPageForwardSprite = new Sprite(turnPageArrowSheet);
 
-        turnPageForwardSprite.setPosition(50,50);
+        turnPageForwardSprite.setPosition(380,220);
         getChildren().add(turnPageForwardSprite);
     }
     public void turnPageForward(int currentPage, Runnable onFinished) {
-        AnimatedSprite page = (AnimatedSprite) pages.get(currentPage);
+        AnimatedSprite page = (AnimatedSprite) pages.get(currentPage); // inte bra kod, om det hamnar vanliga sprites i listan vilket det kan... -- error
         Sprite nextPage = pages.get(currentPage + 1);
 
         nextPage.setVisible(true);
@@ -66,6 +77,7 @@ public class ExamView extends Pane {
 
         page.play(1, () -> {
             page.setVisible(false);
+            turnPageForwardSprite.toFront();
             onFinished.run();
         });
     }
@@ -79,11 +91,14 @@ public class ExamView extends Pane {
         }
     }
 
+
+
     public int getExamPageCount(){
         return pages.size();
     }
 
     public Sprite getTurnPageForwardSprite(){return turnPageForwardSprite;}
+    public Sprite getBackgroundSprite(){return backgroundSprite;}
 
     public Sprite getTurnPageBackwardSprite() {
         return turnPageBackwardSprite;

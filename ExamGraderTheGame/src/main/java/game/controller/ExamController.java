@@ -15,35 +15,30 @@ public class ExamController {
         this.exam = exam;
         this.view = view;
 
-        setUpArrowListener();
+        setUpListener();
     }
 
-    private void setUpArrowListener() {
-        Clickable.enable(view.getTurnPageForwardSprite(),
-                this::turnPageForward, Color.WHITE);
+    private void setUpListener() {
+        Clickable.enable(view.getTurnPageForwardSprite(), this::turnPageForward, Color.WHITE);
     }
-
-
 
     private void turnPageForward() {
-        if (isTurningPage || currentPaper >= view.getExamPageCount() - 1) {
+        if (isTurningPage) {
             return;
         }
-
         isTurningPage = true;
+
+        if (currentPaper == view.getExamPageCount() - 1) {
+            view.showPage(0);
+            currentPaper = 0;
+            isTurningPage = false;
+            return;
+        }
 
         view.turnPageForward(currentPaper, () -> {
             currentPaper++;
             isTurningPage = false;
             view.showPage(currentPaper);
         });
-    }
-
-    private void turnPageBackward() {
-        if (currentPaper > 0) {
-            view.turnPageBackward(currentPaper);
-            currentPaper--;
-            view.showPage(currentPaper);
-        }
     }
 }
