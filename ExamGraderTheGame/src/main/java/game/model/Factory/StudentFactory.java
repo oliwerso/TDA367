@@ -14,14 +14,9 @@ public class StudentFactory {
         this.nameGenerator = new NameGenerator();
     }
 
-    public Student createStudent(){
+    public Student createStudent(String ExamCategory){
         String name = nameGenerator.GenerateName();
-        String id = idGenerator.generateID();
+        String id = idGenerator.generateID(ExamCategory);
         return new Student(name, id);
     }
-
-
-
-
-
 }

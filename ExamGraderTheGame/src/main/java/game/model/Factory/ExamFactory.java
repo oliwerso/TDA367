@@ -1,19 +1,29 @@
 package game.model.Factory;
 
-import game.model.CoverSheet;
-import game.model.Exam;
-import game.model.ExamStatus;
-import game.model.Student;
+import game.model.*;
 
 import java.util.List;
 
 public class ExamFactory {
     Exam exam;
-    CoverSheet coverSheet;
-    ExamStatus examStatus;
+    protected CoverSheetFactory CSFactory;
+    protected AnswerSheetFactory ASFactory;
+
+    private ExamStatus examStatus;
     List<Student> students;
+    List<AnswerSheet> answerSheets;
 
-    public Exam CreateExam(Exam exam, CoverSheet coverSheet, ExamStatus examStatus) {
 
+    public ExamFactory(List<AnswerSheet> AnswerSheets) {
+        this.CSFactory = new CoverSheetFactory();
+        this.examStatus = ExamStatus.PENDING;
+        this.answerSheets = AnswerSheets;
     }
+    public Exam CreateExam() {
+        CoverSheet coverSheet = CSFactory.CreateCoverSheet(answerSheets.size(), answerSheets.size(),);
+        this.exam = new Exam(CoverSheet,answerSheets, examStatus);
+        return exam;
+    }
+
+
 }

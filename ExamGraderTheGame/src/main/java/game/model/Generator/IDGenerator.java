@@ -28,7 +28,7 @@ public class IDGenerator {
         return s;
     }
 
-    public static String generateID(){
-       return "TDA367"+ "-" + generateints() + "-" + generatechars();
+    public static String generateID(String ExamCategory){
+       return ExamCategory + "-" + generateints() + "-" + generatechars();
     }
 }
