@@ -46,7 +46,17 @@ public class SpriteSheet {
         return image;
     }
 
+    public Rectangle2D getRectangle2D() {
+        return chopUpFrames(0).getFirst();
+    }
+
     public SpriteAnimation getAnimation(String name) { return animations.get(name); }
+
+    public SpriteSheet define(String name, int row) {
+        SpriteAnimation animation = new SpriteAnimation(chopUpFrames(row), 0);
+        animations.put(name, animation);
+        return this;
+    }
 
     public SpriteSheet define(String name, int row, double duration) {
         SpriteAnimation animation = new SpriteAnimation(chopUpFrames(row), duration);
