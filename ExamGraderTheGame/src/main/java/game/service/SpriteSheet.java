@@ -121,4 +121,18 @@ public class SpriteSheet {
                 | ((int) Math.round(c.getGreen()   * 255) << 8)
                 |  (int) Math.round(c.getBlue()    * 255);
     }
+
+    public static Image recolor(Image img, Color color) {
+        int w = (int) img.getWidth(), h = (int) img.getHeight();
+        PixelReader reader = img.getPixelReader();
+        WritableImage out = new WritableImage(w, h);
+        PixelWriter writer = out.getPixelWriter();
+        int rgb = toArgb(color) & 0x00FFFFFF;
+        for (int y = 0; y < h; y++)
+            for (int x = 0; x < w; x++) {
+                int alpha = reader.getArgb(x, y) >>> 24;
+                if (alpha != 0) writer.setArgb(x, y, (alpha << 24) | rgb);
+            }
+        return out;
+    }
 }
