@@ -5,10 +5,10 @@ import java.util.Random;
 
 public class IDGenerator {
     private static final Random random = new Random();
-    private static String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    private static String numbers = "0123456789";
+    private static final String alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    private static final String numbers = "0123456789";
 
-    public static String generatechars(){
+    public static String generateChars(){
         String s = "";
         for(int i = 0; i < 3; i++) {
             char letter = alphabet.charAt(random.nextInt(alphabet.length()));
@@ -18,7 +18,7 @@ public class IDGenerator {
         return s;
     }
 
-    public static String generateints(){
+    public static String generateInts(){
         String s = "";
         for(int i = 0; i < 3; i++) {
             char letter = numbers.charAt(random.nextInt(numbers.length()));
@@ -29,7 +29,7 @@ public class IDGenerator {
     }
 
     public static String generateID(String ExamCategory){
-       return ExamCategory + "-" + generateints() + "-" + generatechars();
+       return ExamCategory + "-" + generateInts() + "-" + generateChars();
     }
 
 

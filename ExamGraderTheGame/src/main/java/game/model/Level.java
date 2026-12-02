@@ -1,17 +1,25 @@
 package game.model;
 
+import game.model.Generator.DateGenerator;
+
+import java.time.LocalDate;
+import java.util.Set;
+
 public class Level {
     private boolean isLocked;
     private int stars = 0;
     private int levelNumber;
     private int time;
     private int numberOfExams;
+    private Set<RandomizationType> randomizationTypes;
+    private LocalDate date;
 
-    public Level(int levelNumber,boolean isLocked, ExamType examCategory, int time, int numberofExams){
+    public Level(int levelNumber,boolean isLocked, ExamType examCategory, int time, int numberofExams, Set<RandomizationType> randomizationTypes) {
         this.levelNumber = levelNumber;
         this.isLocked = isLocked;
         this.time = time;
         this.numberOfExams = numberofExams;
+        this.randomizationTypes = randomizationTypes;
 
     }
 //getters
@@ -22,6 +30,8 @@ public class Level {
     public int getNumberOfExams() {
         return numberOfExams;
     }
+    public Set<RandomizationType> getRandomizationTypes() {return randomizationTypes;}
+    public LocalDate getDate() {return date;}
 
     //setters
     public void setTime(int time) {this.time = time;}
@@ -31,5 +41,7 @@ public class Level {
     public void setNumberOfExams(int numberOfExams) {
         this.numberOfExams = numberOfExams;
     }
+    public void setDate(LocalDate date) {this.date = date;}
+
 }
 

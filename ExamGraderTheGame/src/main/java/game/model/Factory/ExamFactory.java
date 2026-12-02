@@ -13,14 +13,13 @@ public class ExamFactory {
     List<Student> students;
     List<AnswerSheet> answerSheets;
 
-
-    public ExamFactory(List<AnswerSheet> AnswerSheets) {
+    public ExamFactory(List<AnswerSheet> AnswerSheets, ExamStatus examStatus) {
         this.CSFactory = new CoverSheetFactory();
-        this.examStatus = ExamStatus.PENDING;
+        //TODO: Avgör vem som ska behandla lista av students.
         this.answerSheets = AnswerSheets;
     }
-    public Exam CreateExam() {
-        CoverSheet coverSheet = CSFactory.CreateCoverSheet(answerSheets.size(), answerSheets.size(),);
+    public Exam CreateExam(Level level) {
+        CoverSheet coverSheet = CSFactory.CreateCoverSheet(level,);
         this.exam = new Exam(CoverSheet,answerSheets, examStatus);
         return exam;
     }

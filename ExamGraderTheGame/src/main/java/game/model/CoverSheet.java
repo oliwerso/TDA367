@@ -1,9 +1,10 @@
 package game.model;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class CoverSheet{
-    private int answersAmount;
+    private List<Boolean> answeredQuestions;
     private int sheetsAmount;
     private boolean invigilatorApproval;
     private boolean studentApproval;
@@ -12,7 +13,7 @@ public class CoverSheet{
 
 
     //getters
-    public int getAnswersAmount() {return answersAmount;}
+    public List<Boolean> getAnsweredQuestions() {return answeredQuestions;}
     public int getSheetsAmount() {return sheetsAmount;}
     public boolean getInvigilatorApproval() {return invigilatorApproval;}
     public boolean getStudentApproval() {return studentApproval;}
@@ -20,9 +21,8 @@ public class CoverSheet{
     public LocalDate getDate() {return date;}
 
     //setters
-    public void setAnswersAmount(int answersAmount) {
-        this.answersAmount = answersAmount;
-    }
+    public void setAnsweredQuestions(List<Boolean> answeredQuestions) {this.answeredQuestions = answeredQuestions;}
+
     public void setSheetsAmount(int sheetsAmount) {
          this.sheetsAmount = sheetsAmount;
     }
