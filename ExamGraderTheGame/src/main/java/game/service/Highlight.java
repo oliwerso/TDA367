@@ -8,12 +8,14 @@ public final class Highlight {
 
     public static void enableHighlight(BaseSprite sprite, Color outline){
         sprite.setOnMouseEntered(e -> {
-            sprite.setOutline(outline);
             sprite.setCursor(Cursor.HAND);
+            if(outline != null)
+                sprite.setOutline(outline);
         });
         sprite.setOnMouseExited(e -> {
-            sprite.setOutline(null);
             sprite.setCursor(Cursor.DEFAULT);
+            if(outline != null)
+                sprite.setOutline(null);
         });
     }
 
