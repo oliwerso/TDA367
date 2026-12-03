@@ -5,19 +5,26 @@ import game.model.CoverSheet;
 import game.model.Exam;
 import game.service.*;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class ExamView extends Pane {
     private Exam exam;
-    private List<Sprite> pages = new ArrayList<>();
+    private List<Pane> pages = new ArrayList<>();
+    private List<AnimatedSprite> pageSprites = new ArrayList<>();
     private Sprite turnPageForwardSprite;
     private Sprite turnPageBackwardSprite;
     private Sprite answerKeySprite;
     private Sprite backgroundSprite;
+    private final Font font10;
+    private final Font font8;
+
 
     public ExamView(Exam exam){
+        font10= Font.fromTtf("Pixellari.ttf",10,8,11);
+        font8= Font.fromTtf("Pixellari.ttf",8,7,9);
         this.exam = exam;
         createBackground();
         createCoverSheet(this.exam.getCoverSheet());
@@ -25,6 +32,7 @@ public class ExamView extends Pane {
         showPage(0); // First page on top.
         createAnswerKey();
         createTurnPageForwardArrow();
+
     }
 
     private void createBackground(){
@@ -36,30 +44,41 @@ public class ExamView extends Pane {
         getChildren().add(backgroundSprite);
     }
 
-    private void createCoverSheet(CoverSheet coverSheet){
-        SpriteSheet coverSheetSheet = new SpriteSheet("gameExamCoverSheet.png",230,250);
-        coverSheetSheet.define("turnPage",0,100);
+    private void createCoverSheet(CoverSheet coverSheet) {
+        SpriteSheet coverSheetSheet = new SpriteSheet("gameExamCoverSheet.png", 230, 250);
+        coverSheetSheet.define("turnPage", 0, 100);
 
-        AnimatedSprite cover = new AnimatedSprite(coverSheetSheet,"turnPage");
-        cover.setPosition(180,40-GameSettings.getScreenHeightOffset());
+        Pane page = new Pane();
 
-        // TODO fyll i pappret utifrån givet argument
+        AnimatedSprite cover = new AnimatedSprite(coverSheetSheet, "turnPage");
+        cover.setPosition(180, 40 - GameSettings.getScreenHeightOffset());
 
-        pages.add(cover);
+
+        page.getChildren().add(cover);
+
+        pages.add(page);
+        addInformationToCoverSheet(coverSheet);
+        pageSprites.add(cover);
     }
+
     private void createAnswerSheets(List<AnswerSheet> answers){
         SpriteSheet answersSheet = new SpriteSheet("gameExamSpriteSheet.png",230,250);
         answersSheet.define("turnPage",0,100);
 
-        for (int i = 0; i< answers.size(); i++){
-            AnimatedSprite paper = new AnimatedSprite(answersSheet,"turnPage");
-            paper.setPosition(180,0);
-            pages.add(paper);
+        for (AnswerSheet answer : answers) {
+            Pane page = new Pane();
+
+            AnimatedSprite paper = new AnimatedSprite(answersSheet, "turnPage");
+            paper.setPosition(180, 40 - GameSettings.getScreenHeightOffset());
+            page.getChildren().add(paper);
+
+            pages.add(page);
+            pageSprites.add(paper);
         }
+        addTextToAnswerSheets(answers);
 
-        //TODO lägg in svars texter på alla sidor
+        getChildren().addAll(pages);
 
-        getChildren().addAll(pages); // Ordning på dessa?? kanske kan bli fel.
     }
     private void createAnswerKey(){
         SpriteSheet answerKeySheet = new SpriteSheet("gameAnswerkey.png",150,150);
@@ -76,15 +95,82 @@ public class ExamView extends Pane {
         turnPageForwardSprite.setPosition(380,220);
         getChildren().add(turnPageForwardSprite);
     }
+    private void addInformationToCoverSheet(CoverSheet coverSheet){
+        // Adding StudentID to coverSheet
+
+        TextSprite code = new TextSprite(font10,coverSheet.getStudentID());
+        code.setFill(Color.BLACK);
+        code.setPosition(280,40);
+        pages.get(0).getChildren().add(code);
+
+        // Student- and Invigilator-Approval adding to coverSheet
+        SpriteSheet checkSheet = new SpriteSheet("gameValidCheck.png",20,20);
+        Sprite checkIvigilatorSprite = new Sprite(checkSheet);
+        checkIvigilatorSprite.setPosition(370,195);
+
+        Sprite checkStudentSprite = new Sprite(checkSheet);
+        checkStudentSprite.setPosition(370,181);
+
+        if(coverSheet.getInvigilatorApproval()){
+           pages.get(0).getChildren().add(checkIvigilatorSprite);
+        }
+        if(coverSheet.getStudentApproval()){
+            pages.get(0).getChildren().add(checkStudentSprite);
+        }
+        // Date adding to coverSheet
+        // TODO
+
+        //Submitted pages adding to coverSheet
+        TextSprite submittedPages = new TextSprite(font10, String.valueOf(coverSheet.getSheetsAmount()));
+        submittedPages.setFill(Color.BLACK);
+        submittedPages.setPosition(343,158);
+        pages.get(0).getChildren().add(submittedPages);
+
+        // Answered questions report adding to coverSheet
+        // TODO
+
+    }
+
+    private void addTextToAnswerSheets(List<AnswerSheet> answerSheets){
+        Font font = Font.fromTtf("Perfect_DOS_VGA_437.ttf",11,9,13);
+
+        for (int i = 0; i<answerSheets.size(); i++){
+            //Adding anonymousCode to answerSheet
+            TextSprite code = new TextSprite(font, answerSheets.get(i).getAnonymousCode());
+            code.setFill(Color.BLACK);
+            code.setPosition(280,40);
+            pages.get(i+1).getChildren().add(code);
+
+            //Adding answer to answerSheet
+            TextSprite answer = new TextSprite(font,answerSheets.get(i).getAnswer());
+            answer.setFill(Color.BLACK);
+            answer.setPosition(280,160);
+            pages.get(i+1).getChildren().add(answer);
+
+            // Adding pageNumber to answerSheet
+            TextSprite pageNumber = new TextSprite(font,String.valueOf(answerSheets.get(i).getPageNumber()));
+            TextSprite pagetext = new TextSprite(font8,"Page:");
+            pagetext.setFill(Color.BLACK);
+            pageNumber.setFill(Color.BLACK);
+            pagetext.setPosition(246,30);
+            pageNumber.setPosition(250,40);
+            pages.get(i+1).getChildren().addAll(pageNumber,pagetext);
+
+        }
+    }
+
     public void turnPageForward(int currentPage, Runnable onFinished) {
-        AnimatedSprite page = (AnimatedSprite) pages.get(currentPage); // inte bra kod, om det hamnar vanliga sprites i listan vilket det kan... -- error
-        Sprite nextPage = pages.get(currentPage + 1);
+        AnimatedSprite paper = pageSprites.get(currentPage);
+        Pane currentPagePane = pages.get(currentPage);
+        Pane nextPagePane = pages.get(currentPage + 1);
 
-        nextPage.setVisible(true);
-        page.toFront();
+        hidePageContent(currentPagePane, paper);
 
-        page.play(1, () -> {
-            page.setVisible(false);
+        nextPagePane.setVisible(true);
+        currentPagePane.toFront();
+
+        paper.play(1, () -> {
+            currentPagePane.setVisible(false);
             turnPageForwardSprite.toFront();
             onFinished.run();
         });
@@ -96,6 +182,13 @@ public class ExamView extends Pane {
     public void showPage(int pageIndex) {
         for (int i = 0; i < pages.size(); i++) {
             pages.get(i).setVisible(i == pageIndex);
+        }
+    }
+    private void hidePageContent(Pane page, AnimatedSprite paper) {
+        for (var node : page.getChildren()) {
+            if (node != paper) {
+                node.setVisible(false);
+            }
         }
     }
     public int getExamPageCount(){

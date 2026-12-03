@@ -6,10 +6,6 @@ import game.service.*;
 import javafx.application.Application;
 import javafx.stage.Stage;
 
-import java.util.ArrayList;
-import java.util.List;
-
-
 public class Game extends Application{
 
     @Override

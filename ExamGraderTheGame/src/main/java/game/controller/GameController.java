@@ -15,8 +15,8 @@ public class GameController {
     }
 
     private void setUpListeners(){
-        Clickable.enable(view.getExamSprite(),()-> view.createExamView());
-        Clickable.enableHighlight(view.getExamSprite(), Color.WHITE);
+        Clickable.enable(view.getExamSprite(),()-> view.createExamView(),Color.WHITE);
+
 
         Clickable.enable(view.getExamView().getBackgroundSprite(), ()-> view.closeExamView());
     }

@@ -44,10 +44,10 @@ public class ScreenController implements ScreenNavigator{
 
     public void showGameScreen(){
         // TODO flytta senare. endast för test.
-        CoverSheet coverSheet = new CoverSheet(3,3,true,true,"6tsywg1kk");
+        CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-HUR-765");
         List<AnswerSheet> answers = new ArrayList<>();
         for(int i = 1; i<4;i++) {
-            AnswerSheet answerSheet = new AnswerSheet("6tsywg1kk", "4", i, i);
+            AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", "4"+ i, i, i);
             answers.add(answerSheet);
         }
         Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING, ExamType.MATH);
