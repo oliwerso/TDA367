@@ -25,7 +25,6 @@ public class Game extends Application{
 
         ScreenController controller = new ScreenController(stage,levelManager);
         controller.showHomeScreen();
-
     }
 
     public static void main(String[] args) {

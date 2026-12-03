@@ -14,6 +14,7 @@ public class ExamView extends Pane {
     private List<Sprite> pages = new ArrayList<>();
     private Sprite turnPageForwardSprite;
     private Sprite turnPageBackwardSprite;
+    private Sprite answerKeySprite;
     private Sprite backgroundSprite;
 
     public ExamView(Exam exam){
@@ -21,7 +22,8 @@ public class ExamView extends Pane {
         createBackground();
         createCoverSheet(this.exam.getCoverSheet());
         createAnswerSheets(this.exam.getAnswerSheets());
-        showPage(0);
+        showPage(0); // First page on top.
+        createAnswerKey();
         createTurnPageForwardArrow();
     }
 
@@ -51,14 +53,20 @@ public class ExamView extends Pane {
 
         for (int i = 0; i< answers.size(); i++){
             AnimatedSprite paper = new AnimatedSprite(answersSheet,"turnPage");
-            paper.setPosition(180,40-GameSettings.getScreenHeightOffset());
+            paper.setPosition(180,0);
             pages.add(paper);
         }
 
         //TODO lägg in svars texter på alla sidor
 
         getChildren().addAll(pages); // Ordning på dessa?? kanske kan bli fel.
+    }
+    private void createAnswerKey(){
+        SpriteSheet answerKeySheet = new SpriteSheet("gameAnswerkey.png",150,150);
+        answerKeySprite = new Sprite(answerKeySheet);
+        answerKeySprite.setPosition(60,30);
 
+        getChildren().add(answerKeySprite);
     }
 
     private void createTurnPageForwardArrow(){
@@ -90,9 +98,6 @@ public class ExamView extends Pane {
             pages.get(i).setVisible(i == pageIndex);
         }
     }
-
-
-
     public int getExamPageCount(){
         return pages.size();
     }
