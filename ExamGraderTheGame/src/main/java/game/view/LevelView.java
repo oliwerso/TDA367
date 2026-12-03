@@ -111,7 +111,7 @@ public class LevelView extends Pane {
     private  Timeline holdScroll;
 
     private void creatArrows() {
-       SpriteSheet arrowSheet = new SpriteSheet("arrow.jpg", 612 , 612);
+       SpriteSheet arrowSheet = new SpriteSheet("arrow.png", 1150 , 1150);
 
 
        
@@ -129,12 +129,14 @@ public class LevelView extends Pane {
         rightArrow.setFitHeight(40 * scale);
 
         // Rotation
-        leftArrow.setRotate(90);
-        rightArrow.setRotate(-90);
+        leftArrow.setRotate(-180);
+        rightArrow.setRotate(360);
         
         // Position
         leftArrow.setPosition(10, 115);
         rightArrow.setPosition(430, 115);
+        // Onclick
+        Holdable.enable(rightArrow, null, null);
 
         // Scrolling
         Holdable.enable(leftArrow, () ->  startScrolling(-1), () -> stopScrolling());
@@ -178,7 +180,7 @@ public class LevelView extends Pane {
 
         // Fortästta flytta när knappen hålls in
         holdScroll = new Timeline( new KeyFrame(Duration.millis(16), event -> {
-            scrollPixels(direction * 3);
+            scrollPixels(direction * 15);
         }));
 
         holdScroll.setDelay(Duration.millis(200));
