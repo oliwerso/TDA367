@@ -7,7 +7,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
 import javafx.util.Duration;
 
-public class Sprite extends ImageView {
+public class Sprite extends BaseSprite {
     protected final SpriteSheet spriteSheet;
 
     public Sprite(SpriteSheet spriteSheet) {
@@ -16,10 +16,12 @@ public class Sprite extends ImageView {
         setViewport(spriteSheet.getRectangle2D());
     }
 
+    @Override
     public void setOutline(Color color) {
         setImage(color == null ? spriteSheet.getImage() : spriteSheet.getOutlinedImage(color));
     }
 
+    @Override
     public void setPosition(double x, double y){
         setLayoutX(x * GameSettings.getScreenScale());
         setLayoutY(y * GameSettings.getScreenScale());

@@ -6,18 +6,20 @@ import javafx.scene.paint.Color;
 public final class Highlight {
     private Highlight(){}
 
-    public static void enableHighlight(Sprite sprite, Color outline){
+    public static void enableHighlight(BaseSprite sprite, Color outline){
         sprite.setOnMouseEntered(e -> {
-            sprite.setOutline(outline);
             sprite.setCursor(Cursor.HAND);
+            if(outline != null)
+                sprite.setOutline(outline);
         });
         sprite.setOnMouseExited(e -> {
-            sprite.setOutline(null);
             sprite.setCursor(Cursor.DEFAULT);
+            if(outline != null)
+                sprite.setOutline(null);
         });
     }
 
-    public static void disableHighlight(Sprite sprite){
+    public static void disableHighlight(BaseSprite sprite){
         sprite.setOnMouseEntered(null);
         sprite.setOnMouseExited(null);
         sprite.setOutline(null);

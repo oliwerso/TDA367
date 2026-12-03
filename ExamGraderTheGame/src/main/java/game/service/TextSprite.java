@@ -4,7 +4,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.image.*;
 import javafx.scene.paint.Color;
 
-public class TextSprite extends ImageView {
+public class TextSprite extends BaseSprite{
     private static final int PAD = 1;
     private final Font font;
     private String text = "";
@@ -12,6 +12,7 @@ public class TextSprite extends ImageView {
     private Color outline;
 
     public TextSprite(Font font, String text) {
+        super(font.getImage());
         this.font = font;
         setText(text);
     }
