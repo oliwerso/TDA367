@@ -17,7 +17,7 @@ public class CheckListEvaluation {
                 return false;
             }
         }
-    return true;
+        return true;
     }
 
     public int amountOfCorrectChecks(){
@@ -31,7 +31,7 @@ public class CheckListEvaluation {
                 correctChecks++;
             }
         }
-    return correctChecks;
+        return correctChecks;
     }
 
 
