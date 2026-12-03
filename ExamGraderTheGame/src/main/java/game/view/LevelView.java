@@ -1,6 +1,7 @@
 package game.view;
 
 import game.service.GameSettings;
+import game.service.Holdable;
 import game.service.Sprite;
 import game.service.SpriteSheet;
 import javafx.application.Platform;
@@ -10,7 +11,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.animation.Timeline;
 import javafx.animation.KeyFrame;
 import javafx.util.Duration;
-
+import game.service.Holdable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -112,11 +113,11 @@ public class LevelView extends Pane {
     private void creatArrows() {
        SpriteSheet arrowSheet = new SpriteSheet("arrow.jpg", 612 , 612);
 
-       arrowSheet.define("default", 0, 100);
 
        
-        Sprite leftArrow = new Sprite(arrowSheet, "default");
-        Sprite rightArrow = new Sprite(arrowSheet, "default");
+        Sprite leftArrow = new Sprite(arrowSheet);
+        Sprite rightArrow = new Sprite(arrowSheet);
+        
 
         int scale = GameSettings.getScreenScale();
 
@@ -136,22 +137,9 @@ public class LevelView extends Pane {
         rightArrow.setPosition(430, 115);
 
         // Scrolling
-        leftArrow.setOnMousePressed( event -> {
-            startScrolling(-1);
+        Holdable.enable(leftArrow, () ->  startScrolling(-1), () -> stopScrolling());
+        Holdable.enable(rightArrow, () -> startScrolling(1),() -> stopScrolling());
 
-        } );
-        leftArrow.setOnMouseReleased( event -> {
-            stopScrolling();
-
-        } );
-        rightArrow.setOnMousePressed( event -> {
-            startScrolling(1);
-
-        } );
-        rightArrow.setOnMouseReleased( event -> {
-            stopScrolling();
-
-        } );        
         getChildren().addAll(leftArrow, rightArrow);
     }
 
