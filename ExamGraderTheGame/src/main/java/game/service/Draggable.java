@@ -1,7 +1,13 @@
 package game.service;
 
+import javafx.scene.paint.Color;
+
 public final class Draggable {
+
     public static void enable(Sprite sprite) {
+        enable(sprite, null);
+    }
+    public static void enable(Sprite sprite, Color color) {
         double[] offset = new double[2];
 
         sprite.setOnMousePressed(e -> {
@@ -13,10 +19,13 @@ public final class Draggable {
             sprite.setLayoutX(Math.round(e.getSceneX() - offset[0]));
             sprite.setLayoutY(Math.round(e.getSceneY() - offset[1]));
         });
+
+        Clickable.enableHighlight(sprite, color);
     }
 
     public static void disable(Sprite sprite) {
         sprite.setOnMousePressed(null);
         sprite.setOnMouseDragged(null);
+        Clickable.disableHighlight(sprite);
     }
 }

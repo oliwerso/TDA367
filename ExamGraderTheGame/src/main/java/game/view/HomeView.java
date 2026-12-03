@@ -5,24 +5,20 @@ import game.service.SpriteSheet;
 import javafx.scene.layout.Pane;
 
 public class HomeView extends Pane {
-
     private Sprite backgroundSprite;
     private Sprite playButtonSprite;
     private Sprite shopButtonSprite;
     private Sprite settingsButtonSprite;
 
-
-
     public HomeView(){
         createBackground();
-        createSettingAndShopButton();
+        createSettingButton();
         createPlayButton();
-
+        createShopButton();
 
     }
 
     public void createPlayButton(){
-
         SpriteSheet startButtonSpriteSheet = new SpriteSheet("playButton.png",88,88);
         startButtonSpriteSheet.define("default",0,0);
         playButtonSprite = new Sprite(startButtonSpriteSheet,"default");
@@ -31,24 +27,22 @@ public class HomeView extends Pane {
 
         getChildren().add(playButtonSprite);
     }
-    public void createSettingAndShopButton(){
-        SpriteSheet shopSheet = new SpriteSheet("HomeShopButton.png",60,60);
+    public void createSettingButton(){
         SpriteSheet settingSheet = new SpriteSheet("HomeSettingButton.png",60,60);
 
-        shopSheet.define("default",0,0);
         settingSheet.define("defualt",0,0);
 
-        shopButtonSprite = new Sprite(shopSheet,"default");
         settingsButtonSprite = new Sprite(settingSheet,"defualt");
-
-        shopButtonSprite.setPosition(300,170);
         settingsButtonSprite.setPosition(120,170);
 
-
-        getChildren().add(shopButtonSprite);
         getChildren().add(settingsButtonSprite);
-
-
+    }
+    public void createShopButton(){
+        SpriteSheet shopSheet = new SpriteSheet("HomeShopButton.png",60,60);
+        shopSheet.define("default",0,0);
+        shopButtonSprite = new Sprite(shopSheet,"default");
+        shopButtonSprite.setPosition(300,170);
+        getChildren().add(shopButtonSprite);
     }
 
     public void createBackground(){
