@@ -9,7 +9,7 @@ public class ExamFactory {
     protected CoverSheetFactory CSFactory;
     protected AnswerSheetFactory ASFactory;
 
-    private ExamStatus examStatus;
+
     List<Student> students;
 
 
@@ -20,9 +20,8 @@ public class ExamFactory {
 
     public Exam CreateExam(Level level, Student student, Boolean invigilatorApproval, List<AnswerSheet> answerSheets) {
 
-
-        CoverSheet coverSheet = CSFactory.CreateCoverSheet(level, answerSheets,student,invigilatorApproval);
-        this.exam = new Exam(coverSheet,answerSheets, examStatus,level.getDate(), level.getExamType());
+        CoverSheet coverSheet = CSFactory.CreateCoverSheet(level, student,invigilatorApproval, answerSheets);
+        this.exam = new Exam(coverSheet,answerSheets, level.getDate(), level.getExamType());
         return exam;
     }
 

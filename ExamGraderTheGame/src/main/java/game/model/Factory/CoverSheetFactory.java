@@ -39,17 +39,17 @@ public class CoverSheetFactory {
         if(RSTypes.contains(RandomizationType.DATE) && randomGenerator.happens(Probability)) {
             return dateGenerator.Generate();
         }
-        else {
-            return level.getDate();
-        }
+
+        return level.getDate();
+
     }
     private int GenerateSheetsAmount(Set<RandomizationType> RSTypes, int Amount){
         if(RSTypes.contains(RandomizationType.SHEETS_AMOUNT) && randomGenerator.happens(Probability)) {
             return NumberGenerator.GenerateAmountofSheet(Amount);
         }
-        else {
-            return Amount;
-        }
+
+        return Amount;
+
     }
 
     private List<Boolean> GenerateAnsweredQuestions(Set<RandomizationType> RSTypes, List<Boolean> AnsweredQuestions) {
@@ -62,10 +62,11 @@ public class CoverSheetFactory {
     }
 
     private String studentIdGenerator(Set<RandomizationType> RSTypes){
-        if(RSTypes.contains(RandomizationType.INVIGILATOR_APPROVAL) && randomGenerator.happens(Probability)) {}
-        else {
-            return "";
+        if(RSTypes.contains(RandomizationType.INVIGILATOR_APPROVAL) && randomGenerator.happens(Probability)) {
+
         }
+
+        return "";
     }
 
     private Boolean GenerateInvigilatorApproval(Set<RandomizationType> RSTypes){
