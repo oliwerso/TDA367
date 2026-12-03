@@ -1,8 +1,11 @@
-package game.model;
+package game.model.checkItems;
+
+import game.model.AnswerSheet;
+import game.model.Exam;
 
 import java.util.List;
 
-public class CheckPageNumbers implements CheckListItems{
+public class CheckPageNumbers extends AbstractCheckList {
     private final Exam exam;
 
     public CheckPageNumbers(Exam exam) {
