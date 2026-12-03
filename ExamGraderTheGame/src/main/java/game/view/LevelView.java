@@ -25,10 +25,11 @@ public class LevelView extends Pane {
         createLevelContent();
 
 
-        scrollPane.setPrefSize(
-                GameSettings.getScreenWidth(),
-                GameSettings.getScreenHeight()
-        );
+        int screenWidth = GameSettings.getBaseWidth()  * GameSettings.getScreenScale();
+        int screenHeight = GameSettings.getBaseHeight() * GameSettings.getScreenScale();
+        scrollPane.setPrefSize(screenWidth, screenHeight);
+        scrollPane.setMinSize(screenWidth, screenHeight);
+        scrollPane.setMaxSize(screenWidth, screenHeight);
 
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
@@ -41,10 +42,9 @@ public class LevelView extends Pane {
 
     private void createLevelContent(){
 
-        SpriteSheet scrollBackgroundSheet = new SpriteSheet("levelBackgroundScroll.png",1024,350);
+        SpriteSheet scrollBackgroundSheet = new SpriteSheet("levelBackgroundScroll.png", 1024, 350);
         Sprite scrollBackground = new Sprite(scrollBackgroundSheet);
-        scrollBackground.setPosition(0,-GameSettings.getScreenHeightOffset());
-
+        scrollBackground.setPosition(0, -GameSettings.getScreenHeightOffset());
 
         SpriteSheet levelCircleSheet = new SpriteSheet("levelCircle.png",54,54);
         for(int i = 0; i<9; i++){

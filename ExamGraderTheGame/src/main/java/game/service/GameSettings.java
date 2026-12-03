@@ -43,8 +43,11 @@ public class GameSettings {
 
     /** Biggest whole-number scale where the base size still fits the given area. */
     public static int fitScale(double availableWidth, double availableHeight) {
-        int byWidth = (int) (availableWidth / baseWidth);
-        int byHeight = (int) ((availableHeight - screenHeightOffset) / baseHeight);
-        return Math.max(1, Math.min(byWidth, byHeight));
+        int byWidth = (int) Math.ceil(availableWidth / baseWidth);
+        int byHeight = (int) Math.ceil((availableHeight - screenHeightOffset) / baseHeight);
+        return Math.max(1, Math.max(byWidth, byHeight));   // max, not min: must cover both directions
     }
+
+    public static int getBaseWidth()  { return baseWidth; }
+    public static int getBaseHeight() { return baseHeight; }
 }
