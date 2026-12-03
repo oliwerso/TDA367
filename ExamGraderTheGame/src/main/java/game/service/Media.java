@@ -19,7 +19,6 @@ public class Media {
     public static void play(String name, int cycleCount) {
 
         MediaPlayer player = players.get(name);
-
         if (player == null) {
             var resource = Media.class.getResource("/game/sounds/" + name);
             if (resource == null) {
@@ -32,6 +31,7 @@ public class Media {
             players.put(name, player);
         }
 
+        player.stop();
         player.setCycleCount(cycleCount);
         player.play();
     }
