@@ -32,5 +32,4 @@ public class IDGenerator {
        return ExamCategory + "-" + generateInts() + "-" + generateChars();
     }
 
-
 }

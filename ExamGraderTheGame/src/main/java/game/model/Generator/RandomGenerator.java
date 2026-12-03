@@ -1,8 +1,14 @@
 package game.model.Generator;
 
-public class RandomGenerator {
+import java.util.Random;
 
+public class RandomGenerator {
+    Random random = new Random();
     public boolean happens(double probability) {
-        return Math.random() < probability;
+        return random.nextDouble() < probability;
+    }
+
+    public boolean generateBoolean() {
+        return random.nextBoolean();
     }
 }

@@ -13,6 +13,7 @@ public class Level {
     private int numberOfExams;
     private Set<RandomizationType> randomizationTypes;
     private LocalDate date;
+    private ExamType examCategory;
 
     public Level(int levelNumber,boolean isLocked, ExamType examCategory, int time, int numberofExams, Set<RandomizationType> randomizationTypes) {
         this.levelNumber = levelNumber;
@@ -20,6 +21,7 @@ public class Level {
         this.time = time;
         this.numberOfExams = numberofExams;
         this.randomizationTypes = randomizationTypes;
+        this.examCategory = examCategory;
 
     }
 //getters
@@ -32,7 +34,7 @@ public class Level {
     }
     public Set<RandomizationType> getRandomizationTypes() {return randomizationTypes;}
     public LocalDate getDate() {return date;}
-
+    public ExamType getExamType(){return examCategory;}
     //setters
     public void setTime(int time) {this.time = time;}
     public void setStars(int stars) {this.stars = stars;}
@@ -42,6 +44,7 @@ public class Level {
         this.numberOfExams = numberOfExams;
     }
     public void setDate(LocalDate date) {this.date = date;}
+    public void setExamType(ExamType examType) {this.examCategory = examType;}
 
 }
 

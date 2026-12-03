@@ -11,18 +11,23 @@ public class ExamFactory {
 
     private ExamStatus examStatus;
     List<Student> students;
-    List<AnswerSheet> answerSheets;
 
-    public ExamFactory(List<AnswerSheet> AnswerSheets, ExamStatus examStatus) {
+
+    public ExamFactory(ExamStatus examStatus) {
         this.CSFactory = new CoverSheetFactory();
-        //TODO: Avgör vem som ska behandla lista av students.
-        this.answerSheets = AnswerSheets;
+        this.ASFactory = new AnswerSheetFactory();
     }
-    public Exam CreateExam(Level level) {
-        CoverSheet coverSheet = CSFactory.CreateCoverSheet(level,);
-        this.exam = new Exam(CoverSheet,answerSheets, examStatus);
+
+    public Exam CreateExam(Level level, Student student, Boolean invigilatorApproval, List<AnswerSheet> answerSheets) {
+
+
+        CoverSheet coverSheet = CSFactory.CreateCoverSheet(level, answerSheets,student,invigilatorApproval);
+        this.exam = new Exam(coverSheet,answerSheets, examStatus,level.getDate(), level.getExamType());
         return exam;
     }
+
+
+
 
 
 }

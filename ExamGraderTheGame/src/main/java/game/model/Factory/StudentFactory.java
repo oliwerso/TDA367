@@ -21,4 +21,5 @@ public class StudentFactory {
         String id = idGenerator.generateID(ExamCategory);
         return new Student(name, id);
     }
+
 }
