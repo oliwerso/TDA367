@@ -1,6 +1,7 @@
 package game.controller;
 
 import game.model.LevelManager;
+import game.service.CursorSprite;
 import game.service.GameSettings;
 import game.view.HomeView;
 import game.view.LevelView;
@@ -18,6 +19,7 @@ public class ScreenController implements ScreenNavigator{
         this.stage = stage;
         this.levelManager = levelManager;
         scene = new Scene(new Pane(), GameSettings.getScreenWidth(),GameSettings.getScreenHeight());
+        scene.setCursor(CursorSprite.getDEFAULT());
         this.stage.setTitle("ExamGraderTheGame");
         this.stage.setScene(scene);
         this.stage.show();
