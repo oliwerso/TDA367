@@ -37,7 +37,7 @@ public class ScreenController implements ScreenNavigator{
     public void showLevelScreen(){
         LevelView view = new LevelView();
         LevelController levelController = new LevelController(this, view, levelManager);
-
+        Media.play("click.mp3");
         scene.setRoot(view);
     }
 
