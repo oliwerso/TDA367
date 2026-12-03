@@ -24,7 +24,7 @@ public class ExamView extends Pane {
 
     public ExamView(Exam exam){
         font10= Font.fromTtf("Pixellari.ttf",10,8,11);
-        font8= Font.fromTtf("Pixellari.ttf",8,7,9);
+        font8= Font.fromTtf("PressStart2P.ttf",6,5,8); // 8px minsta möjliga
         this.exam = exam;
         createBackground();
         createCoverSheet(this.exam.getCoverSheet());
