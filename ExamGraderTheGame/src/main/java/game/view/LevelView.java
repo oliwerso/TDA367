@@ -47,18 +47,13 @@ public class LevelView extends Pane {
     private void createLevelContent(){
 
         SpriteSheet scrollBackgroundSheet = new SpriteSheet("levelBackgroundScroll.png",1024,350);
-        scrollBackgroundSheet.define("default",0,0);
-
-        Sprite scrollBackground = new Sprite(scrollBackgroundSheet,"default");
-
+        Sprite scrollBackground = new Sprite(scrollBackgroundSheet);
         scrollBackground.setPosition(0,-GameSettings.getScreenHeightOffset());
 
 
         SpriteSheet levelCircleSheet = new SpriteSheet("levelCircle.png",54,54);
-        levelCircleSheet.define("default",0,0);
-
         for(int i = 0; i<9; i++){
-            Sprite circle = new Sprite(levelCircleSheet,"default");
+            Sprite circle = new Sprite(levelCircleSheet);
             levelCirkelSprites.add(circle);
         }
         // sätter position för Level cirklar
