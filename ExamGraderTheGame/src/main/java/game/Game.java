@@ -1,14 +1,9 @@
 package game;
 
-import game.controller.HomeController;
 import game.controller.ScreenController;
 import game.model.LevelManager;
 import game.service.*;
-import game.view.HomeView;
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 public class Game extends Application{
