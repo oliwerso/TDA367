@@ -21,7 +21,7 @@ public class ScreenController implements ScreenNavigator{
         this.levelManager = levelManager;
         scene = new Scene(new Pane(), GameSettings.getScreenWidth(),GameSettings.getScreenHeight());
         scene.setCursor(CursorSprite.getDEFAULT());
-        Media.loop("BeepBox-Song.mp3");
+        Media.loop("BackgroundHome.mp3");
         this.stage.setTitle("ExamGraderTheGame");
         this.stage.setScene(scene);
         this.stage.show();
