@@ -58,7 +58,7 @@ public class ExamView extends Pane {
     }
 
     private void createAnswerSheets(List<AnswerSheet> answers){
-        SpriteSheet answersSheet = new SpriteSheet("gameExamSpriteSheet.png",230,250);
+        SpriteSheet answersSheet = new SpriteSheet("gameExamAnswer.png",230,250);
         answersSheet.define("turnPage",0,100);
 
         for (AnswerSheet answer : answers) {
