@@ -4,11 +4,11 @@ import game.model.ExamType;
 
 public class CategoryGenerator {
     public static String Generate(ExamType examType){
-        if(examType== examType.PROGRAMMING){
+        if(examType== ExamType.PROGRAMMING){
             return "TDA367";
         }
-        else if(examType== examType.MATH){return "MVE665";}
-        return "Multiplechice";
+        else if(examType== ExamType.MATH){return "MVE665";}
+        return "MUL123";
     }
 }
 

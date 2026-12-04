@@ -7,18 +7,16 @@ import game.model.Student;
 
 public class StudentFactory {
     private final NameGenerator nameGenerator;
-    private final IDGenerator idGenerator;
     //Behöver student spara exam type då den används av exam och PC
 
 
-    public StudentFactory(IDGenerator idGenerator, IDGenerator idGenerator1) {
-        this.idGenerator = idGenerator1;
+    public StudentFactory() {
         this.nameGenerator = new NameGenerator();
     }
 
     public Student createStudent(String ExamCategory){
         String name = nameGenerator.GenerateName();
-        String id = idGenerator.generateID(ExamCategory);
+        String id = IDGenerator.generateID(ExamCategory);
         return new Student(name, id);
     }
 

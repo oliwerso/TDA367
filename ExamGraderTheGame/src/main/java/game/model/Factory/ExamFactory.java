@@ -2,10 +2,8 @@ package game.model.Factory;
 
 import game.model.*;
 import game.model.Generator.CategoryGenerator;
-import game.model.Generator.DateGenerator;
 import game.model.Generator.RandomGenerator;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -15,8 +13,6 @@ public class ExamFactory {
     Exam exam;
     protected CoverSheetFactory CSFactory;
     protected AnswerSheetListFactory ASListFactory;
-    private CategoryGenerator categoryGenerator;
-    private DateGenerator dateGenerator;
     private final RandomGenerator RG;
 
     private List<Boolean> answeredQuestion(List<Integer> allQuestions, List<Integer> selectedQuestions) {
@@ -47,8 +43,10 @@ public class ExamFactory {
 
         List<Integer> selectedQuestions =
                 questions.subList(0, RG.generateInt(questions.size()-2, questions.size()+1));
-        List<Boolean> answeredQuestions =
-                answeredQuestion(questions, selectedQuestions);
+
+
+        List<Boolean> answeredQuestions = answeredQuestion(questions, selectedQuestions);
+
         List<AnswerSheet> answerSheets = ASListFactory.CreateAnswerSheetList(questions,QandADict, student.getId());
 
         CoverSheet coverSheet = CSFactory.CreateCoverSheet(level, student,

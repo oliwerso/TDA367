@@ -9,13 +9,13 @@ public class IDGenerator {
     private static final String numbers = "0123456789";
 
     public static String generateChars(){
-        String s = "";
+        StringBuilder s = new StringBuilder();
         for(int i = 0; i < 3; i++) {
             char letter = alphabet.charAt(random.nextInt(alphabet.length()));
-            s += letter;
+            s.append(letter);
         }
 
-        return s;
+        return s.toString();
     }
 
     public static String generateInts(){

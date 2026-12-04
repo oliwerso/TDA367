@@ -62,8 +62,6 @@ public class CoverSheetFactory {
             int index = randomGenerator.generateInt(0, answeredQuestions.size());
             answeredQuestions.set(index, !answeredQuestions.get(index));
         }
-
-
         return answeredQuestions;
 
     }
