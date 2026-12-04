@@ -21,7 +21,6 @@ public class ExamView extends Pane {
     private final Font font10;
     private final Font font8;
 
-
     public ExamView(Exam exam){
         font10= Font.fromTtf("Pixellari.ttf",10,8,11);
         font8= Font.fromTtf("PressStart2P.ttf",6,5,8); // 8px minsta möjliga
@@ -31,7 +30,6 @@ public class ExamView extends Pane {
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
         createTurnPageForwardArrow();
-
     }
 
     private void createBackground(){
@@ -51,7 +49,6 @@ public class ExamView extends Pane {
 
         AnimatedSprite cover = new AnimatedSprite(coverSheetSheet, "turnPage");
         cover.setPosition(180, 40 - GameSettings.getScreenHeightOffset());
-
 
         page.getChildren().add(cover);
 
@@ -77,7 +74,6 @@ public class ExamView extends Pane {
         addTextToAnswerSheets(answers);
 
         getChildren().addAll(pages);
-
     }
 
     private void createTurnPageForwardArrow(){

@@ -16,7 +16,6 @@ public class GameView extends Pane {
     private Sprite failStampSprite;
     private boolean lightOn = true;
 
-
     public GameView(ExamView examView){
         this.examView = examView;
         createBackground();
