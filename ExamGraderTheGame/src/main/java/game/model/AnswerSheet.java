@@ -6,12 +6,6 @@ public class AnswerSheet {
     private int pageNumber;
     private int questionNumber;
 
-    public AnswerSheet(String anonymousCode, String answer, int pageNumber, int questionNumber){
-        this.anonymousCode = anonymousCode;
-        this.answer = answer;
-        this.pageNumber = pageNumber;
-        this.questionNumber = questionNumber;
-    }
 
     public String getAnonymousCode() {
         return anonymousCode;

@@ -17,13 +17,13 @@ public class CoverSheetFactory {
     private RandomGenerator randomGenerator;
     public double Probability = 0.2; //TODO: slumpa chansen av slump av antalet fel. lägg det i level
 
-    public CoverSheet CreateCoverSheet(Level level, Student student, boolean invigilator, List<AnswerSheet> answerSheets) {
+    public CoverSheet CreateCoverSheet(Level level, Student student, List<Boolean> questions, int size) {
         CoverSheet coverSheet = new CoverSheet();
 
         Set<RandomizationType> RSTypes = level.getRandomizationTypes();
 
-        coverSheet.setSheetsAmount(this.GenerateSheetsAmount(RSTypes,answerSheets.size()));
-        coverSheet.setAnsweredQuestions(this.GenerateAnsweredQuestions(RSTypes, AnsweredQuestions));
+        coverSheet.setSheetsAmount(this.GenerateSheetsAmount(RSTypes,size));
+        coverSheet.setAnsweredQuestions(this.GenerateAnsweredQuestions(RSTypes, questions));
 
         coverSheet.setDate(this.GenerateDate(RSTypes, level)); //Date
 
@@ -52,12 +52,14 @@ public class CoverSheetFactory {
 
     }
 
-    private List<Boolean> GenerateAnsweredQuestions(Set<RandomizationType> RSTypes, List<Boolean> AnsweredQuestions) {
+    private List<Boolean> GenerateAnsweredQuestions(Set<RandomizationType> RSTypes, List<Boolean> answeredQuestions) {
         if(RSTypes.contains(RandomizationType.INVIGILATOR_APPROVAL) && randomGenerator.happens(Probability)) {
-
+            int index = randomGenerator.generateInt(0, answeredQuestions.size());
+            answeredQuestions.set(index, !answeredQuestions.get(index));
         }
 
-        return AnsweredQuestions;
+
+        return answeredQuestions;
 
     }
 

@@ -1,29 +1,60 @@
 package game.model.Factory;
 
 import game.model.*;
+import game.model.Generator.RandomGenerator;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 
 public class ExamFactory {
     Exam exam;
     protected CoverSheetFactory CSFactory;
-    protected AnswerSheetFactory ASFactory;
+    protected AnswerSheetListFactory ASListFactory;
+    private RandomGenerator RG;
 
+    private List<Boolean> answeredQuestion(List<Integer> allQuestions, List<Integer> selectedQuestions) {
+        List<Boolean> answeredQuestions = new ArrayList<>();
+
+        for (Integer question : allQuestions) {
+            answeredQuestions.add(selectedQuestions.contains(question));
+        }
+
+        return answeredQuestions;
+    }
 
     List<Student> students;
 
 
-    public ExamFactory(ExamStatus examStatus) {
+    public ExamFactory() {
         this.CSFactory = new CoverSheetFactory();
-        this.ASFactory = new AnswerSheetFactory();
+        this.ASListFactory = new AnswerSheetListFactory();
+        RG = new RandomGenerator();
     }
 
-    public Exam CreateExam(Level level, Student student, Boolean invigilatorApproval, List<AnswerSheet> answerSheets) {
+    public Exam CreateExam(Level level, Student student, Map<Integer,String> QandADict)
+    {
+        List<Integer> questions = new ArrayList<>(QandADict.keySet());
+        Collections.sort(questions);
 
-        CoverSheet coverSheet = CSFactory.CreateCoverSheet(level, student,invigilatorApproval, answerSheets);
+        List<Integer> selectedQuestions =
+                questions.subList(0, RG.generateInt(questions.size()-2, questions.size()+1));
+
+        List<Boolean> answeredQuestions =
+                answeredQuestion(questions, selectedQuestions);
+
+        List<AnswerSheet> answerSheets = ASListFactory.CreateAnswerSheetList(questions,QandADict, student.getId());
+
+        CoverSheet coverSheet = CSFactory.CreateCoverSheet(level, student,
+                answeredQuestions, answerSheets.size());
+
         this.exam = new Exam(coverSheet,answerSheets, level.getDate(), level.getExamType());
+
         return exam;
     }
+
+
 
 
 
