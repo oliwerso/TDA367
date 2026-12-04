@@ -58,7 +58,7 @@ public class CoverSheetFactory {
     }
 
     private List<Boolean> generateAnsweredQuestions(Set<RandomizationType> RSTypes, List<Boolean> answeredQuestions) {
-        if(RSTypes.contains(RandomizationType.INVIGILATOR_APPROVAL) && randomGenerator.happens(Probability)) {
+        if(RSTypes.contains(RandomizationType.ANSWERS_AMOUNT) && randomGenerator.happens(Probability)) {
             int index = randomGenerator.generateInt(0, answeredQuestions.size());
             answeredQuestions.set(index, !answeredQuestions.get(index));
         }
@@ -69,7 +69,7 @@ public class CoverSheetFactory {
     }
 
     private String generateStudentId(Set<RandomizationType> RSTypes, String id, String courseCode) {
-        if (RSTypes.contains(RandomizationType.INVIGILATOR_APPROVAL) && randomGenerator.happens(Probability)) {
+        if (RSTypes.contains(RandomizationType.STUDENT_ID) && randomGenerator.happens(Probability)) {
             id = IDGenerator.generateIncorrectID(id, courseCode);
         }
 
