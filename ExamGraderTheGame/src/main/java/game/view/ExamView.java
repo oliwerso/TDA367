@@ -8,7 +8,9 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ExamView extends Pane {
     private Exam exam;
@@ -18,7 +20,8 @@ public class ExamView extends Pane {
     private Sprite toDoSprite;
     private Sprite backgroundSprite;
     private final List<Sprite> checkButtons = new ArrayList<>();
-    private Sprite checkMark;
+    private final Map<Sprite, Sprite> marks = new HashMap<>();
+    private SpriteSheet checkMarkSheet;
 
     public ExamView(Exam exam){
         this.exam = exam;
@@ -65,6 +68,7 @@ public class ExamView extends Pane {
 
         getChildren().addAll(pages); // Ordning på dessa?? kanske kan bli fel.
     }
+
     private void createToDo(){
         SpriteSheet ToDo = new SpriteSheet("gameAnswerkey.png",150,150);
         toDoSprite = new Sprite(ToDo);
@@ -73,23 +77,24 @@ public class ExamView extends Pane {
     }
 
     private void createCheckButtons() {
-        SpriteSheet checkButtonSheet = new SpriteSheet("CheckMarkCircle.png", 7, 7);   // once
+        SpriteSheet checkButtonSheet = new SpriteSheet("CheckMarkCircle.png", 7, 7);
+        checkMarkSheet = new SpriteSheet("checkMark.png", 7, 7);          // once, shared by every mark
 
         int startX = 170;
         int startY = 80;
-        int spacing = 16;
+        int spacing = 12;
 
         for (int i = 0; i < 4; i++) {
+            int x = startX;
+            int y = startY + i * spacing;
+
             Sprite checkButton = new Sprite(checkButtonSheet);
-            checkButton.setPosition(startX, startY + i * spacing);
+            checkButton.setPosition(x, y);
             checkButtons.add(checkButton);
             getChildren().add(checkButton);
         }
     }
 
-    public List<Sprite> getCheckButtons() {
-        return checkButtons;
-    }
 
     private void createTurnPageForwardArrow(){
         SpriteSheet turnPageArrowSheet = new SpriteSheet("turnPageArrow.png",24,24);
@@ -98,6 +103,7 @@ public class ExamView extends Pane {
         turnPageForwardSprite.setPosition(380,220);
         getChildren().add(turnPageForwardSprite);
     }
+
     public void turnPageForward(int currentPage, Runnable onFinished) {
         AnimatedSprite page = (AnimatedSprite) pages.get(currentPage); // inte bra kod, om det hamnar vanliga sprites i listan vilket det kan... -- error
         Sprite nextPage = pages.get(currentPage + 1);
@@ -130,5 +136,17 @@ public class ExamView extends Pane {
 
     public Sprite getTurnPageBackwardSprite() {
         return turnPageBackwardSprite;
+    }
+
+    public Map<Sprite, Sprite> getMarks(){
+        return marks;
+    }
+
+    public SpriteSheet getMarkSpriteSheet(){
+        return checkMarkSheet;
+    }
+
+    public List<Sprite> getCheckButtons() {
+        return checkButtons;
     }
 }
