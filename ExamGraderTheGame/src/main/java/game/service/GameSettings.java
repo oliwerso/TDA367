@@ -3,6 +3,7 @@ package game.service;
 public class GameSettings {
     private static final int baseWidth = 480;
     private static final int baseHeight = 270;
+    private static final double maxCrop = 0.20;
 
     private static int screenWidth = baseWidth;
     private static int screenHeight = baseHeight;
@@ -41,11 +42,17 @@ public class GameSettings {
         setScreenHeight(baseHeight * screenScale);
     }
 
-    /** Biggest whole-number scale where the base size still fits the given area. */
     public static int fitScale(double availableWidth, double availableHeight) {
-        int byWidth = (int) Math.ceil(availableWidth / baseWidth);
-        int byHeight = (int) Math.ceil((availableHeight - screenHeightOffset) / baseHeight);
-        return Math.max(1, Math.max(byWidth, byHeight));   // max, not min: must cover both directions
+        double usableHeight = availableHeight - screenHeightOffset;
+
+        double exact = Math.max(availableWidth / baseWidth, usableHeight / baseHeight);
+        int up = Math.max(1, (int) Math.ceil(exact));
+
+        double cropWidth  = 1 - availableWidth / (baseWidth * up);
+        double cropHeight = 1 - usableHeight   / (baseHeight * up);
+        double crop = Math.max(cropWidth, cropHeight);
+
+        return (crop <= maxCrop || up == 1) ? up : up - 1;
     }
 
     public static int getBaseWidth()  { return baseWidth; }
