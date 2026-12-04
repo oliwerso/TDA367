@@ -30,7 +30,6 @@ public class ExamView extends Pane {
         createCoverSheet(this.exam.getCoverSheet());
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
-        createAnswerKey();
         createTurnPageForwardArrow();
 
     }
@@ -79,13 +78,6 @@ public class ExamView extends Pane {
 
         getChildren().addAll(pages);
 
-    }
-    private void createAnswerKey(){
-        SpriteSheet answerKeySheet = new SpriteSheet("gameAnswerkey.png",150,150);
-        answerKeySprite = new Sprite(answerKeySheet);
-        answerKeySprite.setPosition(60,30);
-
-        getChildren().add(answerKeySprite);
     }
 
     private void createTurnPageForwardArrow(){
@@ -156,6 +148,9 @@ public class ExamView extends Pane {
             pageNumber.setPosition(250,40);
             pages.get(i+1).getChildren().addAll(pageNumber,pagetext);
 
+            // Adding Question number to answerSheet
+            //TODO
+
         }
     }
 
@@ -181,7 +176,18 @@ public class ExamView extends Pane {
     }
     public void showPage(int pageIndex) {
         for (int i = 0; i < pages.size(); i++) {
-            pages.get(i).setVisible(i == pageIndex);
+            Pane page = pages.get(i);
+
+            page.setVisible(i == pageIndex);
+
+            if (i == pageIndex) {
+                showPageContent(page);
+            }
+        }
+    }
+    private void showPageContent(Pane page) {
+        for (var node : page.getChildren()) {
+            node.setVisible(true);
         }
     }
     private void hidePageContent(Pane page, AnimatedSprite paper) {
