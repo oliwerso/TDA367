@@ -67,10 +67,11 @@ public class ScreenController implements ScreenNavigator {
     public void showGameScreen(){
         // TODO flytta senare. endast för test.
         Media.play("click.mp3");
-        CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-HUR-765");
+        String answer = "Solution:\n\t2x+6=14\n\t2x=14-6=8\n\tx =8/2=4";
+        CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-SPD-765");
         List<AnswerSheet> answers = new ArrayList<>();
         for(int i = 1; i<5;i++) {
-            AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", "4"+ i, i, i);
+            AnswerSheet answerSheet = new AnswerSheet("MVE554-SPD-765", answer + (i - 1), i, i);
             answers.add(answerSheet);
         }
         Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING, ExamType.MATH);

@@ -28,7 +28,7 @@ public class ExamView extends Pane {
 
     public ExamView(Exam exam){
         fontBold = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
-        font= Font.fromTtf("PressStart2P.ttf",6,5,8); // 8px minsta möjliga
+        font= Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8); // 8px minsta möjliga
         this.exam = exam;
         createBackground();
         createCoverSheet(this.exam.getCoverSheet());
@@ -164,9 +164,9 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
-            TextSprite answer = new TextSprite(fontBold,answerSheets.get(i).getAnswer());
+            TextSprite answer = new TextSprite(font,answerSheets.get(i).getAnswer());
             answer.setFill(Color.BLACK);
-            answer.setPosition(280,160);
+            answer.setPosition(255,65);
             pages.get(i+1).getChildren().add(answer);
 
             // Adding pageNumber to answerSheet
