@@ -81,8 +81,8 @@ public class ExamView extends Pane {
         checkMarkSheet = new SpriteSheet("checkMark.png", 7, 7);          // once, shared by every mark
 
         int startX = 170;
-        int startY = 80;
-        int spacing = 12;
+        int startY = 72;
+        int spacing = 16;
 
         for (int i = 0; i < 4; i++) {
             int x = startX;
