@@ -1,5 +1,6 @@
 package game.controller;
 
+import com.almasb.fxgl.audio.Music;
 import game.model.*;
 import game.service.GameSettings;
 import game.view.ExamView;
@@ -32,12 +33,11 @@ public class ScreenController implements ScreenNavigator {
         this.stage = stage;
         this.levelManager = levelManager;
 
+        root.setStyle("-fx-background-color: black;");
+        scene = new Scene(root, GameSettings.getScreenWidth(), GameSettings.getScreenHeight());
         scene.setCursor(CursorSprite.getDEFAULT());
         Media.loop("BackgroundMain.mp3");
         Media.setVolume("BackgroundMain.mp3",0.5);
-
-        root.setStyle("-fx-background-color: black;");
-        scene = new Scene(root, GameSettings.getScreenWidth(), GameSettings.getScreenHeight());
 
         Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
         this.stage.setX(bounds.getMinX());
@@ -46,7 +46,7 @@ public class ScreenController implements ScreenNavigator {
         this.stage.setTitle("ExamGraderTheGame");
         this.stage.setScene(scene);
         this.stage.show();
-        
+
     }
 
     public void showHomeScreen() {
@@ -66,10 +66,12 @@ public class ScreenController implements ScreenNavigator {
 
     public void showGameScreen(){
         // TODO flytta senare. endast för test.
+        Media.play("click.mp3");
+
         CoverSheet coverSheet = new CoverSheet(3,3,true,true,"6tsywg1kk");
         List<AnswerSheet> answers = new ArrayList<>();
         for(int i = 1; i<4;i++) {
-            AnswerSheet answerSheet = new AnswerSheet("6tsywg1kk", "4", i, i);
+            AnswerSheet answerSheet = new AnswerSheet("TDA367-0095", "4", i, i);
             answers.add(answerSheet);
         }
         Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING, ExamType.MATH);
