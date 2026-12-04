@@ -158,19 +158,19 @@ public class ExamView extends Pane {
         for (int i = 0; i<answerSheets.size(); i++){
             //Adding anonymousCode to answerSheet
             TextSprite code = new TextSprite(fontBold, answerSheets.get(i).getAnonymousCode());
-            code.setFill(Color.BLACK);
+            code.setFill(Color.web("341f11"));
             code.setPosition(280,45);
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
             TextSprite answer = new TextSprite(font,answerSheets.get(i).getAnswer());
-            answer.setFill(Color.BLACK);
+            answer.setFill(Color.web("341f11"));
             answer.setPosition(255,65);
             pages.get(i+1).getChildren().add(answer);
 
             // Adding pageNumber to answerSheet
             TextSprite pageNumber = new TextSprite(font,String.valueOf(answerSheets.get(i).getPageNumber()));
-            pageNumber.setFill(Color.BLACK);
+            pageNumber.setFill(Color.web("341f11"));
             pageNumber.setPosition(390,31);
             pages.get(i+1).getChildren().add(pageNumber);
 
