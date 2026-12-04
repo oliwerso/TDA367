@@ -65,7 +65,7 @@ public class ExamView extends Pane {
     }
 
     private void createAnswerSheets(List<AnswerSheet> answers){
-        SpriteSheet answersSheet = new SpriteSheet("gameExamSpriteSheet.png",230,250);
+        SpriteSheet answersSheet = new SpriteSheet("gameExamAnswer.png",230,250);
         answersSheet.define("turnPage",0,100);
 
         for (AnswerSheet answer : answers) {
@@ -120,8 +120,7 @@ public class ExamView extends Pane {
         getChildren().add(turnPageForwardSprite);
     }
     private void addInformationToCoverSheet(CoverSheet coverSheet){
-        // Adding StudentID to coverSheet
-
+        // Adding StudentID to coverSheet22222
         TextSprite code = new TextSprite(fontBold,coverSheet.getStudentID());
         code.setFill(Color.BLACK);
         code.setPosition(280,40);
@@ -170,13 +169,10 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(answer);
 
             // Adding pageNumber to answerSheet
-            TextSprite pageNumber = new TextSprite(fontBold,String.valueOf(answerSheets.get(i).getPageNumber()));
-            TextSprite pagetext = new TextSprite(font,"Page:");
-            pagetext.setFill(Color.BLACK);
+            TextSprite pageNumber = new TextSprite(font,String.valueOf(answerSheets.get(i).getPageNumber()));
             pageNumber.setFill(Color.BLACK);
-            pagetext.setPosition(246,30);
-            pageNumber.setPosition(250,40);
-            pages.get(i+1).getChildren().addAll(pageNumber,pagetext);
+            pageNumber.setPosition(390,31);
+            pages.get(i+1).getChildren().add(pageNumber);
 
             // Adding Question number to answerSheet
             //TODO
