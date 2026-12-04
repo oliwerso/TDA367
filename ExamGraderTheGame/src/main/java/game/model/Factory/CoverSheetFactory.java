@@ -19,7 +19,7 @@ public class CoverSheetFactory {
     public double Probability = 0.2; //TODO: slumpa chansen av slump av antalet fel. lägg det i level
 
 
-    public CoverSheet CreateCoverSheet(Level level, Student student, List<Boolean> questions, int size, String examCategory) {
+    public CoverSheet CreateCoverSheet(Level level, Student student, List<Boolean> questions, int size, String courseCode) {
 
         CoverSheet coverSheet = new CoverSheet();
 
@@ -30,13 +30,15 @@ public class CoverSheetFactory {
 
         coverSheet.setDate(this.generateDate(RSTypes, level)); //Date
 
-        coverSheet.setStudentID(generateStudentId(RSTypes, student.getId(), examCategory));
+        coverSheet.setStudentID(generateStudentId(RSTypes, student.getId(), courseCode));
 
         coverSheet.setInvigilatorApproval(generateInvigilatorApproval(RSTypes));
         coverSheet.setStudentApproval(generateStudentApproval(RSTypes));
 
         return coverSheet;
     }
+
+    //Generating methods
 
     private LocalDate generateDate(Set<RandomizationType> RSTypes, Level level) {
         if(RSTypes.contains(RandomizationType.DATE) && randomGenerator.happens(Probability)) {
@@ -66,9 +68,9 @@ public class CoverSheetFactory {
 
     }
 
-    private String generateStudentId(Set<RandomizationType> RSTypes, String id, String examCategory) {
+    private String generateStudentId(Set<RandomizationType> RSTypes, String id, String courseCode) {
         if (RSTypes.contains(RandomizationType.INVIGILATOR_APPROVAL) && randomGenerator.happens(Probability)) {
-            id = IDGenerator.generateIncorrectID(id, examCategory);
+            id = IDGenerator.generateIncorrectID(id, courseCode);
         }
 
         return id;

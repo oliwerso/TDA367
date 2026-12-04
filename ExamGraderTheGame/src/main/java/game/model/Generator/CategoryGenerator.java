@@ -1,10 +1,14 @@
 package game.model.Generator;
 
-public class CategoryGenerator {
+import game.model.ExamType;
 
-    public static String GenerateCategory(){
-    //TODO: use the enum to determine the examtype
-        return "TDA367";
+public class CategoryGenerator {
+    public static String Generate(ExamType examType){
+        if(examType== examType.PROGRAMMING){
+            return "TDA367";
+        }
+        else if(examType== examType.MATH){return "MVE665";}
+        return "Multiplechice";
     }
 }
 

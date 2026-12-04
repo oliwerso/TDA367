@@ -1,6 +1,7 @@
 package game.model.Factory;
 
 import game.model.*;
+import game.model.Generator.CategoryGenerator;
 import game.model.Generator.RandomGenerator;
 
 import java.util.ArrayList;
@@ -12,7 +13,8 @@ public class ExamFactory {
     Exam exam;
     protected CoverSheetFactory CSFactory;
     protected AnswerSheetListFactory ASListFactory;
-    private RandomGenerator RG;
+    private CategoryGenerator categoryGenerator;
+    private final RandomGenerator RG;
 
     private List<Boolean> answeredQuestion(List<Integer> allQuestions, List<Integer> selectedQuestions) {
         List<Boolean> answeredQuestions = new ArrayList<>();
@@ -33,8 +35,8 @@ public class ExamFactory {
         RG = new RandomGenerator();
     }
 
-    public Exam CreateExam(Level level, Student student, Map<Integer,String> QandADict)
-    {
+    public Exam CreateExam(Level level, Student student, Map<Integer,String> QandADict){
+        String coursecode = CategoryGenerator.Generate(level.getExamType());
         List<Integer> questions = new ArrayList<>(QandADict.keySet());
         Collections.sort(questions);
 
@@ -47,17 +49,11 @@ public class ExamFactory {
         List<AnswerSheet> answerSheets = ASListFactory.CreateAnswerSheetList(questions,QandADict, student.getId());
 
         CoverSheet coverSheet = CSFactory.CreateCoverSheet(level, student,
-                answeredQuestions, answerSheets.size(), "TDA367");
+                answeredQuestions, answerSheets.size(), coursecode);
 
         this.exam = new Exam(coverSheet,answerSheets, level.getDate(), level.getExamType());
 
         return exam;
     }
-
-
-
-
-
-
 
 }
