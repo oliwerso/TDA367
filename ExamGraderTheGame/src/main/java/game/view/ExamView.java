@@ -23,12 +23,12 @@ public class ExamView extends Pane {
     private final List<Sprite> checkButtons = new ArrayList<>();
     private final Map<Sprite, Sprite> marks = new HashMap<>();
     private SpriteSheet checkMarkSheet;
-    private final Font font10;
-    private final Font font8;
+    private final Font fontBold;
+    private final Font font;
 
     public ExamView(Exam exam){
-        font10= Font.fromTtf("Pixellari.ttf",10,8,11);
-        font8= Font.fromTtf("PressStart2P.ttf",6,5,8); // 8px minsta möjliga
+        fontBold = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
+        font= Font.fromTtf("PressStart2P.ttf",6,5,8); // 8px minsta möjliga
         this.exam = exam;
         createBackground();
         createCoverSheet(this.exam.getCoverSheet());
@@ -122,7 +122,7 @@ public class ExamView extends Pane {
     private void addInformationToCoverSheet(CoverSheet coverSheet){
         // Adding StudentID to coverSheet
 
-        TextSprite code = new TextSprite(font10,coverSheet.getStudentID());
+        TextSprite code = new TextSprite(fontBold,coverSheet.getStudentID());
         code.setFill(Color.BLACK);
         code.setPosition(280,40);
         pages.get(0).getChildren().add(code);
@@ -145,7 +145,7 @@ public class ExamView extends Pane {
         // TODO
 
         //Submitted pages adding to coverSheet
-        TextSprite submittedPages = new TextSprite(font10, String.valueOf(coverSheet.getSheetsAmount()));
+        TextSprite submittedPages = new TextSprite(fontBold, String.valueOf(coverSheet.getSheetsAmount()));
         submittedPages.setFill(Color.BLACK);
         submittedPages.setPosition(343,158);
         pages.get(0).getChildren().add(submittedPages);
@@ -156,24 +156,22 @@ public class ExamView extends Pane {
     }
 
     private void addTextToAnswerSheets(List<AnswerSheet> answerSheets){
-        Font font = Font.fromTtf("Perfect_DOS_VGA_437.ttf",11,9,13);
-
         for (int i = 0; i<answerSheets.size(); i++){
             //Adding anonymousCode to answerSheet
-            TextSprite code = new TextSprite(font, answerSheets.get(i).getAnonymousCode());
+            TextSprite code = new TextSprite(fontBold, answerSheets.get(i).getAnonymousCode());
             code.setFill(Color.BLACK);
-            code.setPosition(280,40);
+            code.setPosition(280,45);
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
-            TextSprite answer = new TextSprite(font,answerSheets.get(i).getAnswer());
+            TextSprite answer = new TextSprite(fontBold,answerSheets.get(i).getAnswer());
             answer.setFill(Color.BLACK);
             answer.setPosition(280,160);
             pages.get(i+1).getChildren().add(answer);
 
             // Adding pageNumber to answerSheet
-            TextSprite pageNumber = new TextSprite(font,String.valueOf(answerSheets.get(i).getPageNumber()));
-            TextSprite pagetext = new TextSprite(font8,"Page:");
+            TextSprite pageNumber = new TextSprite(fontBold,String.valueOf(answerSheets.get(i).getPageNumber()));
+            TextSprite pagetext = new TextSprite(font,"Page:");
             pagetext.setFill(Color.BLACK);
             pageNumber.setFill(Color.BLACK);
             pagetext.setPosition(246,30);

@@ -69,7 +69,7 @@ public class ScreenController implements ScreenNavigator {
         Media.play("click.mp3");
         CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-HUR-765");
         List<AnswerSheet> answers = new ArrayList<>();
-        for(int i = 1; i<4;i++) {
+        for(int i = 1; i<5;i++) {
             AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", "4"+ i, i, i);
             answers.add(answerSheet);
         }
