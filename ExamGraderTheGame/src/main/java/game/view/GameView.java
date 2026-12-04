@@ -16,6 +16,7 @@ public class GameView extends Pane {
     private Sprite passStampSprite;
     private Sprite failStampSprite;
     private boolean lightOn = true;
+    private Sprite submitButton;
 
     public GameView(ExamView examView){
         this.examView = examView;
@@ -24,6 +25,7 @@ public class GameView extends Pane {
         createPassAndFailStamps();
         crateComputerSprite();
         createLampSprits();
+        createSubmitButton();
     }
 
     private void createBackground(){
@@ -109,4 +111,15 @@ public class GameView extends Pane {
     public Sprite getPassStampSprite(){return passStampSprite;}
 
     public Sprite getFailStampSprite(){return failStampSprite;}
+
+    public void createSubmitButton(){
+        SpriteSheet submitSheet = new SpriteSheet("submitButton.png",88,32);
+        submitButton = new Sprite(submitSheet);
+        submitButton.setPosition(40, 210);
+        getChildren().add(submitButton);
+    }
+
+    public Sprite getSubmitButton(){
+        return submitButton;
+    }
 }

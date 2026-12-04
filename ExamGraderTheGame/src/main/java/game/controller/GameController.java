@@ -27,5 +27,6 @@ public class GameController {
         //Stamps Draggable
         Draggable.enable(view.getFailStampSprite(),Color.WHITE);
         Draggable.enable(view.getPassStampSprite(),Color.WHITE);
+        Clickable.enable(view.getSubmitButton(), () -> {}, Color.WHITE);
     }
 }
