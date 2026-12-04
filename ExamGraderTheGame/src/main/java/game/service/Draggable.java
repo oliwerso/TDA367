@@ -13,6 +13,7 @@ public final class Draggable{
         double[] offset = new double[2];
 
         sprite.setOnMousePressed(e -> {
+            sprite.toFront();
             offset[0] = e.getSceneX() - sprite.getLayoutX();
             offset[1] = e.getSceneY() - sprite.getLayoutY();
         });
