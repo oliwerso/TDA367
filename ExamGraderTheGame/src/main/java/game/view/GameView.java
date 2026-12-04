@@ -17,6 +17,8 @@ public class GameView extends Pane {
     private Sprite failStampSprite;
     private boolean lightOn = true;
     private Sprite submitButton;
+    private Sprite clock;
+    private Sprite papers;
 
     public GameView(ExamView examView){
         this.examView = examView;
@@ -26,6 +28,8 @@ public class GameView extends Pane {
         crateComputerSprite();
         createLampSprits();
         createSubmitButton();
+        createClockSprite();
+        createExamPapers();
     }
 
     private void createBackground(){
@@ -36,6 +40,22 @@ public class GameView extends Pane {
 
         getChildren().add(backgroundSprite);
     }
+
+    private void createClockSprite(){
+        SpriteSheet clockSheet = new SpriteSheet("clock(2).png",52,35);
+        clock = new Sprite(clockSheet);
+
+        clock.setPosition(305,150-GameSettings.getScreenHeightOffset());
+        getChildren().add(clock);
+    }
+    private void createExamPapers(){
+        SpriteSheet examPaperSheet = new SpriteSheet("examPappers.png",100,130);
+        papers = new Sprite(examPaperSheet);
+
+        papers.setPosition(387,139-GameSettings.getScreenHeightOffset());
+        getChildren().add(papers);
+    }
+
     private void createExamSprite(){
         SpriteSheet examSheet = new SpriteSheet("gameExamPaper.png",135,89);
         examSprite = new Sprite(examSheet);
