@@ -2,6 +2,7 @@ package game.model.Factory;
 
 import game.model.*;
 import game.model.Generator.DateGenerator;
+import game.model.Generator.IDGenerator;
 import game.model.Generator.NumberGenerator;
 import game.model.Generator.RandomGenerator;
 
@@ -12,30 +13,32 @@ import java.util.Set;
 
 
 public class CoverSheetFactory {
-    private NumberGenerator numberGenerator;
     private DateGenerator dateGenerator;
     private RandomGenerator randomGenerator;
+    private IDGenerator idGenerator;
     public double Probability = 0.2; //TODO: slumpa chansen av slump av antalet fel. lägg det i level
 
-    public CoverSheet CreateCoverSheet(Level level, Student student, List<Boolean> questions, int size) {
+
+    public CoverSheet CreateCoverSheet(Level level, Student student, List<Boolean> questions, int size, String examCategory) {
+
         CoverSheet coverSheet = new CoverSheet();
 
         Set<RandomizationType> RSTypes = level.getRandomizationTypes();
 
-        coverSheet.setSheetsAmount(this.GenerateSheetsAmount(RSTypes,size));
-        coverSheet.setAnsweredQuestions(this.GenerateAnsweredQuestions(RSTypes, questions));
+        coverSheet.setSheetsAmount(this.generateSheetsAmount(RSTypes,size));
+        coverSheet.setAnsweredQuestions(this.generateAnsweredQuestions(RSTypes, questions));
 
-        coverSheet.setDate(this.GenerateDate(RSTypes, level)); //Date
+        coverSheet.setDate(this.generateDate(RSTypes, level)); //Date
 
-        coverSheet.setStudentID(student.getId());
+        coverSheet.setStudentID(generateStudentId(RSTypes, student.getId(), examCategory));
 
-        coverSheet.setInvigilatorApproval(GenerateInvigilatorApproval(RSTypes));
-        coverSheet.setStudentApproval(GenerateStudentApproval(RSTypes));
+        coverSheet.setInvigilatorApproval(generateInvigilatorApproval(RSTypes));
+        coverSheet.setStudentApproval(generateStudentApproval(RSTypes));
 
         return coverSheet;
     }
 
-    private LocalDate GenerateDate(Set<RandomizationType> RSTypes, Level level) {
+    private LocalDate generateDate(Set<RandomizationType> RSTypes, Level level) {
         if(RSTypes.contains(RandomizationType.DATE) && randomGenerator.happens(Probability)) {
             return dateGenerator.Generate();
         }
@@ -43,7 +46,7 @@ public class CoverSheetFactory {
         return level.getDate();
 
     }
-    private int GenerateSheetsAmount(Set<RandomizationType> RSTypes, int Amount){
+    private int generateSheetsAmount(Set<RandomizationType> RSTypes, int Amount){
         if(RSTypes.contains(RandomizationType.SHEETS_AMOUNT) && randomGenerator.happens(Probability)) {
             return NumberGenerator.GenerateAmountofSheet(Amount);
         }
@@ -52,7 +55,7 @@ public class CoverSheetFactory {
 
     }
 
-    private List<Boolean> GenerateAnsweredQuestions(Set<RandomizationType> RSTypes, List<Boolean> answeredQuestions) {
+    private List<Boolean> generateAnsweredQuestions(Set<RandomizationType> RSTypes, List<Boolean> answeredQuestions) {
         if(RSTypes.contains(RandomizationType.INVIGILATOR_APPROVAL) && randomGenerator.happens(Probability)) {
             int index = randomGenerator.generateInt(0, answeredQuestions.size());
             answeredQuestions.set(index, !answeredQuestions.get(index));
@@ -63,15 +66,15 @@ public class CoverSheetFactory {
 
     }
 
-    private String studentIdGenerator(Set<RandomizationType> RSTypes){
-        if(RSTypes.contains(RandomizationType.INVIGILATOR_APPROVAL) && randomGenerator.happens(Probability)) {
-
+    private String generateStudentId(Set<RandomizationType> RSTypes, String id, String examCategory) {
+        if (RSTypes.contains(RandomizationType.INVIGILATOR_APPROVAL) && randomGenerator.happens(Probability)) {
+            id = IDGenerator.generateIncorrectID(id, examCategory);
         }
 
-        return "";
+        return id;
     }
 
-    private Boolean GenerateInvigilatorApproval(Set<RandomizationType> RSTypes){
+    private Boolean generateInvigilatorApproval(Set<RandomizationType> RSTypes){
 
         boolean invigilator;
 
@@ -84,7 +87,7 @@ public class CoverSheetFactory {
         return invigilator;
     }
 
-    private Boolean GenerateStudentApproval(Set<RandomizationType> RSTypes){
+    private Boolean generateStudentApproval(Set<RandomizationType> RSTypes){
 
         boolean studentApproval;
 

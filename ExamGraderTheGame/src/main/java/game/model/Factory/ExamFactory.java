@@ -47,7 +47,7 @@ public class ExamFactory {
         List<AnswerSheet> answerSheets = ASListFactory.CreateAnswerSheetList(questions,QandADict, student.getId());
 
         CoverSheet coverSheet = CSFactory.CreateCoverSheet(level, student,
-                answeredQuestions, answerSheets.size());
+                answeredQuestions, answerSheets.size(), "TDA367");
 
         this.exam = new Exam(coverSheet,answerSheets, level.getDate(), level.getExamType());
 

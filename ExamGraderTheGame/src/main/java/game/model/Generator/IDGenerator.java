@@ -32,4 +32,29 @@ public class IDGenerator {
        return ExamCategory + "-" + generateInts() + "-" + generateChars();
     }
 
+    public static String generateIncorrectID(String id, String idStart) {
+
+        StringBuilder result = new StringBuilder(id);
+
+
+        int index = random.nextInt(idStart.length()+1, 13);
+
+        char original = result.charAt(index);
+        char replacement;
+
+        if (Character.isDigit(original)) {
+            do {
+                replacement = numbers.charAt(random.nextInt(numbers.length()));
+            } while (replacement == original);
+        } else {
+            do {
+                replacement = alphabet.charAt(random.nextInt(alphabet.length()));
+            } while (replacement == original);
+        }
+
+        result.setCharAt(index, replacement);
+
+        return result.toString();
+    }
+
 }
