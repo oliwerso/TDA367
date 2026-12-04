@@ -8,10 +8,6 @@ import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
-import java.util.ArrayList;
-import java.util.List;
-
-
 public class Game extends Application{
 
     @Override
