@@ -1,7 +1,9 @@
 package game.controller;
 
 import game.model.LevelManager;
+import game.service.CursorSprite;
 import game.service.GameSettings;
+import game.service.Media;
 import game.view.HomeView;
 import game.view.LevelView;
 import javafx.geometry.Rectangle2D;
@@ -29,7 +31,9 @@ public class ScreenController implements ScreenNavigator {
         Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
         this.stage.setX(bounds.getMinX());
         this.stage.setY(bounds.getMinY());
-
+        scene.setCursor(CursorSprite.getDEFAULT());
+        Media.loop("BackgroundMain.mp3");
+        Media.setVolume("BackgroundMain.mp3",0.5);
         this.stage.setTitle("ExamGraderTheGame");
         this.stage.setScene(scene);
         this.stage.show();
@@ -43,9 +47,10 @@ public class ScreenController implements ScreenNavigator {
     }
 
     public void showLevelScreen() {
+        Media.play("click.mp3");
+
         LevelView view = new LevelView();
         LevelController levelController = new LevelController(this, view, levelManager);
-
         show(view);
     }
 

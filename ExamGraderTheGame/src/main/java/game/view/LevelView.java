@@ -57,7 +57,7 @@ public class LevelView extends Pane {
         levelCirkelSprites.get(2).setPosition(291,185-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(3).setPosition(392,110-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(4).setPosition(506,233-GameSettings.getScreenHeightOffset());
-        levelCirkelSprites.get(5).setPosition(580,49-GameSettings.getScreenHeightOffset());
+        levelCirkelSprites.get(5).setPosition(579,73-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(6).setPosition(703,155-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(7).setPosition(829,71-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(8).setPosition(934,191-GameSettings.getScreenHeightOffset());
