@@ -11,8 +11,8 @@ public class StudentFactory {
     //Behöver student spara exam type då den används av exam och PC
 
 
-    public StudentFactory(IDGenerator idGenerator) {
-        this.idGenerator = new IDGenerator();
+    public StudentFactory(IDGenerator idGenerator, IDGenerator idGenerator1) {
+        this.idGenerator = idGenerator1;
         this.nameGenerator = new NameGenerator();
     }
 

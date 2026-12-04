@@ -27,7 +27,7 @@ public class AnswerSheetListFactory {
 
             for (int i = 0; i < amountOfSheets; i++) {
 
-                AnswerSheet sheet = AnswerSheetFactory.createAnswerSheet(questionNumber, pageNumber, answersDict,anonymousCode);
+                AnswerSheet sheet = ASFactory.createAnswerSheet(questionNumber, pageNumber, answersDict,anonymousCode);
                 answerSheetList.add(sheet);
                 pageNumber++;
             }
