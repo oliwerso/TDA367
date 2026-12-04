@@ -1,6 +1,8 @@
 # ExamGraderTheGame
 
-A pixel-art game where you play as an exam grader.
+A pixel-art game where you play as an exam grader. This is not yet done!
+What is currently possible in the game is only an estimation of what it will look and feel like. It os not possble to grade an exam yet, however, you can click
+in check boxes and you can scroll through pages.
 
 Built with **Java** and **JavaFX** as a group project
 
@@ -17,7 +19,7 @@ Built with **Java** and **JavaFX** as a group project
 ## Requirements
 
 - **JDK 27** with JavaFX included (we use **Liberica Full JDK**)
-- [Maven
+- Maven
 - IntelliJ IDEA is recommended
 
 
