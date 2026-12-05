@@ -1,8 +1,6 @@
 package game.view;
 
-import game.service.GameSettings;
-import game.service.Sprite;
-import game.service.SpriteSheet;
+import game.service.*;
 import javafx.scene.layout.Pane;
 
 public class GameView extends Pane {
@@ -19,6 +17,7 @@ public class GameView extends Pane {
     public GameView(ExamView examView){
         this.examView = examView;
         createBackground();
+        createRainWindow();
         createExamSprite();
         createPassAndFailStamps();
         crateComputerSprite();
@@ -32,6 +31,14 @@ public class GameView extends Pane {
         backgroundSprite.setPosition(0,-GameSettings.getScreenHeightOffset());
 
         getChildren().add(backgroundSprite);
+    }
+    private void createRainWindow(){
+        SpriteSheet sheet = new SpriteSheet("gameRainWindow.png",170,120);
+        sheet.define("rain",0,150);
+        AnimatedSprite window = new AnimatedSprite(sheet,"rain");
+        window.setPosition(20,10-GameSettings.getScreenHeightOffset());
+        window.loop();
+        getChildren().add(window);
     }
     private void createExamSprite(){
         SpriteSheet examSheet = new SpriteSheet("gameExamPaper.png",135,89);
