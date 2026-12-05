@@ -7,6 +7,7 @@ import game.service.*;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,7 +17,6 @@ public class ExamView extends Pane {
     private List<AnimatedSprite> pageSprites = new ArrayList<>();
     private Sprite turnPageForwardSprite;
     private Sprite turnPageBackwardSprite;
-    private Sprite answerKeySprite;
     private Sprite backgroundSprite;
     private final Font font10;
     private final Font font8;
@@ -106,7 +106,12 @@ public class ExamView extends Pane {
             pages.get(0).getChildren().add(checkStudentSprite);
         }
         // Date adding to coverSheet
-        // TODO
+        LocalDate date = coverSheet.getDate();
+        TextSprite dateText = new TextSprite(font10, date.toString());
+        dateText.setFill(Color.BLACK);
+        dateText.setPosition(280,220);
+        pages.get(0).getChildren().add(dateText);
+
 
         //Submitted pages adding to coverSheet
         TextSprite submittedPages = new TextSprite(font10, String.valueOf(coverSheet.getSheetsAmount()));
@@ -137,12 +142,9 @@ public class ExamView extends Pane {
 
             // Adding pageNumber to answerSheet
             TextSprite pageNumber = new TextSprite(font,String.valueOf(answerSheets.get(i).getPageNumber()));
-            TextSprite pagetext = new TextSprite(font8,"Page:");
-            pagetext.setFill(Color.BLACK);
             pageNumber.setFill(Color.BLACK);
-            pagetext.setPosition(246,30);
             pageNumber.setPosition(250,40);
-            pages.get(i+1).getChildren().addAll(pageNumber,pagetext);
+            pages.get(i+1).getChildren().add(pageNumber);
 
             // Adding Question number to answerSheet
             //TODO
