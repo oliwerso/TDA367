@@ -1,6 +1,7 @@
 package game.controller;
 
 import game.service.Clickable;
+import game.service.Media;
 import game.view.HomeView;
 import javafx.scene.paint.Color;
 
@@ -22,6 +23,7 @@ public class HomeController {
         Clickable.enable(view.getSettings(),this:: playGame, Color.WHITE);
     }
     public void playGame(){
+        Media.play("click.mp3");
         System.out.println("play GAme!!!!");
     }
 }

@@ -1,9 +1,10 @@
 package game.controller;
 
 import game.model.*;
+import game.view.*;
+import game.service.CursorSprite;
 import game.service.GameSettings;
-import game.view.ExamView;
-import game.view.GameView;
+import game.service.Media;
 import game.view.HomeView;
 import game.view.LevelView;
 import javafx.scene.Scene;
@@ -23,6 +24,9 @@ public class ScreenController implements ScreenNavigator{
         this.stage = stage;
         this.levelManager = levelManager;
         scene = new Scene(new Pane(), GameSettings.getScreenWidth(),GameSettings.getScreenHeight());
+        scene.setCursor(CursorSprite.getDEFAULT());
+        Media.loop("BackgroundMain.mp3");
+        Media.setVolume("BackgroundMain.mp3",0.5);
         this.stage.setTitle("ExamGraderTheGame");
         this.stage.setScene(scene);
         this.stage.show();
@@ -36,9 +40,9 @@ public class ScreenController implements ScreenNavigator{
     }
 
     public void showLevelScreen(){
+        Media.play("click.mp3");
         LevelView view = new LevelView();
         LevelController levelController = new LevelController(this, view, levelManager);
-
         scene.setRoot(view);
     }
 
