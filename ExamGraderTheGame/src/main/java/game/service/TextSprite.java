@@ -22,31 +22,37 @@ public class TextSprite extends BaseSprite{
     public void setOutline(Color c)   { this.outline = c;    render(); }
 
     private void render() {
-        int w = font.getLetterWidth();
         int h = font.getLetterHeight();
 
         String[] lines = text.split("\n", -1);
+
         int widest = 0;
-        for (String line : lines) widest = Math.max(widest, line.length()); // Gets the widest part of the text
+        for (String line : lines) {
+            int lineWidth = 0;
+            for (char c : line.toCharArray()) lineWidth += font.getCharacterWidth(c);
+            widest = Math.max(widest, lineWidth);
+        }
 
         WritableImage img = new WritableImage(
-                Math.max(1, widest * w) + PAD * 2,
+                Math.max(1, widest) + PAD * 2,
                 Math.max(1, lines.length * h) + PAD * 2);
         PixelWriter writer = img.getPixelWriter();
         PixelReader reader = font.getImage().getPixelReader();
 
         for (int row = 0; row < lines.length; row++) {
-            for (int col = 0; col < lines[row].length(); col++) {
-                Rectangle2D r = font.getCharacter(lines[row].charAt(col));
-                if (r == null) continue;
-                writer.setPixels(PAD + col * w, PAD + row * h,
-                        (int) r.getWidth(), (int) r.getHeight(),
-                        reader, (int) r.getMinX(), (int) r.getMinY());
+            int x = PAD;
+            for (char c : lines[row].toCharArray()) {
+                Rectangle2D r = font.getCharacter(c);
+                if (r != null) {
+                    writer.setPixels(x, PAD + row * h,
+                            (int) r.getWidth(), (int) r.getHeight(),
+                            reader, (int) r.getMinX(), (int) r.getMinY());
+                }
+                x += font.getCharacterWidth(c);
             }
         }
 
         Image result = img;
-        // If properties are set
         if (fill != null)    result = SpriteSheet.recolor(result, fill);
         if (outline != null) result = SpriteSheet.createOutline(result, outline);
         setImage(SpriteSheet.scaleNearest(result, GameSettings.getScreenScale()));
