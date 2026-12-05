@@ -73,8 +73,7 @@ public class ScreenController implements ScreenNavigator{
         Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING,date1, ExamType.MATH);
 
         ExamView examView = new ExamView(exam);
-        ComputerView computerView = new ComputerView();
-        GameView view = new GameView(examView, computerView);
+        GameView view = new GameView(examView);
         ExamController examC = new ExamController(exam,examView);
         GameController controller = new GameController(this, view);
         show(view);
