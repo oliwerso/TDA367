@@ -1,7 +1,7 @@
 package game;
 
 import game.controller.ScreenController;
-import game.model.LevelManager;
+import game.model.*;
 import game.service.*;
 import javafx.application.Application;
 import javafx.geometry.Rectangle2D;
@@ -22,7 +22,6 @@ public class Game extends Application{
 
         ScreenController controller = new ScreenController(stage,levelManager);
         controller.showHomeScreen();
-
     }
 
     public static void main(String[] args) {
