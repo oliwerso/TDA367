@@ -33,6 +33,8 @@ public class GameView extends Pane {
         getChildren().add(backgroundSprite);
     }
     private void createRainWindow(){
+        Media.play("rain.mp3");
+        Media.setVolume("rain.mp3", 0.1);
         SpriteSheet sheet = new SpriteSheet("gameRainWindow.png",170,120);
         sheet.define("rain",0,150);
         AnimatedSprite window = new AnimatedSprite(sheet,"rain");
