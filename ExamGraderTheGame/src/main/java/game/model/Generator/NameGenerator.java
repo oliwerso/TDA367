@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Random;
 
 public class NameGenerator {
-    private final static Path First = Path.of("src/resources/FirstNames.txt");
-    private final static Path Last = Path.of("src/resources/LastNames.txt");
+    private final static Path First = Path.of("game/FirstNames.txt");
+    private final static Path Last = Path.of("game/LastNames.txt");
     private static final Random random = new Random();
     static List<String> FirstNameList;
 
