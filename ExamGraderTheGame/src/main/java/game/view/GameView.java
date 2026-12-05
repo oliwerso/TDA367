@@ -7,6 +7,7 @@ import javafx.scene.layout.Pane;
 
 public class GameView extends Pane {
     private ExamView examView;
+    private ComputerView computerView;
     private Sprite examSprite;
     private Sprite toggleLightSprite;
     private Sprite lampLightSprite;
@@ -16,8 +17,9 @@ public class GameView extends Pane {
     private Sprite failStampSprite;
     private boolean lightOn = true;
 
-    public GameView(ExamView examView){
+    public GameView(ExamView examView, ComputerView computerView){
         this.examView = examView;
+        this.computerView = computerView;
         createBackground();
         createExamSprite();
         createPassAndFailStamps();
@@ -91,12 +93,14 @@ public class GameView extends Pane {
         getChildren().remove(examView);
     }
     public void createComputerView(){
-        // TODO skapa dator vyn
+        getChildren().add(computerView);
     }
     public void closeComputerView(){
-        //TODO stäng dator vy
+        getChildren().remove(computerView);
     }
     public ExamView getExamView(){return examView;}
+
+    public ComputerView getComputerView(){return computerView;}
 
     public Sprite getExamSprite(){return examSprite;}
 
