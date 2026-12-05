@@ -10,6 +10,14 @@ public class CoverSheet{
     private String studentID;
     private LocalDate date;
 
+    public CoverSheet(int answersAmount, int sheetsAmount, boolean invigilatorApproval, boolean studentApproval, String studentID ,LocalDate date) {
+        this.answersAmount = answersAmount;
+        this.sheetsAmount = sheetsAmount;
+        this.invigilatorApproval = invigilatorApproval;
+        this.studentApproval = studentApproval;
+        this.studentID = studentID;
+        this.date = date;
+    }
 
     //getters
     public int getAnswersAmount() {return answersAmount;}

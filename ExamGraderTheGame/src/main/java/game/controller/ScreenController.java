@@ -1,6 +1,7 @@
 package game.controller;
 
-import game.model.LevelManager;
+import game.model.*;
+import game.view.*;
 import game.service.CursorSprite;
 import game.service.GameSettings;
 import game.service.Media;
@@ -9,6 +10,10 @@ import game.view.LevelView;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ScreenController implements ScreenNavigator{
 
@@ -39,6 +44,25 @@ public class ScreenController implements ScreenNavigator{
         Media.play("click.mp3");
         LevelView view = new LevelView();
         LevelController levelController = new LevelController(this, view, levelManager);
+        scene.setRoot(view);
+    }
+
+    public void showGameScreen(){
+        // TODO flytta senare. endast för test.
+        LocalDate date1 = LocalDate.of(2026, 12, 5);
+        CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-HUR-765",date1);
+        List<AnswerSheet> answers = new ArrayList<>();
+        for(int i = 1; i<4;i++) {
+            AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", "4"+ i, i, i);
+            answers.add(answerSheet);
+        }
+
+        Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING,date1, ExamType.MATH);
+
+        ExamView examView = new ExamView(exam);
+        GameView view = new GameView(examView);
+        ExamController examC = new ExamController(exam,examView);
+        GameController controller = new GameController(this, view);
         scene.setRoot(view);
     }
 

@@ -20,7 +20,7 @@ public class LevelController {
         // level cirkel
         for (int i = 0; i<9; i++) {
             int levelNum= i+1;
-            Clickable.enable(view.getLevelCircle(i), () -> levelManager.tryStartLevel(levelNum), Color.WHITE);
+            Clickable.enable(view.getLevelCircle(i), () -> screenNavigator.showGameScreen(), Color.WHITE);
         }
     }
 }
