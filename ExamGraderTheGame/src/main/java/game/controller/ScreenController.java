@@ -76,6 +76,7 @@ public class ScreenController implements ScreenNavigator{
         ComputerView computerView = new ComputerView();
         GameView view = new GameView(examView, computerView);
         ExamController examC = new ExamController(exam,examView);
+        ComputerController computerC = new ComputerController(computerView);
         GameController controller = new GameController(this, view);
         show(view);
     }

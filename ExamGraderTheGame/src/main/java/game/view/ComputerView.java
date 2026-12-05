@@ -13,6 +13,8 @@ import java.util.List;
 
 public class ComputerView extends Pane {
     private Sprite backgroundSprite;
+    private Sprite computer;
+    private Sprite closeButton;
     private final Font font10;
     private final Font font8;
 
@@ -34,14 +36,26 @@ public class ComputerView extends Pane {
 
     private void createComputer() {
         SpriteSheet computerSheet = new SpriteSheet("computerPage.png", 460, 250);
-        Sprite computer = new Sprite(computerSheet);
+        computer = new Sprite(computerSheet);
         computer.setPosition(20, 40 - GameSettings.getScreenHeightOffset());
-        Draggable.enable(computer, Color.WHITE);
+
+        SpriteSheet closeButtonSheet = new SpriteSheet("closeWindow.png", 10, 10);
+        closeButton = new Sprite(closeButtonSheet);
+        closeButton.setPosition(368, 22);
 
         getChildren().add(computer);
+        getChildren().add(closeButton);
     }
 
     public Sprite getBackgroundSprite() {
         return backgroundSprite;
+    }
+
+    public Sprite getComputerSprite() {
+        return computer;
+    }
+
+    public Sprite getCloseButton() {
+        return closeButton;
     }
 }
