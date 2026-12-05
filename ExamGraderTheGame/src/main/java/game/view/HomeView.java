@@ -3,6 +3,7 @@ package game.view;
 import game.service.Sprite;
 import game.service.SpriteSheet;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 
 public class HomeView extends Pane {
     private Sprite backgroundSprite;
@@ -39,7 +40,9 @@ public class HomeView extends Pane {
         SpriteSheet shopSheet = new SpriteSheet("HomeShopButton.png",60,60);
         shopButtonSprite = new Sprite(shopSheet);
         shopButtonSprite.setPosition(300,170);
+
         getChildren().add(shopButtonSprite);
+
     }
 
     public void createBackground(){

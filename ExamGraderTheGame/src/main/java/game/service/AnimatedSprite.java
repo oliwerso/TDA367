@@ -36,15 +36,29 @@ public class AnimatedSprite extends Sprite {
     }
 
     public void play(int cycles) {
+        play(cycles, null);
+    }
+
+    public void play(int cycles, Runnable onFinished) {
         stop();
+
         SpriteAnimation ani = spriteSheet.getAnimation(currentAnimation);
         if (ani.isStatic()) return;
 
         timeline = new Timeline(new KeyFrame(Duration.millis(ani.getDuration()),
-                e -> setFrame((currentFrame + 1) % ani.getFrameCount())));
+                e -> setFrame((currentFrame + 1) % ani.getFrameCount())
+        ));
         timeline.setCycleCount(cycles == Animation.INDEFINITE
-                ? cycles : ani.getFrameCount() * cycles);
-        timeline.setOnFinished(e -> setFrame(0));
+                ? cycles
+                : ani.getFrameCount() * cycles);
+
+        timeline.setOnFinished(e -> {setFrame(0);
+
+            if (onFinished != null) {
+                onFinished.run();
+            }
+        });
+
         timeline.play();
     }
 
