@@ -1,5 +1,6 @@
 package game.view;
 
+import game.service.GameSettings;
 import game.service.Sprite;
 import game.service.SpriteSheet;
 import javafx.scene.layout.Pane;
@@ -11,6 +12,7 @@ public class MenuView extends Pane {
 
     public MenuView(){
         createBackground();
+        createMenu();
         createContinueButton();
         createLevelButton();
         createQuitButton();
@@ -19,27 +21,33 @@ public class MenuView extends Pane {
     private void createBackground(){
         SpriteSheet sheet = new SpriteSheet("gameExamViewBackground.png",480,350);
         Sprite background = new Sprite(sheet);
-        background.setPosition(0,0);
+        background.setPosition(0,-GameSettings.getScreenHeightOffset());
         getChildren().add(background);
     }
+    private void createMenu(){
+        SpriteSheet sheet = new SpriteSheet("menu.png",300,200);
+        Sprite menu = new Sprite(sheet);
+        menu.setPosition(90,40);
+        getChildren().add(menu);
+    }
     private void createContinueButton(){
-        SpriteSheet sheet = new SpriteSheet("gameContinueButton.png",212,49);
+        SpriteSheet sheet = new SpriteSheet("continue.png",82,33);
         continueButton = new Sprite(sheet);
-        continueButton.setPosition(129,100);
+        continueButton.setPosition(285,183);
         getChildren().add(continueButton);
 
     }
     private void createLevelButton(){
-        SpriteSheet sheet = new SpriteSheet("gameLevelsButton.png",212,49);
+        SpriteSheet sheet = new SpriteSheet("levels.png",82,33);
         levelButton = new Sprite(sheet);
-        levelButton.setPosition(129,150);
+        levelButton.setPosition(200,183);
         getChildren().add(levelButton);
 
     }
     private void createQuitButton(){
-        SpriteSheet sheet = new SpriteSheet("gameQuitButton.png",212,49);
+        SpriteSheet sheet = new SpriteSheet("quit.png",82,33);
         quitButton = new Sprite(sheet);
-        quitButton.setPosition(129,200);
+        quitButton.setPosition(115,183);
         getChildren().add(quitButton);
 
     }
