@@ -5,7 +5,9 @@ import javafx.scene.layout.Pane;
 
 public class GameView extends Pane {
     private ExamView examView;
+    private CheckListView checkListView;
     private Sprite examSprite;
+    private Sprite checkListSprite;
     private Sprite toggleLightSprite;
     private Sprite lampLightSprite;
     private Sprite lampSprite;
@@ -14,11 +16,13 @@ public class GameView extends Pane {
     private Sprite failStampSprite;
     private boolean lightOn = true;
 
-    public GameView(ExamView examView){
+    public GameView(ExamView examView,CheckListView checkListView){
         this.examView = examView;
+        this.checkListView = checkListView;
         createBackground();
         createRainWindow();
         createExamSprite();
+        createCheckListSprite();
         createPassAndFailStamps();
         crateComputerSprite();
         createLampSprits();
@@ -50,6 +54,12 @@ public class GameView extends Pane {
 
         getChildren().add(examSprite);
 
+    }
+    private void createCheckListSprite(){
+        SpriteSheet sheet = new SpriteSheet("gameChecklist.png",66,56);
+        checkListSprite = new Sprite(sheet);
+        checkListSprite.setPosition(120,170);
+        getChildren().add(checkListSprite);
     }
     private void crateComputerSprite(){
         SpriteSheet computerSheet = new SpriteSheet("gameComputer1.png",114,120 );
@@ -105,6 +115,9 @@ public class GameView extends Pane {
     public void closeComputerView(){
         //TODO stäng dator vy
     }
+    public void createCheckListView(){getChildren().add(checkListView);}
+    public void closeCheckListView(){getChildren().remove(checkListView);}
+
     public ExamView getExamView(){return examView;}
 
     public Sprite getExamSprite(){return examSprite;}
@@ -116,4 +129,6 @@ public class GameView extends Pane {
     public Sprite getPassStampSprite(){return passStampSprite;}
 
     public Sprite getFailStampSprite(){return failStampSprite;}
+
+    public Sprite getCheckListSprite(){return checkListSprite;}
 }

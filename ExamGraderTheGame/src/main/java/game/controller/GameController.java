@@ -24,8 +24,12 @@ public class GameController {
         Clickable.enable(view.getToggleLightSprite(), ()-> view.toggleLight(), Color.WHITE);
         //Computer clicked
         Clickable.enable(view.getComputerSprite(),()-> view.createComputerView(), Color.WHITE);
+        //CheckList clicked
+        Clickable.enable(view.getCheckListSprite(),()-> view.createCheckListView(),Color.WHITE);
         //Stamps Draggable
         Draggable.enable(view.getFailStampSprite(),Color.WHITE);
         Draggable.enable(view.getPassStampSprite(),Color.WHITE);
+
+
     }
 }
