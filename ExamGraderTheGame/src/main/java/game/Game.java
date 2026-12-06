@@ -5,6 +5,7 @@ import game.model.*;
 import game.service.*;
 import javafx.application.Application;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.image.Image;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 
@@ -18,8 +19,8 @@ public class Game extends Application{
         GameSettings.setScreenHeight((int) bounds.getHeight() - GameSettings.getScreenHeightOffset());
 
 
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/game/sprites/icon.png")));
         LevelManager levelManager = new LevelManager();
-
         ScreenController controller = new ScreenController(stage,levelManager);
         controller.showHomeScreen();
     }

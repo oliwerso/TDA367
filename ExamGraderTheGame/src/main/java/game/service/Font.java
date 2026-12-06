@@ -16,6 +16,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 public final class Font {
+    private static final int SPACING = 1;
+    private static final int SPACE_WIDTH = 3;
     private static final String CHARACTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!?#%&/():=.,*+-'";
     private final Image original;
     private final int letterWidth, letterHeight;
@@ -26,11 +28,26 @@ public final class Font {
         this.letterWidth = letterWidth;
         this.letterHeight = letterHeight;
 
+        PixelReader reader = original.getPixelReader();
         int columns = (int) original.getWidth() / letterWidth;
+
         for (int i = 0; i < CHARACTERS.length(); i++) {
+            int cellX = (i % columns) * letterWidth;
+            int cellY = (i / columns) * letterHeight;
+
+            int left = letterWidth, right = -1; // first and last column with filled in pixels
+            for (int y = 0; y < letterHeight; y++) {
+                for (int x = 0; x < letterWidth; x++) {
+                    if ((reader.getArgb(cellX + x, cellY + y) >>> 24) != 0) {
+                        left = Math.min(left, x);
+                        right = Math.max(right, x);
+                    }
+                }
+            }
+            if (right < 0) continue;
+
             letters.put(CHARACTERS.charAt(i), new Rectangle2D(
-                    (i % columns) * letterWidth, (int)(i / columns) * letterHeight,
-                    letterWidth, letterHeight));
+                    cellX + left, cellY, right - left + 1, letterHeight));
         }
     }
 
@@ -82,6 +99,14 @@ public final class Font {
 
     public Image getImage() { return original; }
     public Rectangle2D getCharacter(char c) { return letters.get(c); }
-    public int getLetterWidth() { return letterWidth; }
     public int getLetterHeight() { return letterHeight; }
+    public int getCharacterWidth(char c) {
+        Rectangle2D r = letters.get(c);
+        return (r == null ? SPACE_WIDTH : (int) r.getWidth()) + SPACING;
+    }
+    public int getTextWidth(String line) {
+        int w = 0;
+        for (char c : line.toCharArray()) w += getCharacterWidth(c);
+        return Math.max(0, w - SPACING);
+    }
 }
