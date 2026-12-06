@@ -2,11 +2,9 @@ package game.view;
 
 import game.model.PlayerAnswer;
 import game.model.checkItems.AbstractCheckList;
-import game.service.GameSettings;
-import game.service.Sprite;
-import game.service.SpriteSheet;
-import game.service.TextSprite;
+import game.service.*;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 
 public class CheckListItemView extends Pane {
 
@@ -36,14 +34,19 @@ public class CheckListItemView extends Pane {
 
         cross.setPosition(300,500);
         cross.setVisible(false);
+        Font font = Font.fromTtf("Pixellari.ttf",10,8,11);
+        text = new TextSprite(font,checkListItem.getName());
+        text.setPosition(300,500);
+        text.setFill(Color.BLACK);
 
 
-        getChildren().addAll(greenBox, redBox, cross);
+        getChildren().addAll(greenBox, redBox, cross, text);
     }
     public void setLayoutY(int posY){
         greenBox.setPosition(274,posY);
         redBox.setPosition(254,posY);
         cross.setPosition(274, posY);
+        text.setPosition(160,posY+3);
 
 
     }

@@ -13,4 +13,9 @@ public class CheckDate extends AbstractCheckList {
     public boolean check(){
         return true ;//exam.getDate().equals(exam.getCoverSheet().getDate());
     }
+
+    @Override
+    public String getName() {
+        return "Date";
+    }
 }
