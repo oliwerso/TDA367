@@ -30,6 +30,7 @@ public class ExamView extends Pane {
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
         createTurnPageForwardArrow();
+        setPickOnBounds(false);
     }
 
     private void createBackground(){
@@ -112,7 +113,6 @@ public class ExamView extends Pane {
         dateText.setPosition(280,220);
         pages.get(0).getChildren().add(dateText);
 
-
         //Submitted pages adding to coverSheet
         TextSprite submittedPages = new TextSprite(font10, String.valueOf(coverSheet.getSheetsAmount()));
         submittedPages.setFill(Color.BLACK);
@@ -147,7 +147,10 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(pageNumber);
 
             // Adding Question number to answerSheet
-            //TODO
+            TextSprite questionNr = new TextSprite(font, String.valueOf(answerSheets.get(i).getPageNumber()));
+            questionNr.setFill(Color.BLACK);
+            questionNr.setPosition(260,60);
+            pages.get(i+1).getChildren().add(questionNr);
 
         }
     }
@@ -169,7 +172,7 @@ public class ExamView extends Pane {
         });
     }
     public void turnPageBackward(int currentPage){
-        //TODO lösa så att jag kan göra animationen baklänges in i skärmen
+        //TODO lösa så att man kan göra animationen baklänges in i skärmen
 
     }
     public void showPage(int pageIndex) {

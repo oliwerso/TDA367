@@ -26,6 +26,13 @@ public class GameView extends Pane {
         createPassAndFailStamps();
         crateComputerSprite();
         createLampSprits();
+
+        this.checkListView.setVisible(false);
+        this.examView.setVisible(false);
+        getChildren().add(this.checkListView);
+        getChildren().add(this.examView);
+
+        setPickOnBounds(false);
     }
 
     private void createBackground(){
@@ -49,11 +56,9 @@ public class GameView extends Pane {
     private void createExamSprite(){
         SpriteSheet examSheet = new SpriteSheet("gameExamPaper.png",135,89);
         examSprite = new Sprite(examSheet);
-
         examSprite.setPosition(173,160);
 
         getChildren().add(examSprite);
-
     }
     private void createCheckListSprite(){
         SpriteSheet sheet = new SpriteSheet("gameChecklist.png",66,56);
@@ -103,11 +108,17 @@ public class GameView extends Pane {
         lampLightSprite.setVisible(lightOn);
     }
 
-    public void createExamView(){
-        getChildren().add(examView);
+    public void showExamAndCheckList() {
+        examView.setVisible(true);
+        checkListView.setVisible(true);
+
+        examView.toFront();
+        checkListView.toFront();
+
     }
-    public void closeExamView(){
-        getChildren().remove(examView);
+    public void closeExamAndCheckList() {
+        checkListView.setVisible(false);
+        examView.setVisible(false);
     }
     public void createComputerView(){
         // TODO skapa dator vyn
@@ -115,10 +126,10 @@ public class GameView extends Pane {
     public void closeComputerView(){
         //TODO stäng dator vy
     }
-    public void createCheckListView(){getChildren().add(checkListView);}
-    public void closeCheckListView(){getChildren().remove(checkListView);}
 
     public ExamView getExamView(){return examView;}
+
+    public CheckListView getCheckListView(){return checkListView;}
 
     public Sprite getExamSprite(){return examSprite;}
 

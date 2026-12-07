@@ -2,6 +2,7 @@ package game.view;
 
 import game.model.checkItems.AbstractCheckList;
 import game.model.checkItems.CheckList;
+import game.service.GameSettings;
 import game.service.Sprite;
 import game.service.SpriteSheet;
 import javafx.scene.layout.Pane;
@@ -21,7 +22,7 @@ public class CheckListView  extends Pane {
     private void createChecklist(){
         SpriteSheet sheet = new SpriteSheet("gameCheclistView.png",160,200);
         checkList = new Sprite(sheet);
-        checkList.setPosition(150,30);
+        checkList.setPosition(60,30);
         getChildren().add(checkList);
     }
 
@@ -43,7 +44,5 @@ public class CheckListView  extends Pane {
     public List<CheckListItemView> getItems() {
         return items;
     }
-
-
 
 }
