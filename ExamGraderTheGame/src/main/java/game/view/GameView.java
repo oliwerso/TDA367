@@ -1,13 +1,14 @@
 package game.view;
 
 import game.service.GameSettings;
+import game.service.Media;
 import game.service.Sprite;
 import game.service.SpriteSheet;
+import game.service.*;
 import javafx.scene.layout.Pane;
 
 public class GameView extends Pane {
     private ExamView examView;
-    private ComputerView computerView;
     private Sprite examSprite;
     private Sprite toggleLightSprite;
     private Sprite lampLightSprite;
@@ -17,10 +18,10 @@ public class GameView extends Pane {
     private Sprite failStampSprite;
     private boolean lightOn = true;
 
-    public GameView(ExamView examView, ComputerView computerView){
+    public GameView(ExamView examView){
         this.examView = examView;
-        this.computerView = computerView;
         createBackground();
+        createRainWindow();
         createExamSprite();
         createPassAndFailStamps();
         crateComputerSprite();
@@ -34,6 +35,16 @@ public class GameView extends Pane {
         backgroundSprite.setPosition(0,-GameSettings.getScreenHeightOffset());
 
         getChildren().add(backgroundSprite);
+    }
+    private void createRainWindow(){
+        Media.play("rain.mp3");
+        Media.setVolume("rain.mp3", 0.1);
+        SpriteSheet sheet = new SpriteSheet("gameRainWindow.png",170,120);
+        sheet.define("rain",0,150);
+        AnimatedSprite window = new AnimatedSprite(sheet,"rain");
+        window.setPosition(20,10-GameSettings.getScreenHeightOffset());
+        window.loop();
+        getChildren().add(window);
     }
     private void createExamSprite(){
         SpriteSheet examSheet = new SpriteSheet("gameExamPaper.png",135,89);
@@ -87,20 +98,19 @@ public class GameView extends Pane {
     }
 
     public void createExamView(){
+        Media.play("u_viypcpsnud-pencil_scribble_9-389258.mp3");
         getChildren().add(examView);
     }
     public void closeExamView(){
         getChildren().remove(examView);
     }
     public void createComputerView(){
-        getChildren().add(computerView);
+        // TODO skapa dator vyn
     }
     public void closeComputerView(){
-        getChildren().remove(computerView);
+        //TODO stäng dator vy
     }
     public ExamView getExamView(){return examView;}
-
-    public ComputerView getComputerView(){return computerView;}
 
     public Sprite getExamSprite(){return examSprite;}
 

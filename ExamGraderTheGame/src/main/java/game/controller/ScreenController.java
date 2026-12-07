@@ -61,6 +61,7 @@ public class ScreenController implements ScreenNavigator{
     }
 
     public void showGameScreen(){
+        Media.play("click.mp3");
         // TODO flytta senare. endast för test.
         LocalDate date1 = LocalDate.of(2026, 12, 5);
         CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-HUR-765",date1);
@@ -73,8 +74,7 @@ public class ScreenController implements ScreenNavigator{
         Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING,date1, ExamType.MATH);
 
         ExamView examView = new ExamView(exam);
-        ComputerView computerView = new ComputerView();
-        GameView view = new GameView(examView, computerView);
+        GameView view = new GameView(examView);
         ExamController examC = new ExamController(exam,examView);
         ComputerController computerC = new ComputerController(computerView);
         GameController controller = new GameController(this, view);
