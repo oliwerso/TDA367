@@ -60,7 +60,7 @@ public class GameView extends Pane {
     private void createPenSprite(){
         SpriteSheet sheet = new SpriteSheet("gamePen.png",55,55);
         penSprite = new Sprite(sheet);
-        penSprite.setPosition(350,170);
+        penSprite.setPosition(320,170);
         getChildren().add(penSprite);
     }
     private void createExamSprite(){
