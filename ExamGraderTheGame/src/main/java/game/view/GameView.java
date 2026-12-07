@@ -1,5 +1,9 @@
 package game.view;
 
+import game.service.GameSettings;
+import game.service.Media;
+import game.service.Sprite;
+import game.service.SpriteSheet;
 import game.service.*;
 import javafx.scene.layout.Pane;
 
@@ -94,6 +98,7 @@ public class GameView extends Pane {
     }
 
     public void createExamView(){
+        Media.play("u_viypcpsnud-pencil_scribble_9-389258.mp3");
         getChildren().add(examView);
     }
     public void closeExamView(){
