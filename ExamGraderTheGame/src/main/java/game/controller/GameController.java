@@ -29,5 +29,13 @@ public class GameController {
         Draggable.enable(view.getPassStampSprite(),Color.WHITE);
         //Pen draggable
         Draggable.enable(view.getPenSprite(),Color.WHITE);
+        //menu clicked
+        Clickable.enable(view.getMenuButton(), ()->view.createMenuView(),Color.WHITE);
+        // in menu, Continue clicked
+        Clickable.enable(view.getMenuView().getContinueButton(),()-> view.closeMenuView(), Color.WHITE);
+        // in menu, levels clicked
+        Clickable.enable(view.getMenuView().getLevelButton(), ()-> screenNavigator.showLevelScreen(), Color.WHITE); // Behöver mer logik bakom
+        // in menu, quit clicked
+        Clickable.enable(view.getMenuView().getQuitButton(), ()-> screenNavigator.showHomeScreen(),Color.WHITE); // Behöver mer logik
     }
 }

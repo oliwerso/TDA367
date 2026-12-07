@@ -9,6 +9,7 @@ import javafx.scene.layout.Pane;
 
 public class GameView extends Pane {
     private ExamView examView;
+    private MenuView menuView;
     private Sprite examSprite;
     private Sprite toggleLightSprite;
     private Sprite lampLightSprite;
@@ -17,10 +18,12 @@ public class GameView extends Pane {
     private Sprite passStampSprite;
     private Sprite failStampSprite;
     private Sprite penSprite;
+    private Sprite menuButton;
     private boolean lightOn = true;
 
-    public GameView(ExamView examView){
+    public GameView(ExamView examView, MenuView menuView){
         this.examView = examView;
+        this.menuView = menuView;
         createBackground();
         createRainWindow();
         createPenHolder();
@@ -29,6 +32,7 @@ public class GameView extends Pane {
         crateComputerSprite();
         createLampSprits();
         createPenSprite();
+        createMenuButton();
     }
 
     private void createBackground(){
@@ -39,6 +43,14 @@ public class GameView extends Pane {
 
         getChildren().add(backgroundSprite);
     }
+
+    private void createMenuButton() {
+        SpriteSheet sheet = new SpriteSheet("buttonMeny.png", 28, 28);
+        menuButton = new Sprite(sheet);
+        menuButton.setPosition(440, 10);
+        getChildren().add(menuButton);
+    }
+
     private void createRainWindow(){
         Media.play("rain.mp3");
         Media.setVolume("rain.mp3", 0.1);
@@ -48,6 +60,7 @@ public class GameView extends Pane {
         window.setPosition(20,10-GameSettings.getScreenHeightOffset());
         window.loop();
         getChildren().add(window);
+
     }
     private void createPenHolder(){
         SpriteSheet sheet = new SpriteSheet("GamePenHolder.png",45,70);
@@ -119,6 +132,8 @@ public class GameView extends Pane {
     public void closeExamView(){
         getChildren().remove(examView);
     }
+    public void createMenuView(){getChildren().add(menuView);}
+    public void closeMenuView(){getChildren().remove(menuView);}
     public void createComputerView(){
         // TODO skapa dator vyn
     }
@@ -126,6 +141,7 @@ public class GameView extends Pane {
         //TODO stäng dator vy
     }
     public ExamView getExamView(){return examView;}
+    public MenuView getMenuView(){return menuView;}
 
     public Sprite getExamSprite(){return examSprite;}
 
@@ -138,4 +154,7 @@ public class GameView extends Pane {
     public Sprite getFailStampSprite(){return failStampSprite;}
 
     public Sprite getPenSprite(){return penSprite;}
+    public Sprite getMenuButton() {
+        return menuButton;
+    }
 }
