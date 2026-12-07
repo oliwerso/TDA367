@@ -15,7 +15,7 @@ public class StudentFactory {
     }
 
     public Student createStudent(String ExamCategory){
-        String name = nameGenerator.GenerateName();
+        String name = nameGenerator.generateName();
         String id = IDGenerator.generateID(ExamCategory);
         return new Student(name, id);
     }

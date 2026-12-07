@@ -34,7 +34,7 @@ public class ExamFactory {
         RG = new RandomGenerator();
     }
 
-    public Exam CreateExam(Level level, Student student, Map<Integer,String> QandADict){
+    public Exam CreateExam(Level level, Student student, Map<Integer,List<String>> QandADict){
 
         String coursecode = CategoryGenerator.Generate(level.getExamType());
 
@@ -47,7 +47,7 @@ public class ExamFactory {
 
         List<Boolean> answeredQuestions = answeredQuestion(questions, selectedQuestions);
 
-        List<AnswerSheet> answerSheets = ASListFactory.CreateAnswerSheetList(questions,QandADict, student.getId());
+        List<AnswerSheet> answerSheets = ASListFactory.CreateAnswerSheetList(questions, QandADict, student.getId());
 
         CoverSheet coverSheet = CSFactory.CreateCoverSheet(level, student,
                 answeredQuestions, answerSheets.size(), coursecode);
