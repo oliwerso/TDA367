@@ -23,4 +23,9 @@ public class CheckQuestionNumbers extends AbstractCheckList {
         }
         return true;
     }
+
+    @Override
+    public String getName() {
+        return "Question numbers";
+    }
 }

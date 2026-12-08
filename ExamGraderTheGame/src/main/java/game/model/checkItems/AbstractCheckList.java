@@ -9,7 +9,7 @@ public abstract class AbstractCheckList implements CheckListItems {
         return playerAnswer;
     }
 
-    public void setPlayerAnswer(){
+    public void setPlayerAnswer(PlayerAnswer playerAnswer){
         this.playerAnswer = playerAnswer;
     }
 }

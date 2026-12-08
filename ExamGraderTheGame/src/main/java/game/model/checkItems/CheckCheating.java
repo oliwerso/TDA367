@@ -7,4 +7,9 @@ public class CheckCheating extends AbstractCheckList {
     public boolean check() {
         return false;
     }
+
+    @Override
+    public String getName() {
+        return "Cheating";
+    }
 }
