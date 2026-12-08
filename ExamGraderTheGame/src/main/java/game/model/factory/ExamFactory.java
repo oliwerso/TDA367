@@ -47,7 +47,7 @@ public class ExamFactory {
 
         List<Boolean> answeredQuestions = answeredQuestion(questions, selectedQuestions);
 
-        List<AnswerSheet> answerSheets = AsListFactory.createAnswerSheetList(questions, qAndADict, student.getId());
+        List<AnswerSheet> answerSheets = AsListFactory.createAnswerSheetList(questions, student.getId());
 
         CoverSheet coverSheet = CsFactory.createCoverSheet(level, student,
                 answeredQuestions, answerSheets.size(), courseCode);

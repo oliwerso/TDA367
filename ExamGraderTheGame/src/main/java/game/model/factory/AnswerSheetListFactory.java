@@ -14,7 +14,7 @@ public class AnswerSheetListFactory {
         Rg = new RandomGenerator();
     }
 
-    public List<AnswerSheet> createAnswerSheetList(List<Integer> questions, Map<Integer,List<String>> answersDict, String anonymousCode) {
+    public List<AnswerSheet> createAnswerSheetList(List<Integer> questions, String anonymousCode) {
 
         List<AnswerSheet> answerSheetList = new ArrayList<>();
 
@@ -22,15 +22,16 @@ public class AnswerSheetListFactory {
 
         for (int questionNumber : questions) {
 
-            int amountOfSheets = Rg.generateInt(1,2); // Slumpa antal sidor
-            List<String> answers = answersDict.get(questionNumber);
+            // int amountOfSheets = Rg.generateInt(1,2); // Slumpa antal sidor
 
-            for (int i = 0; i < amountOfSheets; i++) {
 
-                AnswerSheet sheet = AsFactory.createAnswerSheet(questionNumber, pageNumber, answers, anonymousCode);
+          //  for (int i = 0; i < amountOfSheets; i++) {
+
+                AnswerSheet sheet = AsFactory.createAnswerSheet(questionNumber, pageNumber, anonymousCode);
                 answerSheetList.add(sheet);
                 pageNumber++;
-            }
+
+            //}
         }
 
         return answerSheetList;
