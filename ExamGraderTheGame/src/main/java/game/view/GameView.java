@@ -137,6 +137,7 @@ public class GameView extends Pane {
     public void createMenuView(){getChildren().add(menuView);}
     public void closeMenuView(){getChildren().remove(menuView);}
     public void createComputerView(){
+        Media.play("universfield-computer-mouse-click-352734.mp3");
         getChildren().add(computerView);
     }
     public void closeComputerView(){

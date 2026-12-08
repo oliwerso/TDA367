@@ -57,6 +57,7 @@ public class ComputerView extends Pane {
     private void createMouse(){
         SpriteSheet spriteSheet = new SpriteSheet("mouse.png", 69, 52);
         mouse = new Sprite(spriteSheet);
+        mouse.setPosition(400, 200);
         getChildren().add(mouse);
     }
 
