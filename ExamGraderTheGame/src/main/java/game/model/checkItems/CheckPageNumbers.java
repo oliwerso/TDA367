@@ -22,4 +22,10 @@ public class CheckPageNumbers extends AbstractCheckList {
         }
         return true;
     }
+    @Override
+    public String getName() {
+        return "Page number";
+    }
+
+
 }

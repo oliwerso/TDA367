@@ -14,4 +14,9 @@ public class CheckSheetAmount extends AbstractCheckList {
     public boolean check() {
         return exam.getCoverSheet().getSheetsAmount() == exam.getAnswerSheets().size();
     }
+
+    @Override
+    public String getName() {
+        return "Amount of Sheets";
+    }
 }

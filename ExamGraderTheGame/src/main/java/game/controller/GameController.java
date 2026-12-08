@@ -22,9 +22,11 @@ public class GameController {
 
     private void setUpListeners(){
         //Exam clicked
-        Clickable.enable(view.getExamSprite(),()-> view.createExamView(),Color.WHITE);
-        // ExamView background clicked
-        Clickable.enable(view.getExamView().getBackgroundSprite(), ()-> view.closeExamView());
+        Clickable.enable(view.getExamSprite(),()-> view.showExamAndCheckList(),Color.WHITE);
+        //CheckList clicked
+        Clickable.enable(view.getCheckListSprite(),()-> view.showExamAndCheckList(),Color.WHITE);
+        // ExamView background clicked - close examView and checklistView
+        Clickable.enable(view.getExamView().getBackgroundSprite(), ()-> view.closeExamAndCheckList());
         // Lamp clicked
         Clickable.enable(view.getToggleLightSprite(), ()-> view.toggleLight(), Color.WHITE);
         //Computer clicked

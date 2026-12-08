@@ -1,6 +1,7 @@
 package game.controller;
 
 import game.model.*;
+import game.model.checkItems.CheckList;
 import game.view.*;
 import game.service.CursorSprite;
 import game.service.GameSettings;
@@ -74,8 +75,11 @@ public class ScreenController implements ScreenNavigator{
         Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING,date1, ExamType.MATH);
 
         ExamView examView = new ExamView(exam);
+        CheckList checkList = new CheckList(exam);
+        CheckListView checkListView = new CheckListView(checkList);
+        CheckListController checkListController = new CheckListController(checkListView);
         MenuView menuView = new MenuView();
-        GameView view = new GameView(examView,menuView);
+        GameView view = new GameView(examView,menuView,checkListView);
         ExamController examC = new ExamController(exam,examView);
         GameController controller = new GameController(this, view);
         show(view);
