@@ -1,6 +1,4 @@
-package game.model.Generator;
-
-import game.model.RandomizationType;
+package game.model.generator;
 
 import java.time.LocalDate;
 import java.util.Random;

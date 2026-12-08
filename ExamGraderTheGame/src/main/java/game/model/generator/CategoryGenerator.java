@@ -1,9 +1,9 @@
-package game.model.Generator;
+package game.model.generator;
 
 import game.model.ExamType;
 
 public class CategoryGenerator {
-    public static String Generate(ExamType examType){
+    public static String generate(ExamType examType){
         if(examType== ExamType.PROGRAMMING){
             return "TDA367";
         }
