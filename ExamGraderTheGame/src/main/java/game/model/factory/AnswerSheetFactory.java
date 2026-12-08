@@ -12,7 +12,7 @@ public class AnswerSheetFactory {
     public AnswerSheet createAnswerSheet(int questionNumber, int pagenumber, List<String> answersList, String anonymousCode) {
             AnswerSheet answerSheet = new AnswerSheet();
             answerSheet.setQuestionNumber(questionNumber);
-            answerSheet.setPageNumber(Pagenumber);
+            answerSheet.setPageNumber(pagenumber);
             answerSheet.setAnswer(this.setAnswer(answersList));
             answerSheet.setAnonymousCode(anonymousCode);
             return answerSheet;
