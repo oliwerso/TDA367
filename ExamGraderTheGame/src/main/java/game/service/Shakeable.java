@@ -19,15 +19,15 @@ public final class Shakeable {
 
         for (Node node : nodes) {
 
-            double originalX = node.getTranslateX();
+            double originalY = node.getTranslateY();
 
             for (int i = 0; i < offsets.length; i++) {
                 shake.getKeyFrames().add(
                         new KeyFrame(
                                 Duration.millis(times[i]),
                                 new KeyValue(
-                                        node.translateXProperty(),
-                                        originalX + offsets[i]
+                                        node.translateYProperty(),
+                                        originalY + offsets[i]
                                 )
                         )
                 );

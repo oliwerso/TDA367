@@ -1,5 +1,6 @@
 package game.view;
 
+import game.model.StampType;
 import game.service.GameSettings;
 import game.service.Media;
 import game.service.Sprite;
@@ -20,8 +21,11 @@ public class GameView extends Pane {
     private Sprite computerSprite;
     private AnimatedSprite passStampSprite;
     private AnimatedSprite failStampSprite;
+    private Sprite stampMarkFail;
+    private Sprite stampMarkPass;
     private Sprite penSprite;
     private Sprite menuButton;
+    private Sprite penHolderSprite;
     private boolean lightOn = true;
 
     public GameView(ExamView examView, MenuView menuView){
@@ -31,6 +35,7 @@ public class GameView extends Pane {
         createRainWindow();
         createPenHolder();
         createExamSprite();
+        createPassAndFailMarks();
         createPassAndFailStamps();
         crateComputerSprite();
         createLampSprits();
@@ -67,10 +72,10 @@ public class GameView extends Pane {
     }
     private void createPenHolder(){
         SpriteSheet sheet = new SpriteSheet("GamePenHolder.png",45,70);
-        Sprite penHolder = new Sprite(sheet);
+        penHolderSprite = new Sprite(sheet);
 
-        penHolder.setPosition(131,116-GameSettings.getScreenHeightOffset());
-        getChildren().add(penHolder);
+        penHolderSprite.setPosition(131,116-GameSettings.getScreenHeightOffset());
+        getChildren().add(penHolderSprite);
 
     }
     private void createPenSprite(){
@@ -107,6 +112,21 @@ public class GameView extends Pane {
 
         getChildren().addAll(passStampSprite,failStampSprite);
     }
+    private void createPassAndFailMarks(){
+        //Fail mark
+        SpriteSheet sheetFail = new SpriteSheet("gameStampMarkFail.png",47,30);
+        stampMarkFail = new Sprite(sheetFail);
+        stampMarkFail.setPosition(245,200);
+        stampMarkFail.setVisible(false);
+
+        //Pass mark
+        SpriteSheet sheetPass = new SpriteSheet("gameStampMarkPass.png",47,30);
+        stampMarkPass = new Sprite(sheetPass);
+        stampMarkPass.setPosition(195,200);
+        stampMarkPass.setVisible(false);
+
+        getChildren().addAll(stampMarkFail,stampMarkPass);
+    }
     private void createLampSprits(){
         // lamp sprite
         SpriteSheet lampSheet = new SpriteSheet("gameLamp.png",81,119);
@@ -129,7 +149,21 @@ public class GameView extends Pane {
         lightOn = !lightOn;
         lampLightSprite.setVisible(lightOn);
     }
-    public void showStampAnimation(AnimatedSprite stamp) {
+    public void showStampMark(StampType stampType){
+        if(stampType.equals(StampType.FAILED)){
+            stampMarkFail.setVisible(true);
+        }else if(stampType.equals(StampType.PASSED)){
+            stampMarkPass.setVisible(true);
+        }
+    }
+    public void showStampAnimation(StampType stamptype) {
+        AnimatedSprite stamp;
+        if(stamptype.equals(StampType.PASSED)){
+            stamp = passStampSprite;
+        }else{
+            stamp = failStampSprite;
+        }
+
         double originalY = stamp.getTranslateY();
         // Lift
         TranslateTransition lift = new TranslateTransition(Duration.millis(200), stamp);
@@ -163,7 +197,15 @@ public class GameView extends Pane {
 
         ParallelTransition returnAnimation = new ParallelTransition(returnPosition, returnScale);
         // Play the stamp animation when it hits the paper
-        downAnimation.setOnFinished(e -> {stamp.play(1, () -> {returnAnimation.play();});});
+        downAnimation.setOnFinished(e -> {
+            // shake objects when hit papper
+            Shakeable.shake(penSprite, computerSprite, penHolderSprite,lampLightSprite,lampSprite,examSprite);
+            // show stamp mark
+            showStampMark(stamptype);
+            stamp.play(1, () -> {
+                returnAnimation.play();
+            });
+        });
         // Play the complete animation
         SequentialTransition fullAnimation = new SequentialTransition(lift, downAnimation, bounce);
         fullAnimation.play();

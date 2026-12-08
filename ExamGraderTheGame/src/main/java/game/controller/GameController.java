@@ -2,6 +2,7 @@ package game.controller;
 
 import game.model.Exam;
 import game.model.ExamStatus;
+import game.model.StampType;
 import game.service.Clickable;
 import game.service.Draggable;
 import game.service.Sprite;
@@ -9,14 +10,13 @@ import game.view.GameView;
 import javafx.scene.paint.Color;
 
 public class GameController {
-    private Exam exam;
     private GameView view;
     private ScreenNavigator screenNavigator;
+    private boolean stamped = false;
 
-    public GameController(ScreenNavigator screenNavigator,GameView view, Exam exam){
+    public GameController(ScreenNavigator screenNavigator,GameView view){
         this.screenNavigator = screenNavigator;
         this.view = view;
-        this.exam = exam;
         setUpListeners();
     }
 
@@ -30,8 +30,8 @@ public class GameController {
         //Computer clicked
         Clickable.enable(view.getComputerSprite(),()-> view.createComputerView(), Color.WHITE);
         //Stamps Draggable
-        Clickable.enable(view.getFailStampSprite(),this:: stampExamFailed,Color.WHITE);
-        Clickable.enable(view.getPassStampSprite(),this:: stampExamPassed,Color.WHITE);
+        Clickable.enable(view.getFailStampSprite(),()-> stampExam(StampType.FAILED),Color.WHITE);
+        Clickable.enable(view.getPassStampSprite(),()->stampExam(StampType.PASSED),Color.WHITE);
         //Pen draggable
         Draggable.enable(view.getPenSprite(),Color.WHITE);
         //menu clicked
@@ -43,20 +43,15 @@ public class GameController {
         // in menu, quit clicked
         Clickable.enable(view.getMenuView().getQuitButton(), ()-> screenNavigator.showHomeScreen(),Color.WHITE); // Behöver mer logik
     }
-// Todo examstatus fixed läge, lägg till playerAnswer
-    private void stampExamFailed(){
-        if(exam.getExamStatus() == ExamStatus.PENDING){
-            exam.setExamStatus(ExamStatus.FAILED);
-            view.showStampAnimation(view.getFailStampSprite());
+
+    private void stampExam(StampType stampType){
+        if(!stamped) {
+            view.showStampAnimation(stampType);
+            stamped=true;
+            // TODO jämnför spelarens svar med exams examStatus- CheckListEvalution
         }
     }
 
-    private void stampExamPassed(){
-        if(exam.getExamStatus() == ExamStatus.PENDING){
-            exam.setExamStatus(ExamStatus.PASSED);
-            view.showStampAnimation(view.getPassStampSprite());
-        }
-    }
 
 
 }
