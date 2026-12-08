@@ -12,12 +12,13 @@ import javafx.scene.paint.Color;
 public class ComputerController {
     private final ComputerView view;
 
-    public ComputerController(ComputerView view) {
+    public ComputerController(ComputerView view, Runnable closeView) {
         this.view = view;
-        setUpListener();
+        setUpListener(closeView);
     }
 
-    private void setUpListener() {
-        Draggable.moveWith(view.getComputerSprite(), Color.WHITE, view.getCloseButton());
+    private void setUpListener(Runnable closeView) {
+        Draggable.moveWith(view.getComputerSprite(), Color.WHITE, view.getCloseButton(), view.getWindow());
+        Clickable.enable(view.getCloseButton(), closeView);
     }
 }

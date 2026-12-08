@@ -13,13 +13,15 @@ public class GameView extends Pane {
     private Sprite toggleLightSprite;
     private Sprite lampLightSprite;
     private Sprite lampSprite;
+    private ComputerView computerView;
     private Sprite computerSprite;
     private Sprite passStampSprite;
     private Sprite failStampSprite;
     private boolean lightOn = true;
 
-    public GameView(ExamView examView){
+    public GameView(ExamView examView, ComputerView computerView){
         this.examView = examView;
+        this.computerView = computerView;
         createBackground();
         createRainWindow();
         createExamSprite();
@@ -105,10 +107,10 @@ public class GameView extends Pane {
         getChildren().remove(examView);
     }
     public void createComputerView(){
-        // TODO skapa dator vyn
+        getChildren().add(computerView);
     }
     public void closeComputerView(){
-        //TODO stäng dator vy
+        getChildren().remove(computerView);
     }
     public ExamView getExamView(){return examView;}
 
