@@ -43,7 +43,6 @@ public class ScrollWindow extends Sprite {
         layer.setOnScroll(e -> { scrollBy(-e.getDeltaY()); e.consume(); });
     }
 
-    /** Add this to the same parent as the window, right after it. */
     public Pane getLayer() { return layer; }
 
     @Override
