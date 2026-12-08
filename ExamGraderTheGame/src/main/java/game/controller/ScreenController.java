@@ -62,6 +62,7 @@ public class ScreenController implements ScreenNavigator{
     }
 
     public void showGameScreen(){
+        Media.play("click.mp3");
         // TODO flytta senare. endast för test.
         LocalDate date1 = LocalDate.of(2026, 12, 5);
         CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-HUR-765",date1);
@@ -76,8 +77,9 @@ public class ScreenController implements ScreenNavigator{
         ExamView examView = new ExamView(exam);
         CheckList checkList = new CheckList(exam);
         CheckListView checkListView = new CheckListView(checkList);
-        GameView view = new GameView(examView,checkListView);
         CheckListController checkListController = new CheckListController(checkListView);
+        MenuView menuView = new MenuView();
+        GameView view = new GameView(examView,menuView,checkListView);
         ExamController examC = new ExamController(exam,examView);
         GameController controller = new GameController(this, view);
         show(view);

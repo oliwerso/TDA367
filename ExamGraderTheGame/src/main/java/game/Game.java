@@ -18,7 +18,6 @@ public class Game extends Application{
         GameSettings.setScreenWidth((int) bounds.getWidth());
         GameSettings.setScreenHeight((int) bounds.getHeight() - GameSettings.getScreenHeightOffset());
 
-
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/game/sprites/icon.png")));
         LevelManager levelManager = new LevelManager();
         ScreenController controller = new ScreenController(stage,levelManager);
