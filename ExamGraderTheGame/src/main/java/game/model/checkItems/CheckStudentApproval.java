@@ -1,6 +1,8 @@
-package game.model;
+package game.model.checkItems;
 
-public class CheckStudentApproval implements CheckListItems{
+import game.model.Exam;
+
+public class CheckStudentApproval extends AbstractCheckList {
     private final Exam exam;
 
     public CheckStudentApproval(Exam exam) {
