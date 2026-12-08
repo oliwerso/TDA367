@@ -10,10 +10,12 @@ public class ComputerView extends Pane {
     private Sprite computer;
     private Sprite closeButton;
     private ScrollWindow window;
+    private Sprite mouse;
 
     public ComputerView(){
         createBackground();
         createComputer();
+        createMouse();
     }
 
     private void createBackground(){
@@ -52,6 +54,12 @@ public class ComputerView extends Pane {
         getChildren().add(closeButton);
     }
 
+    private void createMouse(){
+        SpriteSheet spriteSheet = new SpriteSheet("mouse.png", 69, 52);
+        mouse = new Sprite(spriteSheet);
+        getChildren().add(mouse);
+    }
+
     public Sprite getBackgroundSprite() {
         return backgroundSprite;
     }
@@ -66,5 +74,9 @@ public class ComputerView extends Pane {
 
     public ScrollWindow getWindow() {
         return window;
+    }
+
+    public Sprite getMouse() {
+        return mouse;
     }
 }
