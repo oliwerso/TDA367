@@ -216,7 +216,7 @@ public class GameView extends Pane {
         // Play the stamp animation when it hits the paper
         downAnimation.setOnFinished(e -> {
             // shake objects when hit papper
-            Shakeable.shake(penSprite, computerSprite, penHolderSprite,lampLightSprite,lampSprite,examSprite);
+            Shakeable.shake(penSprite, computerSprite, penHolderSprite,lampLightSprite,lampSprite,examSprite,checkListSprite);
             // show stamp mark
             showStampMark(stamptype);
             stamp.play(1, () -> {

@@ -14,7 +14,7 @@ public final class Shakeable {
 
         Timeline shake = new Timeline();
 
-        double[] offsets = {-2, 2, -1, 0};
+        double[] offsets = {-3, 3, -1, 0};
         double[] times = {30, 60, 90, 120};
 
         for (Node node : nodes) {
