@@ -64,9 +64,10 @@ public class ScreenController implements ScreenNavigator{
         // TODO flytta senare. endast för test.
         LocalDate date1 = LocalDate.of(2026, 12, 5);
         CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-HUR-765",date1);
+        Answer answer = new Answer("Test", true);
         List<AnswerSheet> answers = new ArrayList<>();
         for(int i = 1; i<4;i++) {
-            AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", "4"+ i, i, i);
+            AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", answer, i, i, true);
             answers.add(answerSheet);
         }
 

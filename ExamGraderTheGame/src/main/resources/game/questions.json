@@ -1,8 +1,13 @@
 {
   "questions": [
     {
-      "questionNumber": 1,
       "question": "Given f(x) = 3x² + 2x - 5, calculate f'(2).",
+      "correctAnswer": "14",
+      "possibleAnswers": [
+        "14",
+        "12",
+        "9"
+      ],
       "calculationParts": [
         {
           "part": 1,
@@ -34,17 +39,16 @@
             "9"
           ]
         }
-      ],
-      "correctAnswer": "14",
-      "possibleAnswers": [
-        "14",
-        "12",
-        "9"
       ]
     },
     {
-      "questionNumber": 2,
       "question": "Evaluate the definite integral of f(x) = 2x + 3 from x = 0 to x = 2.",
+      "correctAnswer": "10",
+      "possibleAnswers": [
+        "10",
+        "8",
+        "12"
+      ],
       "calculationParts": [
         {
           "part": 1,
@@ -76,17 +80,16 @@
             "12"
           ]
         }
-      ],
-      "correctAnswer": "10",
-      "possibleAnswers": [
-        "10",
-        "8",
-        "12"
       ]
     },
     {
-      "questionNumber": 3,
       "question": "Evaluate the limit as x approaches 3 of (x² - 9) / (x - 3).",
+      "correctAnswer": "6",
+      "possibleAnswers": [
+        "6",
+        "3",
+        "9"
+      ],
       "calculationParts": [
         {
           "part": 1,
@@ -118,12 +121,6 @@
             "9"
           ]
         }
-      ],
-      "correctAnswer": "6",
-      "possibleAnswers": [
-        "6",
-        "3",
-        "9"
       ]
     }
   ]
