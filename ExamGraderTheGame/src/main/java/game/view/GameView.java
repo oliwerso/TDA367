@@ -17,6 +17,7 @@ public class GameView extends Pane {
     private Sprite computerSprite;
     private Sprite passStampSprite;
     private Sprite failStampSprite;
+    private Sprite penSprite;
     private Sprite menuButton;
     private boolean lightOn = true;
 
@@ -25,15 +26,17 @@ public class GameView extends Pane {
         this.menuView = menuView;
         createBackground();
         createRainWindow();
+        createPenHolder();
         createExamSprite();
         createPassAndFailStamps();
         crateComputerSprite();
         createLampSprits();
+        createPenSprite();
         createMenuButton();
     }
 
     private void createBackground(){
-        SpriteSheet backgrundSheet = new SpriteSheet("gameBackground.png",480,350);
+        SpriteSheet backgrundSheet = new SpriteSheet("gameBackground(2).png",480,350);
         Sprite backgroundSprite = new Sprite(backgrundSheet);
 
         backgroundSprite.setPosition(0,-GameSettings.getScreenHeightOffset());
@@ -59,14 +62,26 @@ public class GameView extends Pane {
         getChildren().add(window);
 
     }
+    private void createPenHolder(){
+        SpriteSheet sheet = new SpriteSheet("GamePenHolder.png",45,70);
+        Sprite penHolder = new Sprite(sheet);
+
+        penHolder.setPosition(131,116-GameSettings.getScreenHeightOffset());
+        getChildren().add(penHolder);
+
+    }
+    private void createPenSprite(){
+        SpriteSheet sheet = new SpriteSheet("gamePen.png",55,55);
+        penSprite = new Sprite(sheet);
+        penSprite.setPosition(320,170);
+        getChildren().add(penSprite);
+    }
     private void createExamSprite(){
         SpriteSheet examSheet = new SpriteSheet("gameExamPaper.png",135,89);
         examSprite = new Sprite(examSheet);
-
         examSprite.setPosition(173,160);
 
         getChildren().add(examSprite);
-
     }
     private void crateComputerSprite(){
         SpriteSheet computerSheet = new SpriteSheet("gameComputer1.png",114,120 );
@@ -138,6 +153,7 @@ public class GameView extends Pane {
 
     public Sprite getFailStampSprite(){return failStampSprite;}
 
+    public Sprite getPenSprite(){return penSprite;}
     public Sprite getMenuButton() {
         return menuButton;
     }

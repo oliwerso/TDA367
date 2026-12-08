@@ -27,6 +27,8 @@ public class GameController {
         //Stamps Draggable
         Draggable.enable(view.getFailStampSprite(),Color.WHITE);
         Draggable.enable(view.getPassStampSprite(),Color.WHITE);
+        //Pen draggable
+        Draggable.enable(view.getPenSprite(),Color.WHITE);
         //menu clicked
         Clickable.enable(view.getMenuButton(), ()->view.createMenuView(),Color.WHITE);
         // in menu, Continue clicked
