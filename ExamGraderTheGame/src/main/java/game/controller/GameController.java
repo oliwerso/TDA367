@@ -1,17 +1,22 @@
 package game.controller;
 
+import game.model.Exam;
+import game.model.ExamStatus;
 import game.service.Clickable;
 import game.service.Draggable;
+import game.service.Sprite;
 import game.view.GameView;
 import javafx.scene.paint.Color;
 
 public class GameController {
+    private Exam exam;
     private GameView view;
     private ScreenNavigator screenNavigator;
 
-    public GameController(ScreenNavigator screenNavigator,GameView view){
+    public GameController(ScreenNavigator screenNavigator,GameView view, Exam exam){
         this.screenNavigator = screenNavigator;
         this.view = view;
+        this.exam = exam;
         setUpListeners();
     }
 
@@ -25,8 +30,8 @@ public class GameController {
         //Computer clicked
         Clickable.enable(view.getComputerSprite(),()-> view.createComputerView(), Color.WHITE);
         //Stamps Draggable
-        Draggable.enable(view.getFailStampSprite(),Color.WHITE);
-        Draggable.enable(view.getPassStampSprite(),Color.WHITE);
+        Clickable.enable(view.getFailStampSprite(),this:: stampExamFailed,Color.WHITE);
+        Clickable.enable(view.getPassStampSprite(),this:: stampExamPassed,Color.WHITE);
         //menu clicked
         Clickable.enable(view.getMenuButton(), ()->view.createMenuView(),Color.WHITE);
         // in menu, Continue clicked
@@ -36,4 +41,20 @@ public class GameController {
         // in menu, quit clicked
         Clickable.enable(view.getMenuView().getQuitButton(), ()-> screenNavigator.showHomeScreen(),Color.WHITE); // Behöver mer logik
     }
+
+    private void stampExamFailed(){
+        if(exam.getExamStatus() == ExamStatus.PENDING){
+            exam.setExamStatus(ExamStatus.FAILED);
+            view.showStampAnimation(view.getFailStampSprite());
+        }
+    }
+
+    private void stampExamPassed(){
+        if(exam.getExamStatus() == ExamStatus.PENDING){
+            exam.setExamStatus(ExamStatus.PASSED);
+            view.showStampAnimation(view.getPassStampSprite());
+        }
+    }
+
+
 }
