@@ -1,9 +1,10 @@
 package game.model;
 
 import java.time.LocalDate;
+import java.util.List;
 
 public class CoverSheet{
-    private int answersAmount;
+    private List<Boolean> answeredQuestions;
     private int sheetsAmount;
     private boolean invigilatorApproval;
     private boolean studentApproval;
@@ -12,7 +13,7 @@ public class CoverSheet{
 
 
     //getters
-    public int getAnswersAmount() {return answersAmount;}
+    public List<Boolean> getAnsweredQuestions() {return answeredQuestions;}
     public int getSheetsAmount() {return sheetsAmount;}
     public boolean getInvigilatorApproval() {return invigilatorApproval;}
     public boolean getStudentApproval() {return studentApproval;}
@@ -20,24 +21,23 @@ public class CoverSheet{
     public LocalDate getDate() {return date;}
 
     //setters
-    protected void setAnswersAmount(int answersAmount) {
-        this.answersAmount = answersAmount;
-    }
-    protected void setSheetsAmount(int sheetsAmount) {
+    public void setAnsweredQuestions(List<Boolean> answeredQuestions) {this.answeredQuestions = answeredQuestions;}
+
+    public void setSheetsAmount(int sheetsAmount) {
          this.sheetsAmount = sheetsAmount;
     }
-    protected void setInvigilatorApproval(boolean invigilatorApproval) {
+    public void setInvigilatorApproval(boolean invigilatorApproval) {
         this.invigilatorApproval = invigilatorApproval;
     }
 
-    protected void setStudentApproval(boolean studentApproval){
+    public void setStudentApproval(boolean studentApproval){
         this.studentApproval = studentApproval;
     }
 
-    protected void setStudentID(String studentID) {
+    public void setStudentID(String studentID) {
         this.studentID = studentID;
     }
 
-    protected void setDate(LocalDate date) {this.date = date;}
+    public void setDate(LocalDate date) {this.date = date;}
 
 }
