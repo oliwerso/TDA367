@@ -116,21 +116,17 @@ public class GameView extends Pane {
     }
     public void showStampAnimation(AnimatedSprite stamp) {
         double originalY = stamp.getTranslateY();
-
         // Lift
         TranslateTransition lift = new TranslateTransition(Duration.millis(200), stamp);
-
         lift.setByY(-50);
         lift.setInterpolator(Interpolator.EASE_OUT);
 
         // Move down and increase size
         TranslateTransition moveDown = new TranslateTransition(Duration.millis(300), stamp);
-
         moveDown.setByY(270);
         moveDown.setInterpolator(Interpolator.EASE_IN);
 
         ScaleTransition scaleUp = new ScaleTransition(Duration.millis(300), stamp);
-
         scaleUp.setToX(1.4);
         scaleUp.setToY(1.4);
         scaleUp.setInterpolator(Interpolator.EASE_IN);
@@ -139,24 +135,20 @@ public class GameView extends Pane {
 
         // Small bounce
         TranslateTransition bounce = new TranslateTransition(Duration.millis(100), stamp);
-
         bounce.setByY(-5);
         bounce.setInterpolator(Interpolator.EASE_OUT);
 
         // Return to original position
         TranslateTransition returnPosition = new TranslateTransition(Duration.millis(200), stamp);
-
         returnPosition.setToY(originalY);
 
         ScaleTransition returnScale = new ScaleTransition(Duration.millis(200), stamp);
-
         returnScale.setToX(1);
         returnScale.setToY(1);
 
         ParallelTransition returnAnimation = new ParallelTransition(returnPosition, returnScale);
         // Play the stamp animation when it hits the paper
         downAnimation.setOnFinished(e -> {stamp.play(1, () -> {returnAnimation.play();});});
-
         // Play the complete animation
         SequentialTransition fullAnimation = new SequentialTransition(lift, downAnimation, bounce);
         fullAnimation.play();

@@ -41,7 +41,7 @@ public class GameController {
         // in menu, quit clicked
         Clickable.enable(view.getMenuView().getQuitButton(), ()-> screenNavigator.showHomeScreen(),Color.WHITE); // Behöver mer logik
     }
-
+// Todo examstatus fixed läge, lägg till playerAnswer
     private void stampExamFailed(){
         if(exam.getExamStatus() == ExamStatus.PENDING){
             exam.setExamStatus(ExamStatus.FAILED);
