@@ -1,119 +1,114 @@
 [
   {
-    "questions": [
+    "question": "Given f(x) = 3x² + 2x - 5, calculate f'(2).",
+    "correctAnswer": "14",
+    "possibleAnswers": [
+      "14",
+      "12",
+      "9"
+    ],
+    "calculationParts": [
       {
-        "question": "Given f(x) = 3x² + 2x - 5, calculate f'(2).",
+        "part": 1,
+        "correctAnswer": "f'(x) = 6x + 2",
+        "possibleAnswers": [
+          "6x + 2",
+          "3x + 2",
+          "6x - 5"
+        ]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "6(2) + 2",
+        "possibleAnswers": [
+          "6(2) + 2",
+          "3(2) + 2",
+          "6(2) - 5"
+        ]
+      },
+      {
+        "part": 3,
         "correctAnswer": "14",
         "possibleAnswers": [
           "14",
           "12",
           "9"
-        ],
-        "calculationParts": [
-          {
-            "part": 1,
-            "correctAnswer": "f'(x) = 6x + 2",
-            "possibleAnswers": [
-              "6x + 2",
-              "3x + 2",
-              "6x - 5"
-            ]
-          },
-          {
-            "part": 2,
-            "correctAnswer": "6(2) + 2",
-            "possibleAnswers": [
-              "6(2) + 2",
-              "3(2) + 2",
-              "6(2) - 5"
-            ]
-          },
-          {
-            "part": 3,
-            "correctAnswer": "14",
-            "possibleAnswers": [
-              "14",
-              "12",
-              "9"
-            ]
-          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Evaluate the definite integral of f(x) = 2x + 3 from x = 0 to x = 2.",
+    "correctAnswer": "10",
+    "possibleAnswers": [
+      "10",
+      "8",
+      "12"
+    ],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "F(x) = x² + 3x",
+        "possibleAnswers": [
+          "x² + 3x",
+          "2x² + 3x",
+          "x² + 2x"
         ]
       },
       {
-        "question": "Evaluate the definite integral of f(x) = 2x + 3 from x = 0 to x = 2.",
+        "part": 2,
+        "correctAnswer": "(2² + 3(2)) - (0² + 3(0))",
+        "possibleAnswers": [
+          "(2² + 3(2)) - (0² + 3(0))",
+          "(2² + 3(0)) - (0² + 3(2))",
+          "(2 + 3) - 0"
+        ]
+      },
+      {
+        "part": 3,
         "correctAnswer": "10",
         "possibleAnswers": [
           "10",
           "8",
           "12"
-        ],
-        "calculationParts": [
-          {
-            "part": 1,
-            "description": "Find the antiderivative.",
-            "correctAnswer": "F(x) = x² + 3x",
-            "possibleAnswers": [
-              "x² + 3x",
-              "2x² + 3x",
-              "x² + 2x"
-            ]
-          },
-          {
-            "part": 2,
-            "correctAnswer": "(2² + 3(2)) - (0² + 3(0))",
-            "possibleAnswers": [
-              "(2² + 3(2)) - (0² + 3(0))",
-              "(2² + 3(0)) - (0² + 3(2))",
-              "(2 + 3) - 0"
-            ]
-          },
-          {
-            "part": 3,
-            "correctAnswer": "10",
-            "possibleAnswers": [
-              "10",
-              "8",
-              "12"
-            ]
-          }
+        ]
+      }
+    ]
+  },
+  {
+    "question": "Evaluate the limit as x approaches 3 of (x² - 9) / (x - 3).",
+    "correctAnswer": "6",
+    "possibleAnswers": [
+      "6",
+      "3",
+      "9"
+    ],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "(x - 3)(x + 3)",
+        "possibleAnswers": [
+          "(x - 3)(x + 3)",
+          "(x + 3)²",
+          "(x - 3)²"
         ]
       },
       {
-        "question": "Evaluate the limit as x approaches 3 of (x² - 9) / (x - 3).",
+        "part": 2,
+        "correctAnswer": "x + 3",
+        "possibleAnswers": [
+          "x + 3",
+          "x - 3",
+          "x² + 3"
+        ]
+      },
+      {
+        "part": 3,
         "correctAnswer": "6",
         "possibleAnswers": [
           "6",
           "3",
           "9"
-        ],
-        "calculationParts": [
-          {
-            "part": 1,
-            "correctAnswer": "(x - 3)(x + 3)",
-            "possibleAnswers": [
-              "(x - 3)(x + 3)",
-              "(x + 3)²",
-              "(x - 3)²"
-            ]
-          },
-          {
-            "part": 2,
-            "correctAnswer": "x + 3",
-            "possibleAnswers": [
-              "x + 3",
-              "x - 3",
-              "x² + 3"
-            ]
-          },
-          {
-            "part": 3,
-            "correctAnswer": "6",
-            "possibleAnswers": [
-              "6",
-              "3",
-              "9"
-            ]
-          }
         ]
       }
     ]

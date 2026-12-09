@@ -15,14 +15,14 @@ import java.io.IOException;
 public class AnswerGenerator {
 
     private final Random random = new Random();
-    private final double errorRisk = 0.20;
+    private final double errorRisk = 0.0723;
     private final List<Question> questions;
     private int currentQuestionIndex = 0;
 
     public AnswerGenerator() {
         ReadJSON loader = new ReadJSON();
 
-        try {questions = loader.load("questions.json",
+        try {questions = loader.load("game/questions.json",
                     new TypeReference<List<Question>>(){}
             );
             Collections.shuffle(questions);
@@ -67,6 +67,10 @@ public class AnswerGenerator {
                     chosenAnswer = incorrectAnswers.get(random.nextInt(incorrectAnswers.size()));
                     isCorrect = false;
                 }
+            }
+
+            if (!answer.isEmpty()) {
+                answer.append(" --> ");
             }
             answer.append(chosenAnswer);
         }
