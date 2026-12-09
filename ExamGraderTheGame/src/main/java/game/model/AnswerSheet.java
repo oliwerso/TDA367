@@ -21,8 +21,8 @@ public class AnswerSheet {
         this.anonymousCode = anonymousCode;
     }
 
-    public Answer getAnswer() {
-        return answer;
+    public String getAnswer() {
+        return answer.getAnswer();
     }
 
     public void setAnswer(Answer answer) {

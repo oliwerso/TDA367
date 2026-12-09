@@ -1,3 +1,4 @@
+[
 {
   "questions": [
     {
@@ -11,7 +12,6 @@
       "calculationParts": [
         {
           "part": 1,
-          "description": "Differentiate the function.",
           "correctAnswer": "f'(x) = 6x + 2",
           "possibleAnswers": [
             "6x + 2",
@@ -21,7 +21,6 @@
         },
         {
           "part": 2,
-          "description": "Substitute x = 2 into the derivative.",
           "correctAnswer": "6(2) + 2",
           "possibleAnswers": [
             "6(2) + 2",
@@ -31,7 +30,6 @@
         },
         {
           "part": 3,
-          "description": "Calculate the final result.",
           "correctAnswer": "14",
           "possibleAnswers": [
             "14",
@@ -62,7 +60,6 @@
         },
         {
           "part": 2,
-          "description": "Apply the integration limits.",
           "correctAnswer": "(2² + 3(2)) - (0² + 3(0))",
           "possibleAnswers": [
             "(2² + 3(2)) - (0² + 3(0))",
@@ -72,7 +69,6 @@
         },
         {
           "part": 3,
-          "description": "Calculate the integral.",
           "correctAnswer": "10",
           "possibleAnswers": [
             "10",
@@ -93,7 +89,6 @@
       "calculationParts": [
         {
           "part": 1,
-          "description": "Factor the numerator.",
           "correctAnswer": "(x - 3)(x + 3)",
           "possibleAnswers": [
             "(x - 3)(x + 3)",
@@ -103,7 +98,6 @@
         },
         {
           "part": 2,
-          "description": "Simplify the expression.",
           "correctAnswer": "x + 3",
           "possibleAnswers": [
             "x + 3",
@@ -113,7 +107,6 @@
         },
         {
           "part": 3,
-          "description": "Evaluate the limit at x = 3.",
           "correctAnswer": "6",
           "possibleAnswers": [
             "6",
@@ -125,3 +118,4 @@
     }
   ]
 }
+]
