@@ -17,9 +17,11 @@ public class GameController {
 
     private void setUpListeners(){
         //Exam clicked
-        Clickable.enable(view.getExamSprite(),()-> view.createExamView(),Color.WHITE);
-        // ExamView background clicked
-        Clickable.enable(view.getExamView().getBackgroundSprite(), ()-> view.closeExamView());
+        Clickable.enable(view.getExamSprite(),()-> view.showExamAndCheckList(),Color.WHITE);
+        //CheckList clicked
+        Clickable.enable(view.getCheckListSprite(),()-> view.showExamAndCheckList(),Color.WHITE);
+        // ExamView background clicked - close examView and checklistView
+        Clickable.enable(view.getExamView().getBackgroundSprite(), ()-> view.closeExamAndCheckList());
         // Lamp clicked
         Clickable.enable(view.getToggleLightSprite(), ()-> view.toggleLight(), Color.WHITE);
         //Computer clicked
@@ -27,5 +29,15 @@ public class GameController {
         //Stamps Draggable
         Draggable.enable(view.getFailStampSprite(),Color.WHITE);
         Draggable.enable(view.getPassStampSprite(),Color.WHITE);
+        //Pen draggable
+        Draggable.enable(view.getPenSprite(),Color.WHITE);
+        //menu clicked
+        Clickable.enable(view.getMenuButton(), ()->view.createMenuView(),Color.WHITE);
+        // in menu, Continue clicked
+        Clickable.enable(view.getMenuView().getContinueButton(),()-> view.closeMenuView(), Color.WHITE);
+        // in menu, levels clicked
+        Clickable.enable(view.getMenuView().getLevelButton(), ()-> screenNavigator.showLevelScreen(), Color.WHITE); // Behöver mer logik bakom
+        // in menu, quit clicked
+        Clickable.enable(view.getMenuView().getQuitButton(), ()-> screenNavigator.showHomeScreen(),Color.WHITE); // Behöver mer logik
     }
 }

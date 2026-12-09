@@ -2,6 +2,7 @@ package game.controller;
 
 import game.model.Exam;
 import game.service.Clickable;
+import game.service.Media;
 import game.view.ExamView;
 import javafx.scene.paint.Color;
 
@@ -23,6 +24,7 @@ public class ExamController {
     }
 
     private void turnPageForward() {
+        Media.play("freesound_community-pageturn-102978.mp3");
         if (isTurningPage) {
             return;
         }

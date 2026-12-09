@@ -1,6 +1,7 @@
 package game.controller;
 
 import game.model.*;
+import game.model.checkItems.CheckList;
 import game.view.*;
 import game.service.CursorSprite;
 import game.service.GameSettings;
@@ -61,6 +62,7 @@ public class ScreenController implements ScreenNavigator{
     }
 
     public void showGameScreen(){
+        Media.play("click.mp3");
         // TODO flytta senare. endast för test.
         LocalDate date1 = LocalDate.of(2026, 12, 5);
         CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-HUR-765",date1);
@@ -74,7 +76,11 @@ public class ScreenController implements ScreenNavigator{
         Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING,date1, ExamType.MATH);
 
         ExamView examView = new ExamView(exam);
-        GameView view = new GameView(examView);
+        CheckList checkList = new CheckList(exam);
+        CheckListView checkListView = new CheckListView(checkList);
+        CheckListController checkListController = new CheckListController(checkListView);
+        MenuView menuView = new MenuView();
+        GameView view = new GameView(examView,menuView,checkListView);
         ExamController examC = new ExamController(exam,examView);
         GameController controller = new GameController(this, view);
         show(view);

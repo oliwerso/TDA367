@@ -18,18 +18,19 @@ public class ExamView extends Pane {
     private Sprite turnPageForwardSprite;
     private Sprite turnPageBackwardSprite;
     private Sprite backgroundSprite;
-    private final Font font10;
-    private final Font font8;
+    private final Font fontBold;
+    private final Font font;
 
     public ExamView(Exam exam){
-        font10= Font.fromTtf("Pixellari.ttf",10,8,11);
-        font8= Font.fromTtf("PressStart2P.ttf",6,5,8); // 8px minsta möjliga
+        fontBold = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
+        font = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8); // 8px minsta möjliga
         this.exam = exam;
         createBackground();
         createCoverSheet(this.exam.getCoverSheet());
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
         createTurnPageForwardArrow();
+        setPickOnBounds(false);
     }
 
     private void createBackground(){
@@ -86,7 +87,7 @@ public class ExamView extends Pane {
     private void addInformationToCoverSheet(CoverSheet coverSheet){
         // Adding StudentID to coverSheet
 
-        TextSprite code = new TextSprite(font10,coverSheet.getStudentID());
+        TextSprite code = new TextSprite(fontBold,coverSheet.getStudentID());
         code.setFill(Color.BLACK);
         code.setPosition(280,40);
         pages.get(0).getChildren().add(code);
@@ -107,14 +108,13 @@ public class ExamView extends Pane {
         }
         // Date adding to coverSheet
         LocalDate date = coverSheet.getDate();
-        TextSprite dateText = new TextSprite(font10, date.toString());
+        TextSprite dateText = new TextSprite(fontBold, date.toString());
         dateText.setFill(Color.BLACK);
         dateText.setPosition(280,220);
         pages.get(0).getChildren().add(dateText);
 
-
         //Submitted pages adding to coverSheet
-        TextSprite submittedPages = new TextSprite(font10, String.valueOf(coverSheet.getSheetsAmount()));
+        TextSprite submittedPages = new TextSprite(fontBold, String.valueOf(coverSheet.getSheetsAmount()));
         submittedPages.setFill(Color.BLACK);
         submittedPages.setPosition(343,158);
         pages.get(0).getChildren().add(submittedPages);
@@ -125,13 +125,11 @@ public class ExamView extends Pane {
     }
 
     private void addTextToAnswerSheets(List<AnswerSheet> answerSheets){
-        Font font = Font.fromTtf("Perfect_DOS_VGA_437.ttf",11,9,13);
-
         for (int i = 0; i<answerSheets.size(); i++){
             //Adding anonymousCode to answerSheet
-            TextSprite code = new TextSprite(font, answerSheets.get(i).getAnonymousCode());
+            TextSprite code = new TextSprite(fontBold, answerSheets.get(i).getAnonymousCode());
             code.setFill(Color.BLACK);
-            code.setPosition(280,40);
+            code.setPosition(280,45);
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
@@ -143,11 +141,14 @@ public class ExamView extends Pane {
             // Adding pageNumber to answerSheet
             TextSprite pageNumber = new TextSprite(font,String.valueOf(answerSheets.get(i).getPageNumber()));
             pageNumber.setFill(Color.BLACK);
-            pageNumber.setPosition(250,40);
+            pageNumber.setPosition(390,32);
             pages.get(i+1).getChildren().add(pageNumber);
 
             // Adding Question number to answerSheet
-            //TODO
+            TextSprite questionNr = new TextSprite(font, String.valueOf(answerSheets.get(i).getPageNumber()));
+            questionNr.setFill(Color.BLACK);
+            questionNr.setPosition(260,60);
+            pages.get(i+1).getChildren().add(questionNr);
 
         }
     }
@@ -169,7 +170,7 @@ public class ExamView extends Pane {
         });
     }
     public void turnPageBackward(int currentPage){
-        //TODO lösa så att jag kan göra animationen baklänges in i skärmen
+        //TODO lösa så att man kan göra animationen baklänges in i skärmen
 
     }
     public void showPage(int pageIndex) {

@@ -20,16 +20,15 @@ public class HomeView extends Pane {
     }
 
     public void createPlayButton(){
-        SpriteSheet startButtonSpriteSheet = new SpriteSheet("playButton.png",88,88);
+        SpriteSheet startButtonSpriteSheet = new SpriteSheet("stratknapp.png",100,100);
         playButtonSprite = new Sprite(startButtonSpriteSheet);
 
-        playButtonSprite.setPosition(196,160);
+        playButtonSprite.setPosition(190,160);
 
         getChildren().add(playButtonSprite);
     }
     public void createSettingButton(){
         SpriteSheet settingSheet = new SpriteSheet("HomeSettingButton.png",60,60);
-
 
         settingsButtonSprite = new Sprite(settingSheet);
         settingsButtonSprite.setPosition(120,170);
