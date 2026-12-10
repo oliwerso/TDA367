@@ -2,6 +2,7 @@ package game.model.factory;
 
 import game.model.*;
 import game.model.generator.CategoryGenerator;
+import game.model.generator.ExamStatusGenerator;
 import game.model.generator.RandomGenerator;
 
 import java.util.ArrayList;
@@ -54,6 +55,8 @@ public class ExamFactory {
 
 
         this.exam = new Exam(coverSheet,answerSheets, level.getDate(), level.getExamType());
+
+        this.exam.setExamStatus(ExamStatusGenerator.generate());
         return exam;
     }
 
