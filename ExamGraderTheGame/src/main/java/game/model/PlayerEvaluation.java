@@ -4,11 +4,13 @@ import game.model.checkItems.AbstractCheckList;
 import game.model.checkItems.CheckList;
 
 
-public class CheckListEvaluation {
+public class PlayerEvaluation {
     private final CheckList checklist;
+    private final Exam exam;
 
-    public CheckListEvaluation(CheckList checklist) {
+    public PlayerEvaluation(CheckList checklist, Exam exam) {
         this.checklist = checklist;
+        this.exam = exam;
     }
 
     public boolean isCheckListComplete(){
@@ -34,5 +36,8 @@ public class CheckListEvaluation {
         return correctChecks;
     }
 
+    public boolean correctStampedExam(){
+        return exam.getExamStatus().equals()
+    }
 
 }
