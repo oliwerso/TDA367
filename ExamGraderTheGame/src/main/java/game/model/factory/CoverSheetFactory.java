@@ -20,21 +20,14 @@ public class CoverSheetFactory {
 
     public CoverSheet createCoverSheet(Level level, Student student, List<Boolean> questions, int size, String courseCode) {
 
-        CoverSheet coverSheet = new CoverSheet();
-
         Set<RandomizationType> RSTypes = level.getRandomizationTypes();
-
-        coverSheet.setSheetsAmount(this.generateSheetsAmount(RSTypes,size));
-        coverSheet.setAnsweredQuestions(this.generateAnsweredQuestions(RSTypes, questions));
-
-        coverSheet.setDate(this.generateDate(RSTypes, level)); //Date
-
-        coverSheet.setStudentID(generateStudentId(RSTypes, student.getId(), courseCode));
-
-        coverSheet.setInvigilatorApproval(generateInvigilatorApproval(RSTypes));
-        coverSheet.setStudentApproval(generateStudentApproval(RSTypes));
-
-        return coverSheet;
+        int sheetsAmount = generateSheetsAmount(RSTypes, size);
+        List<Boolean> answeredQuestions = generateAnsweredQuestions(RSTypes, questions);
+        LocalDate date = generateDate(RSTypes, level);
+        String studentId = generateStudentId(RSTypes, student.getId(), courseCode);
+        boolean invigilatorApproval = generateInvigilatorApproval(RSTypes);
+        boolean studentApproval = generateStudentApproval(RSTypes);
+        return new CoverSheet(answeredQuestions, sheetsAmount, invigilatorApproval, studentApproval, studentId, date);
     }
 
     //Generating methods

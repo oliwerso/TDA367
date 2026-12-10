@@ -64,14 +64,19 @@ public class ScreenController implements ScreenNavigator{
         Media.play("click.mp3");
         // TODO flytta senare. endast för test.
         LocalDate date1 = LocalDate.of(2026, 12, 5);
-        CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-HUR-765",date1);
+        String studentId = "MVE554-HUR-765";
+        CoverSheet coverSheet = new CoverSheet(List.of(true, true, true, false), 4, true, true, studentId, date1);
         List<AnswerSheet> answers = new ArrayList<>();
         for(int i = 1; i<4;i++) {
-            AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", "4"+ i, i, i);
+            AnswerSheet answerSheet = new AnswerSheet();
+            answerSheet.setAnonymousCode(studentId);
+            answerSheet.setAnswer("4" + i);
+            answerSheet.setPageNumber(i);
+            answerSheet.setQuestionNumber(i);
             answers.add(answerSheet);
         }
 
-        Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING,date1, ExamType.MATH);
+        Exam exam = new Exam(coverSheet, answers, date1, ExamType.MATH);
 
         ExamView examView = new ExamView(exam);
         MenuView menuView = new MenuView();
