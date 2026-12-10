@@ -15,7 +15,7 @@ import java.io.IOException;
 public class AnswerGenerator {
 
     private final Random random = new Random();
-    private final double errorRisk = 0.0723;
+    private final double errorRisk = 0.25;
     private final List<Question> questions;
     private int currentQuestionIndex = 0;
 
@@ -63,14 +63,14 @@ public class AnswerGenerator {
                 if (incorrectAnswers.isEmpty()){
                     chosenAnswer = part.getCorrectAnswer();
                 }
-                else{
+                else {
                     chosenAnswer = incorrectAnswers.get(random.nextInt(incorrectAnswers.size()));
                     isCorrect = false;
                 }
             }
 
             if (!answer.isEmpty()) {
-                answer.append(" --> ");
+                answer.append("\n => ");
             }
             answer.append(chosenAnswer);
         }
