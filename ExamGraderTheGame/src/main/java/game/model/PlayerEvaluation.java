@@ -37,7 +37,9 @@ public class PlayerEvaluation {
     }
 
     public boolean correctStampedExam(){
-        return exam.getExamStatus().equals()
+        //TODO kolla mot gamemodel examStamp Status så att de stämmer
+        //return exam.getExamStatus().equals(gamemodel.getexamStamp());
+        return true; 
     }
 
 }
