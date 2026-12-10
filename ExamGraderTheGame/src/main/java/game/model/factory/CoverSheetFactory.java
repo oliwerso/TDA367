@@ -1,13 +1,12 @@
-package game.model.Factory;
+package game.model.factory;
 
 import game.model.*;
-import game.model.Generator.DateGenerator;
-import game.model.Generator.IDGenerator;
-import game.model.Generator.NumberGenerator;
-import game.model.Generator.RandomGenerator;
+import game.model.generator.DateGenerator;
+import game.model.generator.IDGenerator;
+import game.model.generator.NumberGenerator;
+import game.model.generator.RandomGenerator;
 
 import java.time.LocalDate;
-import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
@@ -19,7 +18,7 @@ public class CoverSheetFactory {
     public double Probability = 0.2; //TODO: slumpa chansen av slump av antalet fel. lägg det i level
 
 
-    public CoverSheet CreateCoverSheet(Level level, Student student, List<Boolean> questions, int size, String courseCode) {
+    public CoverSheet createCoverSheet(Level level, Student student, List<Boolean> questions, int size, String courseCode) {
 
         CoverSheet coverSheet = new CoverSheet();
 
@@ -50,7 +49,7 @@ public class CoverSheetFactory {
     }
     private int generateSheetsAmount(Set<RandomizationType> RSTypes, int Amount){
         if(RSTypes.contains(RandomizationType.SHEETS_AMOUNT) && randomGenerator.happens(Probability)) {
-            return NumberGenerator.GenerateAmountofSheet(Amount);
+            return NumberGenerator.generateAmountofSheet(Amount);
         }
 
         return Amount;

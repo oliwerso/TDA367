@@ -1,6 +1,5 @@
-package game.model.Generator;
+package game.model.generator;
 
-import java.lang.reflect.Type;
 import java.util.Random;
 
 public class IDGenerator {

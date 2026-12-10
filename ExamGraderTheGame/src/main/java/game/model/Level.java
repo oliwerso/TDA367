@@ -1,7 +1,5 @@
 package game.model;
 
-import game.model.Generator.DateGenerator;
-
 import java.time.LocalDate;
 import java.util.Set;
 

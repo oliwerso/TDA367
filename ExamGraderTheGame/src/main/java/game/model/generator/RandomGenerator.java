@@ -1,4 +1,4 @@
-package game.model.Generator;
+package game.model.generator;
 
 import java.util.Random;
 
