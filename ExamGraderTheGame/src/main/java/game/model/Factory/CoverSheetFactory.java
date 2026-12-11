@@ -19,12 +19,19 @@ public class CoverSheetFactory {
     public double Probability = 0.2; //TODO: slumpa chansen av slump av antalet fel. lägg det i level
 
 
+<<<<<<< Updated upstream:ExamGraderTheGame/src/main/java/game/model/Factory/CoverSheetFactory.java
     public CoverSheet CreateCoverSheet(Level level, Student student, List<Boolean> questions, int size, String courseCode) {
 
         CoverSheet coverSheet = new CoverSheet();
         this.dateGenerator = new DateGenerator();
         this.randomGenerator = new RandomGenerator();
         this.idGenerator = new IDGenerator();
+=======
+    public CoverSheet createCoverSheet(Level level, Student student, List<Boolean> questions, int size, String courseCode) {
+        dateGenerator = new DateGenerator();
+        randomGenerator = new RandomGenerator();
+        idGenerator = new IDGenerator();
+>>>>>>> Stashed changes:ExamGraderTheGame/src/main/java/game/model/factory/CoverSheetFactory.java
         Set<RandomizationType> RSTypes = level.getRandomizationTypes();
 
         coverSheet.setSheetsAmount(this.generateSheetsAmount(RSTypes,size));

@@ -42,7 +42,11 @@ public class ExamFactory {
         Collections.sort(questions);
 
         List<Integer> selectedQuestions =
+<<<<<<< Updated upstream:ExamGraderTheGame/src/main/java/game/model/Factory/ExamFactory.java
                 questions.subList(0, RG.generateInt(questions.size()-2, questions.size()+1));
+=======
+                questions.subList(0, Rg.generateInt(questions.size()-2, questions.size()));
+>>>>>>> Stashed changes:ExamGraderTheGame/src/main/java/game/model/factory/ExamFactory.java
 
 
         List<Boolean> answeredQuestions = answeredQuestion(questions, selectedQuestions);
