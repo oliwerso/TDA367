@@ -1,13 +1,18 @@
 package game.controller;
 
+import game.model.Exam;
+import game.model.ExamStatus;
+import game.model.StampType;
 import game.service.Clickable;
 import game.service.Draggable;
+import game.service.Sprite;
 import game.view.GameView;
 import javafx.scene.paint.Color;
 
 public class GameController {
     private GameView view;
     private ScreenNavigator screenNavigator;
+    private boolean stamped = false;
 
     public GameController(ScreenNavigator screenNavigator,GameView view){
         this.screenNavigator = screenNavigator;
@@ -27,8 +32,8 @@ public class GameController {
         //Computer clicked
         Clickable.enable(view.getComputerSprite(),()-> view.createComputerView(), Color.WHITE);
         //Stamps Draggable
-        Draggable.enable(view.getFailStampSprite(),Color.WHITE);
-        Draggable.enable(view.getPassStampSprite(),Color.WHITE);
+        Clickable.enable(view.getFailStampSprite(),()-> stampExam(StampType.FAILED),Color.WHITE);
+        Clickable.enable(view.getPassStampSprite(),()->stampExam(StampType.PASSED),Color.WHITE);
         //Pen draggable
         Draggable.enable(view.getPenSprite(),Color.WHITE);
         //menu clicked
@@ -40,4 +45,15 @@ public class GameController {
         // in menu, quit clicked
         Clickable.enable(view.getMenuView().getQuitButton(), ()-> screenNavigator.showHomeScreen(),Color.WHITE); // Behöver mer logik
     }
+
+    private void stampExam(StampType stampType){
+        if(!stamped) {
+            view.showStampAnimation(stampType);
+            stamped=true;
+            // TODO jämnför spelarens svar med exams examStatus- CheckListEvalution
+        }
+    }
+
+
+
 }
