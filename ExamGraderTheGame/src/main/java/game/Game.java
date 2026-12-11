@@ -1,27 +1,27 @@
 package game;
 
-import game.controller.HomeController;
 import game.controller.ScreenController;
-import game.model.LevelManager;
+import game.model.*;
 import game.service.*;
-import game.view.HomeView;
 import javafx.application.Application;
-import javafx.scene.Scene;
-import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
+import javafx.geometry.Rectangle2D;
+import javafx.scene.image.Image;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 public class Game extends Application{
 
     @Override
     public void start(Stage stage){
-        GameSettings.setScreenScale(3);
+        Rectangle2D bounds = Screen.getPrimary().getVisualBounds();
+        GameSettings.setScreenScale(GameSettings.fitScale(bounds.getWidth(), bounds.getHeight()));
+        GameSettings.setScreenWidth((int) bounds.getWidth());
+        GameSettings.setScreenHeight((int) bounds.getHeight() - GameSettings.getScreenHeightOffset());
 
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/game/sprites/icon.png")));
         LevelManager levelManager = new LevelManager();
-
         ScreenController controller = new ScreenController(stage,levelManager);
         controller.showHomeScreen();
-
     }
 
     public static void main(String[] args) {

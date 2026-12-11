@@ -1,6 +1,8 @@
-package game.model;
+package game.model.checkItems;
 
-public class CheckSheetAmount implements CheckListItems {
+import game.model.Exam;
+
+public class CheckSheetAmount extends AbstractCheckList {
 
     private final Exam exam;
 
@@ -11,5 +13,10 @@ public class CheckSheetAmount implements CheckListItems {
     @Override
     public boolean check() {
         return exam.getCoverSheet().getSheetsAmount() == exam.getAnswerSheets().size();
+    }
+
+    @Override
+    public String getName() {
+        return "Amount of Sheets";
     }
 }

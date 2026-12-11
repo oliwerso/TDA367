@@ -17,18 +17,21 @@ public class LevelView extends Pane {
     private Pane levelContent;
 
 
+
     public LevelView() {
         levelContent = new Pane();
         scrollPane = new ScrollPane(levelContent);
         levelCirkelSprites = new ArrayList<>();
 
+
         createLevelContent();
 
 
-        scrollPane.setPrefSize(
-                GameSettings.getScreenWidth(),
-                GameSettings.getScreenHeight()
-        );
+        int screenWidth = GameSettings.getBaseWidth()  * GameSettings.getScreenScale();
+        int screenHeight = GameSettings.getBaseHeight() * GameSettings.getScreenScale();
+        scrollPane.setPrefSize(screenWidth, screenHeight);
+        scrollPane.setMinSize(screenWidth, screenHeight);
+        scrollPane.setMaxSize(screenWidth, screenHeight);
 
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
@@ -41,19 +44,13 @@ public class LevelView extends Pane {
 
     private void createLevelContent(){
 
-        SpriteSheet scrollBackgroundSheet = new SpriteSheet("levelBackgroundScroll.png",1024,350);
-        scrollBackgroundSheet.define("default",0,0);
-
-        Sprite scrollBackground = new Sprite(scrollBackgroundSheet,"default");
-
-        scrollBackground.setPosition(0,-GameSettings.getScreenHeightOffset());
-
+        SpriteSheet scrollBackgroundSheet = new SpriteSheet("levelBackgroundScroll.png", 1024, 350);
+        Sprite scrollBackground = new Sprite(scrollBackgroundSheet);
+        scrollBackground.setPosition(0, -GameSettings.getScreenHeightOffset());
 
         SpriteSheet levelCircleSheet = new SpriteSheet("levelCircle.png",54,54);
-        levelCircleSheet.define("default",0,0);
-
         for(int i = 0; i<9; i++){
-            Sprite circle = new Sprite(levelCircleSheet,"default");
+            Sprite circle = new Sprite(levelCircleSheet);
             levelCirkelSprites.add(circle);
         }
         // sätter position för Level cirklar
@@ -62,7 +59,7 @@ public class LevelView extends Pane {
         levelCirkelSprites.get(2).setPosition(291,185-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(3).setPosition(392,110-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(4).setPosition(506,233-GameSettings.getScreenHeightOffset());
-        levelCirkelSprites.get(5).setPosition(580,49-GameSettings.getScreenHeightOffset());
+        levelCirkelSprites.get(5).setPosition(579,73-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(6).setPosition(703,155-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(7).setPosition(829,71-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(8).setPosition(934,191-GameSettings.getScreenHeightOffset());
