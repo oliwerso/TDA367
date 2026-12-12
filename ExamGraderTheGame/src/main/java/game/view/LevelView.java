@@ -15,14 +15,12 @@ public class LevelView extends Pane {
     private List<Sprite> levelCirkelSprites;
     private ScrollPane scrollPane;
     private Pane levelContent;
-
-
+    private LevelSelectView levelSelectView;
 
     public LevelView() {
         levelContent = new Pane();
         scrollPane = new ScrollPane(levelContent);
         levelCirkelSprites = new ArrayList<>();
-
 
         createLevelContent();
 
@@ -40,6 +38,8 @@ public class LevelView extends Pane {
 
         getChildren().add(scrollPane);
 
+        levelSelectView = new LevelSelectView();
+        getChildren().add(levelSelectView);
     }
 
     private void createLevelContent(){
@@ -77,6 +77,8 @@ public class LevelView extends Pane {
         return levelCirkelSprites.get(index);
     }
 
+    public LevelSelectView getLevelSelectView() { return levelSelectView; }
+
     private void enableHorizontalScrolling() {
 
         scrollPane.addEventFilter(ScrollEvent.SCROLL, event -> {
@@ -105,4 +107,7 @@ public class LevelView extends Pane {
         });
     }
 
+    public ScrollPane getScrollPane() {
+        return scrollPane;
+    }
 }

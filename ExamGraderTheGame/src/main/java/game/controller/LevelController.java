@@ -1,5 +1,6 @@
 package game.controller;
 
+import game.model.Level;
 import game.model.LevelManager;
 import game.service.Clickable;
 import game.view.LevelView;
@@ -10,17 +11,23 @@ public class LevelController {
     private final LevelManager levelManager;
     private final ScreenNavigator screenNavigator;
 
-    public LevelController(ScreenNavigator screenNavigator,LevelView view, LevelManager levelManager){
+    public LevelController(ScreenNavigator screenNavigator, LevelView view, LevelManager levelManager){
         this.view = view;
         this.levelManager = levelManager;
         this.screenNavigator = screenNavigator;
         setUpListners();
     }
-    private void setUpListners(){
-        // level cirkel
-        for (int i = 0; i<9; i++) {
-            int levelNum= i+1;
-            Clickable.enable(view.getLevelCircle(i), () -> screenNavigator.showGameScreen(), Color.WHITE);
+    private void setUpListners() {
+        for (int i = 0; i < 9; i++) {
+            int levelNum = i + 1;
+            Level level = levelManager.getLevel(levelNum);
+            Clickable.enable(view.getLevelCircle(i),
+                    () -> {
+                view.getLevelSelectView().showLevel(level);
+                Clickable.enable(view.getLevelSelectView().getStartLevel(), () -> levelManager.tryStartLevel(levelNum), Color.WHITE);
+            });
         }
+
     }
+
 }

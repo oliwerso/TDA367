@@ -28,7 +28,7 @@ public class LevelManager {
 
     }
     public Level getLevel(int levelNumber){
-        if (0<=levelNumber && amountOfLevels > levelNumber)
+        if (0<=levelNumber && amountOfLevels >= levelNumber)
             return levels.get(levelNumber -1);
         else throw new IllegalArgumentException("invalid levelNumber: " + levelNumber);
     }
@@ -55,8 +55,6 @@ public class LevelManager {
     }
 
     public void tryStartLevel(int levelNumber){
-        System.out.println("Försöker starta level: " + levelNumber);
-
         if (!levels.get(levelNumber - 1).getIsLocked()) {
             createGameLevel(levelNumber);
         } else {
