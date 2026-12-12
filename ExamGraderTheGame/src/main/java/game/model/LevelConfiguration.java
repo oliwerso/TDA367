@@ -1,9 +1,9 @@
 
 
 package game.model;
-import game.model.Factory.ExamFactory;
-import game.model.Factory.StudentFactory;
-import game.model.Generator.CategoryGenerator;
+import game.model.factory.ExamFactory;
+import game.model.factory.StudentFactory;
+import game.model.generator.CategoryGenerator;
 import game.model.checkItems.CheckAnonymousCode;
 import game.model.checkItems.CheckDate;
 import game.model.checkItems.CheckInvigilatorApproval;
@@ -28,32 +28,28 @@ public class LevelConfiguration {
         this.examFactory = examFactory;
     }
 
-   public GameLevel configureLevel(        
+public GameLevel configureLevel(
         Level level,
-        Map<Integer, 
-        String> questions) {
+        Map<Integer, List<String>> questions) {
 
         if (level.getDate() == null) {
             level.setDate(LocalDate.now());
         }
 
-    String courseCode = CategoryGenerator.Generate(
-        level.getExamType()
-    );
-
+   String courseCode = CategoryGenerator.generate(
+    level.getExamType()
+);
     List<ExamTask> examTasks = new ArrayList<>();
 
     for (int i = 0; i < level.getNumberOfExams(); i++) {
         Student student = 
             studentFactory.createStudent(courseCode);
 
-        Exam exam =
-            examFactory.CreateExam(
-                level,
-                student,
-                questions
-
-            );
+        Exam exam = examFactory.createExam(
+            level,
+            student,
+            questions
+        );
 
             CheckList checkList = confCheckList(level, exam);
 

@@ -1,12 +1,6 @@
 package game.model;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
-
-import game.model.Generator.CategoryGenerator;
-import game.model.checkItems.CheckList;
-import impl.org.controlsfx.collections.MappingChange.Map;
 
 public class GameLevel {
 
