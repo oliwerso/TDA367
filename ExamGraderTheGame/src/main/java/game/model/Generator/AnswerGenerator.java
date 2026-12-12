@@ -19,10 +19,10 @@ public class AnswerGenerator {
     private final List<Question> questions;
     private int currentQuestionIndex = 0;
 
-    public AnswerGenerator() {
+    public AnswerGenerator(String fileName) {
         ReadJSON loader = new ReadJSON();
 
-        try {questions = loader.load("game/questions.json",
+        try {questions = loader.load(fileName,   //använd här "game/questions.json"
                     new TypeReference<List<Question>>(){}
             );
             Collections.shuffle(questions);
