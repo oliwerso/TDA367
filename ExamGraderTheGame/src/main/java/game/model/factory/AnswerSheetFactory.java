@@ -1,17 +1,19 @@
 package game.model.factory;
 
 import game.model.AnswerSheet;
+import game.model.Question;
+import game.model.generator.AnswerGenerator;
 import game.model.generator.RandomGenerator;
 
 import java.util.List;
 
 
 public class AnswerSheetFactory {
+    AnswerGenerator answerGenerator = new AnswerGenerator();
 
-    RandomGenerator Random;
-    public AnswerSheet createAnswerSheet(int questionNumber, int pagenumber, List<String> answersList, String anonymousCode) {
+    public AnswerSheet createAnswerSheet(Question question, int pagenumber, List<String> answersList, String anonymousCode) {
             AnswerSheet answerSheet = new AnswerSheet();
-            answerSheet.setQuestionNumber(questionNumber);
+            answerSheet.setQuestionNumber(question.get);
             answerSheet.setPageNumber(pagenumber);
             answerSheet.setAnswer(this.setAnswer(answersList));
             answerSheet.setAnonymousCode(anonymousCode);
@@ -19,10 +21,8 @@ public class AnswerSheetFactory {
     }
 
 
-    public String setAnswer(List<String> answers){
-        int index = Random.generateInt(0, answers.size());
-
-        return String.valueOf(answers.get(index));
+    public String setAnswer(Question question){
+        answerGenerator.createAnswer()
     }
 
 }

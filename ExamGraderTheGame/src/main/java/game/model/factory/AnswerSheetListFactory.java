@@ -1,6 +1,7 @@
 package game.model.factory;
 
 import game.model.AnswerSheet;
+import game.model.Question;
 import game.model.generator.RandomGenerator;
 
 import java.util.*;
@@ -14,7 +15,7 @@ public class AnswerSheetListFactory {
         Rg = new RandomGenerator();
     }
 
-    public List<AnswerSheet> createAnswerSheetList(List<Integer> questions, String anonymousCode) {
+    public List<AnswerSheet> createAnswerSheetList(List<Question> questions, String anonymousCode) {
 
         List<AnswerSheet> answerSheetList = new ArrayList<>();
 
