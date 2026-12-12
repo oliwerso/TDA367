@@ -144,6 +144,14 @@ public class LevelView extends Pane {
         Holdable.enable(leftArrow, () ->  startScrolling(-1), () -> stopScrolling());
         Holdable.enable(rightArrow, () -> startScrolling(1),() -> stopScrolling());
 
+        leftArrow.visibleProperty().bind(
+        scrollPane.hvalueProperty().greaterThan(0)
+        );
+
+        rightArrow.visibleProperty().bind(
+        scrollPane.hvalueProperty().lessThan(1)
+        );
+
         getChildren().addAll(leftArrow, rightArrow);
     }
 
@@ -180,16 +188,34 @@ public class LevelView extends Pane {
         // Flytta en pixle direkt
         scrollPixels(direction);
 
+
+    if (hasReachedEdge(direction)) {
+        return;
+    }
+
         // Fortästta flytta när knappen hålls in
-        holdScroll = new Timeline( new KeyFrame(Duration.millis(16), event -> {
+ 
+    holdScroll = new Timeline(
+        new KeyFrame(Duration.millis(16), event -> {
+
             scrollPixels(direction * 15);
-        }));
 
-        holdScroll.setDelay(Duration.millis(200));
-        holdScroll.setCycleCount(Timeline.INDEFINITE);
-        holdScroll.play();
-    }  
+            if (hasReachedEdge(direction)) {
+                stopScrolling();
+            }
+        })
+    );
+    holdScroll.setDelay(Duration.millis(200));
+    holdScroll.setCycleCount(Timeline.INDEFINITE);
+    holdScroll.play();
+}
+private boolean hasReachedEdge(double direction) {
 
+    double position = scrollPane.getHvalue();
+
+    return (direction < 0 && position <= 0)
+        || (direction > 0 && position >= 1);
+}
     private void stopScrolling() {
         
         if (holdScroll != null) {
