@@ -21,14 +21,14 @@ public class AnswerSheetListFactory {
 
         int pageNumber = 1;
 
-        for (int questionNumber : questions) {
+        for (int i = 0; i < questions.size(); i++) {
 
             // int amountOfSheets = Rg.generateInt(1,2); // Slumpa antal sidor
 
 
           //  for (int i = 0; i < amountOfSheets; i++) {
 
-                AnswerSheet sheet = AsFactory.createAnswerSheet(questionNumber, pageNumber, anonymousCode);
+                AnswerSheet sheet = AsFactory.createAnswerSheet(i, questions.get(i), pageNumber, anonymousCode);
                 answerSheetList.add(sheet);
                 pageNumber++;
 

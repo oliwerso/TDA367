@@ -1,5 +1,6 @@
 package game.model.factory;
 
+import game.model.Answer;
 import game.model.AnswerSheet;
 import game.model.Question;
 import game.model.generator.AnswerGenerator;
@@ -11,18 +12,14 @@ import java.util.List;
 public class AnswerSheetFactory {
     AnswerGenerator answerGenerator = new AnswerGenerator();
 
-    public AnswerSheet createAnswerSheet(Question question, int pagenumber, List<String> answersList, String anonymousCode) {
-            AnswerSheet answerSheet = new AnswerSheet();
-            answerSheet.setQuestionNumber(question.get);
-            answerSheet.setPageNumber(pagenumber);
-            answerSheet.setAnswer(this.setAnswer(answersList));
-            answerSheet.setAnonymousCode(anonymousCode);
-            return answerSheet;
+    public AnswerSheet createAnswerSheet(int questionNumber, Question question, int pagenumber, String anonymousCode) {
+        Answer answer = getAnswer(question);
+        return new AnswerSheet(anonymousCode,answer,pagenumber,questionNumber,answer.getIsCorrect());
     }
 
 
-    public String setAnswer(Question question){
-        answerGenerator.createAnswer()
+    public Answer getAnswer(Question question){
+        return answerGenerator.createAnswer(question);
     }
 
 }

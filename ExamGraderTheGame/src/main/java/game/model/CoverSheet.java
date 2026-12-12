@@ -11,8 +11,8 @@ public class CoverSheet{
     private String studentID;
     private LocalDate date;
 
-    public CoverSheet(int answersAmount, int sheetsAmount, boolean invigilatorApproval, boolean studentApproval, String studentID ,LocalDate date) {
-        this.answersAmount = answersAmount;
+    public CoverSheet(List<Boolean> answeredQuestions, int sheetsAmount, boolean invigilatorApproval, boolean studentApproval, String studentID ,LocalDate date) {
+        this.answeredQuestions = answeredQuestions;
         this.sheetsAmount = sheetsAmount;
         this.invigilatorApproval = invigilatorApproval;
         this.studentApproval = studentApproval;
