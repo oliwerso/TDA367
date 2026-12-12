@@ -1,0 +1,272 @@
+package game.view;
+
+import game.model.StampType;
+import game.service.GameSettings;
+import game.service.Media;
+import game.service.Sprite;
+import game.service.SpriteSheet;
+import game.service.*;
+import javafx.animation.*;
+import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
+import javafx.util.Duration;
+
+public class GameView extends Pane {
+    private ExamView examView;
+    private CheckListView checkListView;
+    private MenuView menuView;
+    private Sprite examSprite;
+    private Sprite checkListSprite;
+    private Sprite toggleLightSprite;
+    private Sprite lampLightSprite;
+    private Sprite lampSprite;
+    private Sprite computerSprite;
+    private AnimatedSprite passStampSprite;
+    private AnimatedSprite failStampSprite;
+    private Sprite stampMarkFail;
+    private Sprite stampMarkPass;
+    private Sprite penSprite;
+    private Sprite menuButton;
+    private Sprite penHolderSprite;
+    private boolean lightOn = true;
+
+    public GameView(ExamView examView, MenuView menuView,CheckListView checkListView){
+        this.examView = examView;
+        this.menuView = menuView;
+        this.checkListView = checkListView;
+        createBackground();
+        createRainWindow();
+        createPenHolder();
+        createExamSprite();
+        createPassAndFailMarks();
+        createCheckListSprite();
+        createPassAndFailStamps();
+        crateComputerSprite();
+        createLampSprits();
+
+        this.checkListView.setVisible(false);
+        this.examView.setVisible(false);
+        getChildren().add(this.checkListView);
+        getChildren().add(this.examView);
+
+        setPickOnBounds(false);
+        createPenSprite();
+        createMenuButton();
+    }
+
+    private void createBackground(){
+        SpriteSheet backgrundSheet = new SpriteSheet("gameBackground(2).png",480,350);
+        Sprite backgroundSprite = new Sprite(backgrundSheet);
+
+        backgroundSprite.setPosition(0,-GameSettings.getScreenHeightOffset());
+
+        getChildren().add(backgroundSprite);
+    }
+
+    private void createMenuButton() {
+        SpriteSheet sheet = new SpriteSheet("buttonMeny.png", 28, 28);
+        menuButton = new Sprite(sheet);
+        menuButton.setPosition(440, 10);
+        getChildren().add(menuButton);
+    }
+
+    private void createRainWindow(){
+        Media.play("rain.mp3");
+        Media.setVolume("rain.mp3", 0.1);
+        SpriteSheet sheet = new SpriteSheet("gameRainWindow.png",170,120);
+        sheet.define("rain",0,150);
+        AnimatedSprite window = new AnimatedSprite(sheet,"rain");
+        window.setPosition(20,10-GameSettings.getScreenHeightOffset());
+        window.loop();
+        getChildren().add(window);
+
+    }
+    private void createPenHolder(){
+        SpriteSheet sheet = new SpriteSheet("GamePenHolder.png",45,70);
+        penHolderSprite = new Sprite(sheet);
+
+        penHolderSprite.setPosition(131,116-GameSettings.getScreenHeightOffset());
+        getChildren().add(penHolderSprite);
+
+    }
+    private void createPenSprite(){
+        SpriteSheet sheet = new SpriteSheet("gamePen.png",55,55);
+        penSprite = new Sprite(sheet);
+        penSprite.setPosition(320,170);
+        getChildren().add(penSprite);
+    }
+    private void createExamSprite(){
+        SpriteSheet examSheet = new SpriteSheet("gameExamPaper.png",135,89);
+        examSprite = new Sprite(examSheet);
+        examSprite.setPosition(173,160);
+
+        getChildren().add(examSprite);
+    }
+    private void createCheckListSprite(){
+        SpriteSheet sheet = new SpriteSheet("gameChecklist.png",66,56);
+        checkListSprite = new Sprite(sheet);
+        checkListSprite.setPosition(120,170);
+        getChildren().add(checkListSprite);
+    }
+    private void crateComputerSprite(){
+        SpriteSheet computerSheet = new SpriteSheet("gameComputer1.png",114,120 );
+        computerSprite = new Sprite(computerSheet);
+        computerSprite.setPosition(10,100-GameSettings.getScreenHeightOffset());
+        getChildren().add(computerSprite);
+    }
+
+    private void createPassAndFailStamps(){
+        //Pass stamp
+        SpriteSheet passStampSheet = new SpriteSheet("gamePassStamp1.png",70,50);
+        passStampSheet.define("stamp",0,70);
+        passStampSprite = new AnimatedSprite(passStampSheet,"stamp");
+        passStampSprite.setPosition(195-12,150-GameSettings.getScreenHeightOffset()-9);
+        // Fail stamp
+        SpriteSheet failStampSheet = new SpriteSheet("gameFailStamp1.png",70,50);
+        failStampSheet.define("stamp",0,50);
+        failStampSprite = new AnimatedSprite(failStampSheet,"stamp");
+        failStampSprite.setPosition(245-12,150-GameSettings.getScreenHeightOffset()-9);
+
+        getChildren().addAll(passStampSprite,failStampSprite);
+    }
+    private void createPassAndFailMarks(){
+        //Fail mark
+        SpriteSheet sheetFail = new SpriteSheet("gameStampMarkFail.png",47,30);
+        stampMarkFail = new Sprite(sheetFail);
+        stampMarkFail.setPosition(245,200);
+        stampMarkFail.setVisible(false);
+
+        //Pass mark
+        SpriteSheet sheetPass = new SpriteSheet("gameStampMarkPass.png",47,30);
+        stampMarkPass = new Sprite(sheetPass);
+        stampMarkPass.setPosition(195,200);
+        stampMarkPass.setVisible(false);
+
+        getChildren().addAll(stampMarkFail,stampMarkPass);
+    }
+    private void createLampSprits(){
+        // lamp sprite
+        SpriteSheet lampSheet = new SpriteSheet("gameLamp.png",81,119);
+        lampSprite = new Sprite(lampSheet);
+        lampSprite.setPosition(370,-GameSettings.getScreenHeightOffset());
+        getChildren().add(lampSprite);
+        // lamp light sprite
+        SpriteSheet lampLightSheet = new SpriteSheet("gameLampLight.png",117,66);
+        lampLightSprite = new Sprite(lampLightSheet);
+        lampLightSprite.setPosition(352,110-GameSettings.getScreenHeightOffset());
+        getChildren().add(lampLightSprite);
+        // toggle light sprite
+        SpriteSheet toggleLightSheet = new SpriteSheet("GameToggleLight.png",19,70);
+        toggleLightSprite = new Sprite(toggleLightSheet);
+        toggleLightSprite.setPosition(418,-GameSettings.getScreenHeightOffset());
+        getChildren().add(toggleLightSprite);
+    }
+
+    public void toggleLight(){
+        lightOn = !lightOn;
+        lampLightSprite.setVisible(lightOn);
+    }
+    public void showStampMark(StampType stampType){
+        if(stampType.equals(StampType.FAILED)){
+            stampMarkFail.setVisible(true);
+        }else if(stampType.equals(StampType.PASSED)){
+            stampMarkPass.setVisible(true);
+        }
+    }
+    public void showStampAnimation(StampType stamptype) {
+        AnimatedSprite stamp;
+        if(stamptype.equals(StampType.PASSED)){
+            stamp = passStampSprite;
+        }else{
+            stamp = failStampSprite;
+        }
+
+        double originalY = stamp.getTranslateY();
+        // Lift
+        TranslateTransition lift = new TranslateTransition(Duration.millis(200), stamp);
+        lift.setByY(-50);
+        lift.setInterpolator(Interpolator.EASE_OUT);
+
+        // Move down and increase size
+        TranslateTransition moveDown = new TranslateTransition(Duration.millis(300), stamp);
+        moveDown.setByY(270);
+        moveDown.setInterpolator(Interpolator.EASE_IN);
+
+        ScaleTransition scaleUp = new ScaleTransition(Duration.millis(300), stamp);
+        scaleUp.setToX(1.4);
+        scaleUp.setToY(1.4);
+        scaleUp.setInterpolator(Interpolator.EASE_IN);
+
+        ParallelTransition downAnimation = new ParallelTransition(moveDown, scaleUp);
+
+        // Small bounce
+        TranslateTransition bounce = new TranslateTransition(Duration.millis(100), stamp);
+        bounce.setByY(-5);
+        bounce.setInterpolator(Interpolator.EASE_OUT);
+
+        // Return to original position
+        TranslateTransition returnPosition = new TranslateTransition(Duration.millis(200), stamp);
+        returnPosition.setToY(originalY);
+
+        ScaleTransition returnScale = new ScaleTransition(Duration.millis(200), stamp);
+        returnScale.setToX(1);
+        returnScale.setToY(1);
+
+        ParallelTransition returnAnimation = new ParallelTransition(returnPosition, returnScale);
+        // Play the stamp animation when it hits the paper
+        downAnimation.setOnFinished(e -> {
+            // shake objects when hit papper
+            Shakeable.shake(penSprite, computerSprite, penHolderSprite,lampLightSprite,lampSprite,examSprite,checkListSprite);
+            // show stamp mark
+            showStampMark(stamptype);
+            stamp.play(1, () -> {
+                returnAnimation.play();
+            });
+        });
+        // Play the complete animation
+        SequentialTransition fullAnimation = new SequentialTransition(lift, downAnimation, bounce);
+        fullAnimation.play();
+    }
+
+    public void showExamAndCheckList() {
+        examView.setVisible(true);
+        checkListView.setVisible(true);
+
+        examView.toFront();
+        checkListView.toFront();
+
+    }
+    public void closeExamAndCheckList() {
+        checkListView.setVisible(false);
+        examView.setVisible(false);
+    }
+    public void createMenuView(){getChildren().add(menuView);}
+    public void closeMenuView(){getChildren().remove(menuView);}
+    public void createComputerView(){
+        // TODO skapa dator vyn
+    }
+    public void closeComputerView(){
+        //TODO stäng dator vy
+    }
+
+    public ExamView getExamView(){return examView;}
+    public MenuView getMenuView(){return menuView;}
+
+    public CheckListView getCheckListView(){return checkListView;}
+
+    public Sprite getExamSprite(){return examSprite;}
+
+    public Sprite getToggleLightSprite(){return toggleLightSprite;}
+
+    public Sprite getComputerSprite(){return computerSprite;}
+
+    public AnimatedSprite getPassStampSprite(){return passStampSprite;}
+
+    public AnimatedSprite getFailStampSprite(){return failStampSprite;}
+
+    public Sprite getCheckListSprite(){return checkListSprite;}
+    public Sprite getPenSprite(){return penSprite;}
+    public Sprite getMenuButton() {
+        return menuButton;
+    }
+}

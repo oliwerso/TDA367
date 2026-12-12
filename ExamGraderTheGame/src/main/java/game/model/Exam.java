@@ -7,7 +7,7 @@ public class Exam {
     private final CoverSheet coverSheet;
     private final List<AnswerSheet> answerSheets;
     private ExamStatus examStatus;
-    private final LocalDate date;
+    private final LocalDate date; // behövs inte?? finns redan coverSheet??
     private final ExamType examCategory;
 
     public Exam(CoverSheet coverSheet, List<AnswerSheet> answerSheets, ExamStatus examStatus, LocalDate date, ExamType examCategory) {
