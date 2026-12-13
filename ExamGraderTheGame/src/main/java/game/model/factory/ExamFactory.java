@@ -15,13 +15,12 @@ public class ExamFactory {
     protected CoverSheetFactory CsFactory;
     protected AnswerSheetListFactory AsListFactory;
     private final RandomGenerator Rg;
-    private final ExamStatusGenerator ExamStatusGenerator;
+    private final ExamStatusGenerator examStatusGenerator = new ExamStatusGenerator();;
 
     List<Student> students;
 
 
     public ExamFactory() {
-        ExamStatusGenerator = new ExamStatusGenerator();
         this.CsFactory = new CoverSheetFactory();
         this.AsListFactory = new AnswerSheetListFactory();
 
@@ -44,7 +43,7 @@ public class ExamFactory {
         CoverSheet coverSheet = CsFactory.createCoverSheet(level, student,
                 answeredQuestions, answerSheets.size(), courseCode);
 
-        ExamStatus status = game.model.generator.ExamStatusGenerator.generate(answerSheets);
+        ExamStatus status = examStatusGenerator.generate(answerSheets);
 
         this.exam = new Exam(coverSheet,answerSheets, status, level.getExamType());
 
