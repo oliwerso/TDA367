@@ -2,6 +2,8 @@ package game.controller;
 
 import game.model.*;
 import game.model.checkItems.CheckList;
+import game.model.factory.ExamFactory;
+import game.model.factory.StudentFactory;
 import game.view.*;
 import game.service.CursorSprite;
 import game.service.GameSettings;
@@ -26,11 +28,13 @@ public class ScreenController implements ScreenNavigator{
     private final Stage stage;
     private final Scene scene;
     private final StackPane root = new StackPane();
-    private LevelManager levelManager;
+    private final LevelManager levelManager;
+    private final LevelConfiguration levelConfiguration;
 
     public ScreenController(Stage stage, LevelManager levelManager) {
         this.stage = stage;
         this.levelManager = levelManager;
+        levelConfiguration = new LevelConfiguration(new StudentFactory(),new ExamFactory());
 
         root.setStyle("-fx-background-color: black;");
         scene = new Scene(root, GameSettings.getScreenWidth(), GameSettings.getScreenHeight());
@@ -61,30 +65,46 @@ public class ScreenController implements ScreenNavigator{
         show(view);
     }
 
-    public void showGameScreen(){
+    public void showGameScreen(int levelNumber){
         Media.play("click.mp3");
-        // TODO flytta senare. endast för test.
-        LocalDate date1 = LocalDate.of(2026, 12, 5);
 
-        CoverSheet coverSheet = new CoverSheet(List.of(true, true, false, true),4,true,true,"MVE554-HUR-765",date1);
-        Answer answer = new Answer("Test", true);
-        List<AnswerSheet> answers = new ArrayList<>();
-        for(int i = 1; i<4;i++) {
-            AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", answer, i, i, true);
-            answers.add(answerSheet);
-        }
+        Level level = levelManager.getLevel(levelNumber);
 
-        Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING, ExamType.MATH);
+        GameLevel gameLevel = levelConfiguration.configureLevel(level); // Creates a Gamelevel from Level object structure.
 
-        ExamView examView = new ExamView(exam);
-        CheckList checkList = new CheckList(exam);
-        CheckListView checkListView = new CheckListView(checkList);
-        CheckListController checkListController = new CheckListController(checkListView);
-        MenuView menuView = new MenuView();
-        GameView view = new GameView(examView,menuView,checkListView);
-        ExamController examC = new ExamController(exam,examView);
-        GameController controller = new GameController(this, view);
-        show(view);
+        GameModel gameModel = new GameModel(gameLevel);
+
+        GameView gameView = new GameView(new ExamView(gameModel.getCurrentExam()),new MenuView(),new CheckListView(gameModel.getCurrentCheckList()));
+
+        GameController gameController = new GameController(this,gameModel,gameView);
+
+
+        show(gameView);
+
+
+
+//        // TODO flytta senare. endast för test.
+//        LocalDate date1 = LocalDate.of(2026, 12, 5);
+//
+//        CoverSheet coverSheet = new CoverSheet(List.of(true, true, false, true),4,true,true,"MVE554-HUR-765",date1);
+//        Answer answer = new Answer("Test", true);
+//        List<AnswerSheet> answers = new ArrayList<>();
+//        for(int i = 1; i<4;i++) {
+//            AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", answer, i, i, true);
+//            answers.add(answerSheet);
+//        }
+//
+//        Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING, ExamType.MATH);
+//
+//        ExamView examView = new ExamView(exam);
+//        CheckList checkList = new CheckList(exam);
+//        CheckListView checkListView = new CheckListView(checkList);
+//        CheckListController checkListController = new CheckListController(checkListView);
+//        MenuView menuView = new MenuView();
+//        GameView view = new GameView(examView,menuView,checkListView);
+//        ExamController examC = new ExamController(exam,examView);
+//        GameController controller = new GameController(this, view);
+
     }
 
     private void show(Pane view) {

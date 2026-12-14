@@ -1,17 +1,24 @@
 package game.controller;
 
+import game.model.GameModel;
 import game.service.Clickable;
 import game.service.Draggable;
 import game.view.GameView;
 import javafx.scene.paint.Color;
 
 public class GameController {
-    private GameView view;
-    private ScreenNavigator screenNavigator;
+    private final GameView view;
+    private final ScreenNavigator screenNavigator;
+    private final GameModel gameModel;
+    private final ExamController examController;
+    private final CheckListController checkListController;
 
-    public GameController(ScreenNavigator screenNavigator,GameView view){
+    public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view){
         this.screenNavigator = screenNavigator;
+        this.gameModel = gameModel;
         this.view = view;
+        examController = new ExamController(view.getExamView());
+        checkListController = new CheckListController(view.getCheckListView());
         setUpListeners();
     }
 
@@ -39,5 +46,16 @@ public class GameController {
         Clickable.enable(view.getMenuView().getLevelButton(), ()-> screenNavigator.showLevelScreen(), Color.WHITE); // Behöver mer logik bakom
         // in menu, quit clicked
         Clickable.enable(view.getMenuView().getQuitButton(), ()-> screenNavigator.showHomeScreen(),Color.WHITE); // Behöver mer logik
+    }
+
+    private void updateCurrentExam(){
+        gameModel.nextExam();
+        view.getExamView().updateExam(gameModel.getCurrentExam());
+        view.getCheckListView().updateCheckList(gameModel.getCurrentCheckList());
+
+        checkListController.updateListners();
+        examController.reset();
+        examController.updateListener();
+
     }
 }

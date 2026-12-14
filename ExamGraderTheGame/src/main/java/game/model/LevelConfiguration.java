@@ -17,6 +17,8 @@ import java.util.Collections;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
+
 import game.model.generator.AnswerGenerator;
 import game.model.factory.StudentFactory;
 import game.model.factory.ExamFactory;
@@ -32,44 +34,38 @@ public class LevelConfiguration {
         this.examFactory = examFactory;
     }
 
-public GameLevel configureLevel(Level level) {
+    private List<Question> createQuestions(){
+        AnswerGenerator questionGenerator =
+                new AnswerGenerator("game/questions.json");
 
-    AnswerGenerator questionGenerator =
-        new AnswerGenerator("game/questions.json");
+        List<Question> questions = new ArrayList<>();
 
-    List<Question> questions = new ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            questions.add(
+                    questionGenerator.getRandomQuestion()
+            );
+        }
 
-    for (int i = 0; i < 4; i++) {
-        questions.add(
-            questionGenerator.getRandomQuestion()
-        );
+        return questions;
     }
 
-    return configureLevel(level, questions);
-}
-    
-public GameLevel configureLevel(Level level, List<Question> questions) {
+    public GameLevel configureLevel(Level level) {
 
         if (level.getDate() == null) {
             level.setDate(LocalDate.now());
         }
 
-   String courseCode = CategoryGenerator.generate(
-    level.getExamType()
-);
+        List<Question> questions = createQuestions();
+
+   String courseCode = CategoryGenerator.generate(level.getExamType());
     List<ExamTask> examTasks = new ArrayList<>();
 
     for (int i = 0; i < level.getNumberOfExams(); i++) {
-        Student student = 
-            studentFactory.createStudent(courseCode);
+        Student student = studentFactory.createStudent(courseCode);
 
-        Exam exam = examFactory.createExam(
-            level,
-            student,
-            questions
-        );
+        Exam exam = examFactory.createExam(level, student, questions);
 
-            CheckList checkList = confCheckList(level, exam);
+            CheckList checkList = configCheckList(level.getCheckListContent(), exam);
 
             ExamTask examTask = new ExamTask(exam, checkList);
 
@@ -79,12 +75,12 @@ public GameLevel configureLevel(Level level, List<Question> questions) {
     
     }
 
-    private CheckList confCheckList(Level level, Exam exam) {
+    private CheckList configCheckList(Set<RandomizationType> checkListContent, Exam exam) {
 
         CheckList checkList = new CheckList(exam);
         
 
-        for (RandomizationType type : level.getRandomizationTypes()) {
+        for (RandomizationType type : checkListContent) {
             switch (type) {
                 case DATE:
                     checkList.getCheckList().add(new CheckDate(exam));
@@ -116,6 +112,5 @@ public GameLevel configureLevel(Level level, List<Question> questions) {
         }
         return checkList;
     }
-
 
 }

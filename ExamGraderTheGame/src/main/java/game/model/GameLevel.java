@@ -17,7 +17,7 @@ public class GameLevel {
         return  level;
     }
 
-    public List<ExamTask> gExamTasks() {
+    public List<ExamTask> getExamTasks() {
         return examTasks;
     }
 
