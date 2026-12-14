@@ -14,7 +14,6 @@ import game.model.checkItems.CheckStudentApproval;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 public class LevelConfiguration {
 
@@ -30,7 +29,7 @@ public class LevelConfiguration {
 
 public GameLevel configureLevel(
         Level level,
-        Map<Integer, List<String>> questions) {
+        List<Question> questions) {
 
         if (level.getDate() == null) {
             level.setDate(LocalDate.now());
