@@ -67,26 +67,4 @@ public class LevelManager {
         return 3;
     }
 
-    public void tryStartLevel(int levelNumber){
-        System.out.println("Försöker starta level: " + levelNumber);
-
-        if (!levels.get(levelNumber - 1).getIsLocked()) {
-            createGameLevel(levelNumber);
-        } else {
-            System.out.println("Level " + levelNumber + " är låst!");
-        }
-    }
-
-    public  GameLevel createGameLevel(int levelNumber){
-      
-        Level level = getLevel(levelNumber);
-
-        if (level.getIsLocked()) {
-            throw new IllegalStateException("Level is locked");
-        }
-        LevelConfiguration configuration = new LevelConfiguration(new StudentFactory(), new ExamFactory()
-    );
-        
-        return configuration.configureLevel(level);
-}
 }
