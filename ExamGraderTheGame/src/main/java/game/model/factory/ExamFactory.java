@@ -33,10 +33,10 @@ public class ExamFactory {
 
 
         List<Question> selectedQuestions =
-                questions.subList(0, Rg.generateInt(questions.size()-2, questions.size()));
+                questions.subList(0, Rg.generateInt(questions.size()-3, questions.size()-1));
 
 
-        List<Boolean> answeredQuestions = createAnsweredQuestion(questions, selectedQuestions);
+        List<Boolean> answeredQuestions = createAnsweredQuestion(selectedQuestions, selectedQuestions);
 
         List<AnswerSheet> answerSheets = AsListFactory.createAnswerSheetList(questions, student.getId());
 
