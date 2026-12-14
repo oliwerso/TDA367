@@ -8,11 +8,10 @@ public class StudentFactory {
     private final NameGenerator NameGenerator;
     //Behöver student spara exam type då den används av exam och PC
 
-
     public StudentFactory() {
         this.NameGenerator = new NameGenerator();
     }
-
+    
     public Student createStudent(String ExamCategory){
         String name = NameGenerator.generateName();
         String id = IDGenerator.generateID(ExamCategory);
