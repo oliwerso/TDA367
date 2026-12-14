@@ -3,6 +3,9 @@ package game.model;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
+import game.model.factory.StudentFactory;
+import game.model.factory.ExamFactory;
+ 
 
 public class LevelManager {
 
@@ -31,9 +34,9 @@ public class LevelManager {
     }
 
     public Level getLevel(int levelNumber){
-        if (0<=levelNumber && amountOfLevels > levelNumber)
-            return levels.get(levelNumber -1);
-        else throw new IllegalArgumentException("invalid levelNumber: " + levelNumber);
+        if (levelNumber >= 1  &&  levelNumber <= amountOfLevels){  return levels.get(levelNumber -1);}
+          
+        throw new IllegalArgumentException("Invalid levelNumber: " + levelNumber);
     }
 
     public void unLockLevel(int levelNumber){
@@ -67,12 +70,16 @@ public class LevelManager {
         }
     }
 
-    private  void createGameLevel(int levelNumber){
-        if (0<=levelNumber && amountOfLevels > levelNumber){
-            // TODO: Färdigställ när vi har cheaklist implementerad och examfactory klar.
-            System.out.println("skapa level: " + levelNumber);
-        }
+    public  GameLevel createGameLevel(int levelNumber){
+      
+        Level level = getLevel(levelNumber);
 
-        else throw new IllegalArgumentException("invalid levelNumber: " + levelNumber);
-    }
+        if (level.getIsLocked()) {
+            throw new IllegalStateException("Level is locked");
+        }
+        LevelConfiguration configuration = new LevelConfiguration(new StudentFactory(), new ExamFactory()
+    );
+        
+        return configuration.configureLevel(level);
+}
 }
