@@ -33,7 +33,7 @@ public class ExamFactory {
 
 
         List<Question> selectedQuestions =
-                questions.subList(0, Rg.generateInt(questions.size()-2, questions.size()+1));
+                questions.subList(0, Rg.generateInt(questions.size()-2, questions.size()));
 
 
         List<Boolean> answeredQuestions = createAnsweredQuestion(questions, selectedQuestions);
