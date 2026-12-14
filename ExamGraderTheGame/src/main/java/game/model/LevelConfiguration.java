@@ -27,9 +27,7 @@ public class LevelConfiguration {
         this.examFactory = examFactory;
     }
 
-public GameLevel configureLevel(
-        Level level,
-        List<Question> questions) {
+public GameLevel configureLevel(Level level, List<Question> questions) {
 
         if (level.getDate() == null) {
             level.setDate(LocalDate.now());
