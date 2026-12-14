@@ -13,8 +13,8 @@ class NameGeneratorTest {
 
     @Test
     void generateName_returnsFirstAndLastNameFromResources() throws IOException {
-        List<String> firstNames = readNames("/FirstNames.txt");
-        List<String> lastNames = readNames("/LastNames.txt");
+        List<String> firstNames = readNames("/game/FirstNames.txt");
+        List<String> lastNames = readNames("/game/LastNames.txt");
 
         String generated = new NameGenerator().generateName();
         String[] parts = generated.split(" ");
