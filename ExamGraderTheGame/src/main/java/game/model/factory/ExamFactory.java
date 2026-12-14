@@ -6,9 +6,7 @@ import game.model.generator.ExamStatusGenerator;
 import game.model.generator.RandomGenerator;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 public class ExamFactory {
     Exam exam;
@@ -34,7 +32,7 @@ public class ExamFactory {
 
 
         List<Question> selectedQuestions =
-                questions.subList(0, Rg.generateInt(questions.size()-2, questions.size()+1));
+                questions.subList(0, Rg.generateInt(questions.size()-2, questions.size()));
 
 
         List<Boolean> answeredQuestions = createAnsweredQuestion(questions, selectedQuestions);
@@ -51,8 +49,6 @@ public class ExamFactory {
 
         return exam;
     }
-
-
 
     private List<Boolean> createAnsweredQuestion(List<Question> allQuestions, List<Question> selectedQuestions) {
         List<Boolean> answeredQuestions = new ArrayList<>();

@@ -11,10 +11,10 @@ public class NameGenerator {
     private static final Random random = new Random();
 
     private static final List<String> FirstNameList =
-            loadNames("/FirstNames.txt");
+            loadNames("/game/FirstNames.txt");
 
     private static final List<String> LastNameList =
-            loadNames("/LastNames.txt");
+            loadNames("/game/LastNames.txt");
 
 
 

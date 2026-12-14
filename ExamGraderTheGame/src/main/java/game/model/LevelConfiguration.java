@@ -10,10 +10,14 @@ import game.model.checkItems.CheckInvigilatorApproval;
 import game.model.checkItems.CheckList;
 import game.model.checkItems.CheckSheetAmount;
 import game.model.checkItems.CheckStudentApproval;
-
+import game.service.ReadJSON;
+import com.fasterxml.jackson.core.type.TypeReference;
+import java.io.IOException;
+import java.util.Collections;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import game.model.generator.AnswerGenerator;
 
 public class LevelConfiguration {
 
@@ -21,12 +25,27 @@ public class LevelConfiguration {
     private final ExamFactory examFactory;
 
    
-    public LevelConfiguration(StudentFactory studentFactory, 
-                               ExamFactory examFactory) {
+    public LevelConfiguration(StudentFactory studentFactory, ExamFactory examFactory) {
         this.studentFactory = studentFactory;
         this.examFactory = examFactory;
     }
 
+public GameLevel configureLevel(Level level) {
+
+    AnswerGenerator questionGenerator =
+        new AnswerGenerator("game/questions.json");
+
+    List<Question> questions = new ArrayList<>();
+
+    for (int i = 0; i < 4; i++) {
+        questions.add(
+            questionGenerator.getRandomQuestion()
+        );
+    }
+
+    return configureLevel(level, questions);
+}
+    
 public GameLevel configureLevel(Level level, List<Question> questions) {
 
         if (level.getDate() == null) {
@@ -95,4 +114,6 @@ public GameLevel configureLevel(Level level, List<Question> questions) {
         }
         return checkList;
     }
+
+
 }
