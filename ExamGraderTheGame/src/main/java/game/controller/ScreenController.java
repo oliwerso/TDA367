@@ -80,31 +80,6 @@ public class ScreenController implements ScreenNavigator{
 
 
         show(gameView);
-
-
-
-//        // TODO flytta senare. endast för test.
-//        LocalDate date1 = LocalDate.of(2026, 12, 5);
-//
-//        CoverSheet coverSheet = new CoverSheet(List.of(true, true, false, true),4,true,true,"MVE554-HUR-765",date1);
-//        Answer answer = new Answer("Test", true);
-//        List<AnswerSheet> answers = new ArrayList<>();
-//        for(int i = 1; i<4;i++) {
-//            AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", answer, i, i, true);
-//            answers.add(answerSheet);
-//        }
-//
-//        Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING, ExamType.MATH);
-//
-//        ExamView examView = new ExamView(exam);
-//        CheckList checkList = new CheckList(exam);
-//        CheckListView checkListView = new CheckListView(checkList);
-//        CheckListController checkListController = new CheckListController(checkListView);
-//        MenuView menuView = new MenuView();
-//        GameView view = new GameView(examView,menuView,checkListView);
-//        ExamController examC = new ExamController(exam,examView);
-//        GameController controller = new GameController(this, view);
-
     }
 
     private void show(Pane view) {
