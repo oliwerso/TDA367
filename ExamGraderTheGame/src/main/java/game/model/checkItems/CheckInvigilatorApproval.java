@@ -13,4 +13,9 @@ public class CheckInvigilatorApproval extends AbstractCheckList {
     public boolean check(){
         return exam.getCoverSheet().getInvigilatorApproval();
     }
+
+    @Override
+    public String getName() {
+        return "InvigilatorApproval";
+    }
 }

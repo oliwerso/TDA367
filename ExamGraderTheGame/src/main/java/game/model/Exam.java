@@ -6,14 +6,13 @@ import java.util.List;
 public class Exam {
     private final CoverSheet coverSheet;
     private final List<AnswerSheet> answerSheets;
-    private ExamStatus examStatus = ExamStatus.PENDING;
-    private final LocalDate date;
+    private ExamStatus examStatus;
     private final ExamType examCategory;
 
-    public Exam(CoverSheet coverSheet, List<AnswerSheet> answerSheets, LocalDate date, ExamType examCategory) {
+    public Exam(CoverSheet coverSheet, List<AnswerSheet> answerSheets, ExamStatus examStatus, ExamType examCategory) {
         this.coverSheet = coverSheet;
         this.answerSheets = answerSheets;
-        this.date = date;
+        this.examStatus = examStatus;
         this.examCategory = examCategory;
     }
 
@@ -23,6 +22,5 @@ public class Exam {
     public ExamStatus getExamStatus() {return examStatus;}
     public void setExamStatus(ExamStatus examStatus) {this.examStatus = examStatus;}
 
-    public LocalDate getDate() {return date;}
     public ExamType getExamCategory() {return examCategory;}
 }

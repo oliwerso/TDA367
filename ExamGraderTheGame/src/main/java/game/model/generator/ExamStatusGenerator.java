@@ -14,7 +14,7 @@ public class ExamStatusGenerator {
     public static ExamStatus generate(List<AnswerSheet> answerSheetList) {
         int sum = 0;
         for (AnswerSheet as : answerSheetList) {
-            if (AnswerSheet.Answer.isCorrect) {
+            if (as.getAnswer().getIsCorrect()) {
                 sum++;
             }
         }

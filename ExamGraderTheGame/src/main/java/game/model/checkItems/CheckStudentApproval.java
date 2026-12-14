@@ -13,4 +13,9 @@ public class CheckStudentApproval extends AbstractCheckList {
     public boolean check(){
         return exam.getCoverSheet().getStudentApproval();
     }
+
+    @Override
+    public String getName() {
+        return "Student approval";
+    }
 }

@@ -21,13 +21,15 @@ public class CoverSheetFactory {
     public CoverSheet createCoverSheet(Level level, Student student, List<Boolean> questions, int size, String courseCode) {
 
         Set<RandomizationType> RSTypes = level.getRandomizationTypes();
-        int sheetsAmount = generateSheetsAmount(RSTypes, size);
-        List<Boolean> answeredQuestions = generateAnsweredQuestions(RSTypes, questions);
-        LocalDate date = generateDate(RSTypes, level);
-        String studentId = generateStudentId(RSTypes, student.getId(), courseCode);
-        boolean invigilatorApproval = generateInvigilatorApproval(RSTypes);
-        boolean studentApproval = generateStudentApproval(RSTypes);
-        return new CoverSheet(answeredQuestions, sheetsAmount, invigilatorApproval, studentApproval, studentId, date);
+
+        int sheetsAmount = this.generateSheetsAmount(RSTypes,size);
+        List<Boolean> answeredQuestion = this.generateAnsweredQuestions(RSTypes, questions);
+        Boolean invApproval = this.generateInvigilatorApproval(RSTypes);
+        Boolean stuApproval = this.generateStudentApproval(RSTypes);
+        String stuId = this.generateStudentId(RSTypes, student.getId(), courseCode);
+        LocalDate date = this.generateDate(RSTypes, level);
+
+        return new CoverSheet(answeredQuestion, sheetsAmount, invApproval, stuApproval, stuId, date);
     }
 
     //Generating methods
