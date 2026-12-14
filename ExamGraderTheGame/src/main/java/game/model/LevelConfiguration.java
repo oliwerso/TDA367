@@ -18,6 +18,8 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import game.model.generator.AnswerGenerator;
+import game.model.factory.StudentFactory;
+import game.model.factory.ExamFactory;
 
 public class LevelConfiguration {
 
