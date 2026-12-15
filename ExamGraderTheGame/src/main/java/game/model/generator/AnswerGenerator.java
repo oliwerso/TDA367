@@ -1,4 +1,4 @@
-package game.model.Generator;
+package game.model.generator;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import game.model.Answer;

@@ -2,6 +2,7 @@ package game.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 public class LevelManager {
 
@@ -16,17 +17,19 @@ public class LevelManager {
 
     private void createLevels(){
         // skapa ett skal för de nio levlar som ska finnas.
-        levels.add(new Level(1,false, ExamType.MATH,13, 10)); // Exempel
-        levels.add(new Level(2,true, ExamType.MATH,13,10));
-        levels.add(new Level(3,true, ExamType.MATH,13,10));
-        levels.add(new Level(4,true, ExamType.MATH,13,10));
-        levels.add(new Level(5,true, ExamType.MATH,13,10));
-        levels.add(new Level(6,true, ExamType.MATH,13,10));
-        levels.add(new Level(7,true, ExamType.MATH,13,10));
-        levels.add(new Level(8,true, ExamType.MATH,13,10));
-        levels.add(new Level(9,true, ExamType.MATH,13,10));
+        levels.add(new Level(1,false, ExamType.MATH,13, 10, Set.of())); // Exempel
+
+        levels.add(new Level(2,true, ExamType.MATH,13,10, Set.of()));
+        levels.add(new Level(3,true, ExamType.MATH,13,10, Set.of()));
+        levels.add(new Level(4,true, ExamType.MATH,13,10, Set.of()));
+        levels.add(new Level(5,true, ExamType.MATH,13,10, Set.of()));
+        levels.add(new Level(6,true, ExamType.MATH,13,10, Set.of()));
+        levels.add(new Level(7,true, ExamType.MATH,13,10, Set.of()));
+        levels.add(new Level(8,true, ExamType.MATH,13,10, Set.of()));
+        levels.add(new Level(9,true, ExamType.MATH,13,10, Set.of()));
 
     }
+
     public Level getLevel(int levelNumber){
         if (0<=levelNumber && amountOfLevels > levelNumber)
             return levels.get(levelNumber -1);
