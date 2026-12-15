@@ -26,30 +26,21 @@ public class LevelView extends Pane {
         levelContent = new Pane();
         scrollPane = new ScrollPane(levelContent);
         levelCirkelSprites = new ArrayList<>();
-
-
         createLevelContent();
-
-
         int screenWidth = GameSettings.getBaseWidth()  * GameSettings.getScreenScale();
         int screenHeight = GameSettings.getBaseHeight() * GameSettings.getScreenScale();
         scrollPane.setPrefSize(screenWidth, screenHeight);
         scrollPane.setMinSize(screenWidth, screenHeight);
         scrollPane.setMaxSize(screenWidth, screenHeight);
-
         scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
         enableHorizontalScrolling();
-
         getChildren().add(scrollPane);
-
         creatArrows();
-
     }
 
     private void createLevelContent(){
-
         SpriteSheet scrollBackgroundSheet = new SpriteSheet("levelBackgroundScroll.png", 1024, 350);
         Sprite scrollBackground = new Sprite(scrollBackgroundSheet);
         scrollBackground.setPosition(0, -GameSettings.getScreenHeightOffset());
@@ -69,7 +60,6 @@ public class LevelView extends Pane {
         levelCirkelSprites.get(6).setPosition(703,155-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(7).setPosition(829,71-GameSettings.getScreenHeightOffset());
         levelCirkelSprites.get(8).setPosition(934,191-GameSettings.getScreenHeightOffset());
-
         levelContent.getChildren().add(scrollBackground);
 
         for(int i = 0; i<9; i++){
@@ -84,11 +74,8 @@ public class LevelView extends Pane {
     }
 
     private void enableHorizontalScrolling() {
-
         scrollPane.addEventFilter(ScrollEvent.SCROLL, event -> {
-
             double delta = event.getDeltaX();
-
             // Om användaren scrollar vertikalt,
             // använd den rörelsen för horisontell scrollning.
             if (delta == 0) {
@@ -96,44 +83,26 @@ public class LevelView extends Pane {
             }
 
             double contentWidth = levelContent.getBoundsInLocal().getWidth();
-
             double viewportWidth = scrollPane.getViewportBounds().getWidth();
-
             double scrollRange = contentWidth - viewportWidth;
 
             if (scrollRange <= 0) return;
-
             double newValue = scrollPane.getHvalue() - delta / scrollRange;
-
             scrollPane.setHvalue(Math.max(0, Math.min(1, newValue)));
-
             event.consume();
         });
     }
     private  Timeline holdScroll;
 
     private void creatArrows() {
-       SpriteSheet arrowSheet = new SpriteSheet("arrow.png", 1150 , 1150);
-
-
-       
+       SpriteSheet arrowSheet = new SpriteSheet("arrow.png", 40 , 40);
         Sprite leftArrow = new Sprite(arrowSheet);
         Sprite rightArrow = new Sprite(arrowSheet);
-        
+
 
         int scale = GameSettings.getScreenScale();
-
-        // Storlek
-        leftArrow.setFitWidth(40 * scale);
-        leftArrow.setFitHeight(40 * scale);
-
-        rightArrow.setFitWidth(40 * scale);
-        rightArrow.setFitHeight(40 * scale);
-
-        // Rotation
         leftArrow.setRotate(-180);
         rightArrow.setRotate(360);
-        
         // Position
         leftArrow.setPosition(10, 115);
         rightArrow.setPosition(430, 115);
@@ -167,34 +136,20 @@ public class LevelView extends Pane {
 
         double newValue = 
             scrollPane.getHvalue() + pixels / scrollWith;
-        
-
         scrollPane.setHvalue(
                 Math.max(0, Math.min(1, newValue))
         );
-
-        //scrollPixels(1); // Scrolla Vänster
-        //scrollPixels(-1); // Scrolla Höger
-        //scrollPixels(3); // Scroll 3x år vänster
      }
-
-    
 
     // Funktion som styr hålla inne
     private void startScrolling(double direction) {
-
         stopScrolling();
-
         // Flytta en pixle direkt
         scrollPixels(direction);
-
-
     if (hasReachedEdge(direction)) {
         return;
     }
-
         // Fortästta flytta när knappen hålls in
- 
     holdScroll = new Timeline(
         new KeyFrame(Duration.millis(16), event -> {
 
@@ -210,14 +165,11 @@ public class LevelView extends Pane {
     holdScroll.play();
 }
 private boolean hasReachedEdge(double direction) {
-
     double position = scrollPane.getHvalue();
-
     return (direction < 0 && position <= 0)
         || (direction > 0 && position >= 1);
 }
-    private void stopScrolling() {
-        
+    private void stopScrolling() {     
         if (holdScroll != null) {
             holdScroll.stop();
         }
