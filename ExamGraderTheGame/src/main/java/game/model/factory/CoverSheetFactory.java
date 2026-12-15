@@ -12,9 +12,9 @@ import java.util.Set;
 
 
 public class CoverSheetFactory {
-    private DateGenerator dateGenerator;
-    private RandomGenerator randomGenerator;
-    private IDGenerator idGenerator;
+    private final DateGenerator dateGenerator = new DateGenerator();
+    private final RandomGenerator randomGenerator = new RandomGenerator();
+
     public double Probability = 0.2; //TODO: slumpa chansen av slump av antalet fel. lägg det i level
 
 
@@ -53,7 +53,7 @@ public class CoverSheetFactory {
 
     private List<Boolean> generateAnsweredQuestions(Set<RandomizationType> RSTypes, List<Boolean> answeredQuestions) {
         if(RSTypes.contains(RandomizationType.ANSWERS_AMOUNT) && randomGenerator.happens(Probability)) {
-            int index = randomGenerator.generateInt(0, answeredQuestions.size());
+            int index = randomGenerator.generateInt(0, answeredQuestions.size()-1);
             answeredQuestions.set(index, !answeredQuestions.get(index));
         }
         return answeredQuestions;
