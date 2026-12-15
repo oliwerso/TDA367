@@ -2,11 +2,11 @@ package game.model;
 
 public class AnswerSheet {
     private String anonymousCode;
-    private String answer;
+    private Answer answer;
     private int pageNumber;
     private int questionNumber;
 
-    public AnswerSheet(String anonymousCode, String answer, int pageNumber, int questionNumber){
+    public AnswerSheet(String anonymousCode, Answer answer, int pageNumber, int questionNumber, boolean isCorrect){
         this.anonymousCode = anonymousCode;
         this.answer = answer;
         this.pageNumber = pageNumber;
@@ -22,10 +22,10 @@ public class AnswerSheet {
     }
 
     public String getAnswer() {
-        return answer;
+        return answer.getAnswer();
     }
 
-    public void setAnswer(String answer) {
+    public void setAnswer(Answer answer) {
         this.answer = answer;
     }
 
