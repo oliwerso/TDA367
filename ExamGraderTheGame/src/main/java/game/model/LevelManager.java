@@ -1,7 +1,14 @@
 package game.model;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
+
+import com.fasterxml.jackson.databind.jsonschema.SchemaAware;
+import game.model.factory.StudentFactory;
+import game.model.factory.ExamFactory;
+
 
 public class LevelManager {
 
@@ -16,21 +23,27 @@ public class LevelManager {
 
     private void createLevels(){
         // skapa ett skal för de nio levlar som ska finnas.
-        levels.add(new Level(1,false, ExamType.MATH,13, 10)); // Exempel
-        levels.add(new Level(2,true, ExamType.MATH,13,10));
-        levels.add(new Level(3,true, ExamType.MATH,13,10));
-        levels.add(new Level(4,true, ExamType.MATH,13,10));
-        levels.add(new Level(5,true, ExamType.MATH,13,10));
-        levels.add(new Level(6,true, ExamType.MATH,13,10));
-        levels.add(new Level(7,true, ExamType.MATH,13,10));
-        levels.add(new Level(8,true, ExamType.MATH,13,10));
-        levels.add(new Level(9,true, ExamType.MATH,13,10));
+        Set<RandomizationType> checkListContent = new HashSet<>();
+        checkListContent.add(RandomizationType.DATE);
+        checkListContent.add(RandomizationType.INVIGILATOR_APPROVAL);
+        checkListContent.add(RandomizationType.STUDENT_APPROVAL);
+
+        levels.add(new Level(1,false, ExamType.MATH,13, 10, Set.of(),checkListContent)); // Exempel
+        levels.add(new Level(2,true, ExamType.MATH,13,10, Set.of(),checkListContent));
+        levels.add(new Level(3,true, ExamType.MATH,13,10, Set.of(),checkListContent));
+        levels.add(new Level(4,true, ExamType.MATH,13,10, Set.of(),checkListContent));
+        levels.add(new Level(5,true, ExamType.MATH,13,10, Set.of(),checkListContent));
+        levels.add(new Level(6,true, ExamType.MATH,13,10, Set.of(),checkListContent));
+        levels.add(new Level(7,true, ExamType.MATH,13,10, Set.of(),checkListContent));
+        levels.add(new Level(8,true, ExamType.MATH,13,10, Set.of(),checkListContent));
+        levels.add(new Level(9,true, ExamType.MATH,13,10, Set.of(),checkListContent));
 
     }
+
     public Level getLevel(int levelNumber){
-        if (0<=levelNumber && amountOfLevels >= levelNumber)
-            return levels.get(levelNumber -1);
-        else throw new IllegalArgumentException("invalid levelNumber: " + levelNumber);
+        if (levelNumber >= 1  &&  levelNumber <= amountOfLevels){  return levels.get(levelNumber -1);}
+          
+        throw new IllegalArgumentException("Invalid levelNumber: " + levelNumber);
     }
 
     public void unLockLevel(int levelNumber){
@@ -52,22 +65,5 @@ public class LevelManager {
     private int calculateLevelResult(int points, int time, int levelNumber){
         // TODO: Specifisera hur gränser för level resultat/ betyg/ stjärnor.
         return 3;
-    }
-
-    public void tryStartLevel(int levelNumber){
-        if (!levels.get(levelNumber - 1).getIsLocked()) {
-            createGameLevel(levelNumber);
-        } else {
-            System.out.println("Level " + levelNumber + " är låst!");
-        }
-    }
-
-    private  void createGameLevel(int levelNumber){
-        if (0<=levelNumber && amountOfLevels > levelNumber){
-            // TODO: Färdigställ när vi har cheaklist implementerad och examfactory klar.
-            System.out.println("skapa level: " + levelNumber);
-        }
-
-        else throw new IllegalArgumentException("invalid levelNumber: " + levelNumber);
     }
 }
