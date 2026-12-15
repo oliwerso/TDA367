@@ -1,4 +1,3 @@
-
 package game.model;
 
 import game.model.checkItems.AbstractCheckList;
@@ -10,7 +9,9 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class CheckListEvaluationTest {
 
+    // Egen kontrollpunkt som används enbart i testerna
     private static class TestCheck extends AbstractCheckList {
+
         private final boolean actualAnswer;
 
         TestCheck(boolean actualAnswer) {
@@ -30,7 +31,7 @@ class CheckListEvaluationTest {
 
     @Test
     void checklistIsCompleteWhenAllItemsAreAnswered() {
-        CheckList checklist = new CheckList(null);
+        CheckList checklist = new CheckList();
 
         TestCheck item1 = new TestCheck(true);
         TestCheck item2 = new TestCheck(false);
@@ -41,14 +42,15 @@ class CheckListEvaluationTest {
         checklist.addCheckList(item1);
         checklist.addCheckList(item2);
 
-        CheckListEvaluation evaluation = new CheckListEvaluation(checklist);
+        CheckListEvaluation evaluation =
+                new CheckListEvaluation(checklist);
 
         assertTrue(evaluation.isCheckListComplete());
     }
 
     @Test
     void checklistIsNotCompleteWhenAnItemIsNotChecked() {
-        CheckList checklist = new CheckList(null);
+        CheckList checklist = new CheckList();
 
         TestCheck item1 = new TestCheck(true);
         TestCheck item2 = new TestCheck(false);
@@ -58,14 +60,15 @@ class CheckListEvaluationTest {
         checklist.addCheckList(item1);
         checklist.addCheckList(item2);
 
-        CheckListEvaluation evaluation = new CheckListEvaluation(checklist);
+        CheckListEvaluation evaluation =
+                new CheckListEvaluation(checklist);
 
         assertFalse(evaluation.isCheckListComplete());
     }
 
     @Test
     void amountOfCorrectChecksReturnsCorrectCount() {
-        CheckList checklist = new CheckList(null);
+        CheckList checklist = new CheckList();
 
         TestCheck item1 = new TestCheck(true);
         TestCheck item2 = new TestCheck(false);
@@ -82,8 +85,48 @@ class CheckListEvaluationTest {
         checklist.addCheckList(item3);
         checklist.addCheckList(item4);
 
-        CheckListEvaluation evaluation = new CheckListEvaluation(checklist);
+        CheckListEvaluation evaluation =
+                new CheckListEvaluation(checklist);
+
+        assertEquals(2, evaluation.amountOfCorrectChecks());
+    }
+
+    @Test
+    void amountOfCorrectChecksReturnsZeroWhenAllAnswersAreWrong() {
+        CheckList checklist = new CheckList();
+
+        TestCheck item1 = new TestCheck(true);
+        TestCheck item2 = new TestCheck(false);
+
+        item1.setPlayerAnswer(PlayerAnswer.RED);
+        item2.setPlayerAnswer(PlayerAnswer.GREEN);
+
+        checklist.addCheckList(item1);
+        checklist.addCheckList(item2);
+
+        CheckListEvaluation evaluation =
+                new CheckListEvaluation(checklist);
+
+        assertEquals(0, evaluation.amountOfCorrectChecks());
+    }
+
+    @Test
+    void amountOfCorrectChecksReturnsAllWhenAllAnswersAreCorrect() {
+        CheckList checklist = new CheckList();
+
+        TestCheck item1 = new TestCheck(true);
+        TestCheck item2 = new TestCheck(false);
+
+        item1.setPlayerAnswer(PlayerAnswer.GREEN);
+        item2.setPlayerAnswer(PlayerAnswer.RED);
+
+        checklist.addCheckList(item1);
+        checklist.addCheckList(item2);
+
+        CheckListEvaluation evaluation =
+                new CheckListEvaluation(checklist);
 
         assertEquals(2, evaluation.amountOfCorrectChecks());
     }
 }
+
