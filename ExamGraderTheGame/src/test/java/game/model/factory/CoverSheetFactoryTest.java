@@ -2,9 +2,11 @@
 package game.model.factory;
 
 import game.model.*;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
@@ -20,9 +22,23 @@ class CoverSheetFactoryTest {
     private final LocalDate originalDate =
             LocalDate.of(2026, 12, 14);
 
-    private Level createLevel(Set<RandomizationType> types) {
+    @BeforeEach
+    void setUp() {
+        factory.Probability = 1.0;
+    }
+
+    private Level createLevel(
+            Set<RandomizationType> types,
+            Set<RandomizationType> checkListContent) {
+
         Level level = new Level(
-                1, false, ExamType.MATH, 60, 1, types
+                1,
+                false,
+                ExamType.MATH,
+                60,
+                1,
+                types,
+                checkListContent
         );
 
         level.setDate(originalDate);
@@ -33,7 +49,7 @@ class CoverSheetFactoryTest {
         return factory.createCoverSheet(
                 level,
                 student,
-                List.of(true, true, false, true),
+                new ArrayList<>(List.of(true, true, false, true)),
                 8,
                 "MVE665"
         );
@@ -41,43 +57,50 @@ class CoverSheetFactoryTest {
 
     @Test
     void noRandomization_preservesOriginalValues() {
-        factory.Probability = 1.0;
 
-        Level level = createLevel(Set.of());
+        Level level = createLevel(Set.of(), Set.of());
 
         CoverSheet result = createCoverSheet(level);
 
         assertEquals(originalDate, result.getDate());
         assertEquals(student.getId(), result.getStudentID());
         assertEquals(8, result.getSheetsAmount());
+
         assertEquals(
                 List.of(true, true, false, true),
                 result.getAnsweredQuestions()
         );
+
         assertTrue(result.getInvigilatorApproval());
         assertTrue(result.getStudentApproval());
     }
 
     @Test
     void randomizeDate_generatesDateWithinAllowedRange() {
-        factory.Probability = 1.0;
 
-        Level level = createLevel(Set.of(RandomizationType.DATE));
+        Level level = createLevel(
+                Set.of(RandomizationType.DATE),
+                Set.of()
+        );
 
         CoverSheet result = createCoverSheet(level);
 
         assertNotNull(result.getDate());
+
         assertFalse(result.getDate().isBefore(
                 LocalDate.of(2020, 1, 1)));
+
         assertFalse(result.getDate().isAfter(
                 LocalDate.of(2026, 12, 31)));
     }
 
     @Test
     void randomizeStudentId_generatesDifferentId() {
-        factory.Probability = 1.0;
 
-        Level level = createLevel(Set.of(RandomizationType.STUDENT_ID));
+        Level level = createLevel(
+                Set.of(RandomizationType.STUDENT_ID),
+                Set.of()
+        );
 
         CoverSheet result = createCoverSheet(level);
 
@@ -86,9 +109,11 @@ class CoverSheetFactoryTest {
 
     @Test
     void randomizeSheetsAmount_generatesValueWithinExpectedRange() {
-        factory.Probability = 1.0;
 
-        Level level = createLevel(Set.of(RandomizationType.SHEETS_AMOUNT));
+        Level level = createLevel(
+                Set.of(RandomizationType.SHEETS_AMOUNT),
+                Set.of()
+        );
 
         CoverSheet result = createCoverSheet(level);
 
@@ -98,14 +123,16 @@ class CoverSheetFactoryTest {
 
     @Test
     void randomizeAnsweredQuestions_changesOneAnswer() {
-        factory.Probability = 1.0;
 
-        Level level = createLevel(Set.of(RandomizationType.ANSWERS_AMOUNT));
+        Level level = createLevel(
+                Set.of(RandomizationType.ANSWERS_AMOUNT),
+                Set.of()
+        );
 
-        List<Boolean> original = List.of(true, true, false, true);
+        List<Boolean> original =
+                List.of(true, true, false, true);
 
-        // Use a mutable copy because the factory modifies the list.
-        List<Boolean> questions = new java.util.ArrayList<>(original);
+        List<Boolean> questions = new ArrayList<>(original);
 
         CoverSheet result = factory.createCoverSheet(
                 level, student, questions, 8, "MVE665"
@@ -125,16 +152,17 @@ class CoverSheetFactoryTest {
 
     @Test
     void randomizeApprovals_generatesBooleanValues() {
-        factory.Probability = 1.0;
 
-        Level level = createLevel(Set.of(
-                RandomizationType.INVIGILATOR_APPROVAL,
-                RandomizationType.STUDENT_APPROVAL
-        ));
+        Level level = createLevel(
+                Set.of(
+                        RandomizationType.INVIGILATOR_APPROVAL,
+                        RandomizationType.STUDENT_APPROVAL
+                ),
+                Set.of()
+        );
 
         CoverSheet result = createCoverSheet(level);
 
-        // Both values are primitive booleans, so they must be valid.
         assertNotNull(result);
     }
 }
