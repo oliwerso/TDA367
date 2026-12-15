@@ -18,6 +18,13 @@ public class CheckListView  extends Pane {
         createChecklist();
         createItems(checklist);
     }
+    public void updateCheckList(CheckList checkList){
+       getChildren().clear();
+       items.clear();
+       createChecklist();
+       createItems(checkList);
+
+    }
 
     private void createChecklist(){
         SpriteSheet sheet = new SpriteSheet("gameCheclistView.png",160,200);

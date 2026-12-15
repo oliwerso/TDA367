@@ -1,5 +1,6 @@
 package game.controller;
 
+import game.model.GameModel;
 import game.model.Exam;
 import game.model.ExamStatus;
 import game.model.StampType;
@@ -10,13 +11,19 @@ import game.view.GameView;
 import javafx.scene.paint.Color;
 
 public class GameController {
-    private GameView view;
-    private ScreenNavigator screenNavigator;
+    private final GameView view;
+    private final ScreenNavigator screenNavigator;
+    private final GameModel gameModel;
+    private final ExamController examController;
+    private final CheckListController checkListController;
     private boolean stamped = false;
 
-    public GameController(ScreenNavigator screenNavigator,GameView view){
+    public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view){
         this.screenNavigator = screenNavigator;
+        this.gameModel = gameModel;
         this.view = view;
+        examController = new ExamController(view.getExamView());
+        checkListController = new CheckListController(view.getCheckListView());
         setUpListeners();
     }
 
@@ -46,6 +53,16 @@ public class GameController {
         Clickable.enable(view.getMenuView().getQuitButton(), ()-> screenNavigator.showHomeScreen(),Color.WHITE); // Behöver mer logik
     }
 
+    private void updateCurrentExam(){
+        gameModel.nextExam();
+        view.getExamView().updateExam(gameModel.getCurrentExam());
+        view.getCheckListView().updateCheckList(gameModel.getCurrentCheckList());
+
+        checkListController.updateListners();
+        examController.reset();
+        examController.updateListener();
+
+    }
     private void stampExam(StampType stampType){
         if(!stamped) {
             view.showStampAnimation(stampType);

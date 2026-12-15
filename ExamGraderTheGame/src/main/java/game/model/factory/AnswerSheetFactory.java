@@ -5,12 +5,8 @@ import game.model.AnswerSheet;
 import game.model.Question;
 import game.model.generator.AnswerGenerator;
 
-
-import java.util.List;
-
-
 public class AnswerSheetFactory {
-    AnswerGenerator answerGenerator = new AnswerGenerator();
+    AnswerGenerator answerGenerator = new AnswerGenerator("game/questions.json");
 
     public AnswerSheet createAnswerSheet(int questionNumber, Question question, int pagenumber, String anonymousCode) {
         Answer answer = getAnswer(question);
