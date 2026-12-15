@@ -1,6 +1,7 @@
 package game.model;
 
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Set;
 
 public class Level {
@@ -10,16 +11,18 @@ public class Level {
     private int time;
     private int numberOfExams;
     private Set<RandomizationType> randomizationTypes;
+    private Set<RandomizationType> checkListContent;
     private LocalDate date;
     private ExamType examCategory;
 
-    public Level(int levelNumber,boolean isLocked, ExamType examCategory, int time, int numberofExams, Set<RandomizationType> randomizationTypes) {
+    public Level(int levelNumber,boolean isLocked, ExamType examCategory, int time, int numberofExams, Set<RandomizationType> randomizationTypes,Set<RandomizationType> checkListContent) {
         this.levelNumber = levelNumber;
         this.isLocked = isLocked;
         this.time = time;
         this.numberOfExams = numberofExams;
         this.randomizationTypes = randomizationTypes;
         this.examCategory = examCategory;
+        this.checkListContent = checkListContent;
 
     }
 //getters
@@ -33,6 +36,7 @@ public class Level {
     public Set<RandomizationType> getRandomizationTypes() {return randomizationTypes;}
     public LocalDate getDate() {return date;}
     public ExamType getExamType(){return examCategory;}
+    public Set<RandomizationType> getCheckListContent(){return new HashSet<>(checkListContent);}
     //setters
     public void setTime(int time) {this.time = time;}
     public void setStars(int stars) {this.stars = stars;}
