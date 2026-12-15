@@ -14,9 +14,9 @@ public class LevelController {
         this.view = view;
         this.levelManager = levelManager;
         this.screenNavigator = screenNavigator;
-        setUpListners();
+        setUpListeners();
     }
-    private void setUpListners(){
+    private void setUpListeners(){
         // level cirkel
         for (int i = 0; i<9; i++) {
             int levelNum= i+1;
