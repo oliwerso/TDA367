@@ -28,7 +28,10 @@ public class GameView extends Pane {
     private Sprite penSprite;
     private Sprite menuButton;
     private Sprite penHolderSprite;
+    private Sprite submitExamButton;
+    private Sprite examPapersSprite;
     private boolean lightOn = true;
+    private static final int STACK_FRAME_COUNT = 11;
 
     public GameView(ExamView examView, MenuView menuView,CheckListView checkListView){
         this.examView = examView;
@@ -43,6 +46,7 @@ public class GameView extends Pane {
         createPassAndFailStamps();
         crateComputerSprite();
         createLampSprits();
+        createExamPapperStack();
 
         this.checkListView.setVisible(false);
         this.examView.setVisible(false);
@@ -50,8 +54,10 @@ public class GameView extends Pane {
         getChildren().add(this.examView);
 
         setPickOnBounds(false);
-        createPenSprite();
+
         createMenuButton();
+        createSubmitExamButton();
+        createPenSprite();
     }
 
     private void createBackground(){
@@ -69,6 +75,18 @@ public class GameView extends Pane {
         menuButton.setPosition(440, 10);
         getChildren().add(menuButton);
     }
+    public void createSubmitExamButton(){
+        SpriteSheet sheet = new SpriteSheet("gameSubmitExam.png",70,35);
+        submitExamButton = new Sprite(sheet);
+        submitExamButton.setPosition(20,230);
+        getChildren().add(submitExamButton);
+    }
+    public void createExamPapperStack(){
+        SpriteSheet sheet = new SpriteSheet("gameExamPapersSpriteSheet.png",101,130);
+        examPapersSprite = new Sprite(sheet);
+        examPapersSprite.setPosition(385,100);
+        getChildren().add(examPapersSprite);
+    }
 
     private void createRainWindow(){
         Media.play("rain.mp3");
@@ -79,7 +97,6 @@ public class GameView extends Pane {
         window.setPosition(20,10-GameSettings.getScreenHeightOffset());
         window.loop();
         getChildren().add(window);
-
     }
     private void createPenHolder(){
         SpriteSheet sheet = new SpriteSheet("GamePenHolder.png",45,70);
@@ -173,6 +190,21 @@ public class GameView extends Pane {
             stampMarkPass.setVisible(true);
         }
     }
+    public void resetStampMarks() {
+        stampMarkFail.setVisible(false);
+        stampMarkPass.setVisible(false);
+    }
+    public void updateExamPaperStack(int remainingExams, int totalExams) {
+        if (totalExams <= 0) {
+            examPapersSprite.setFrame(STACK_FRAME_COUNT - 1);
+            return;
+        }
+
+        double progress = (double) (totalExams - remainingExams) / totalExams;
+
+        int frameIndex = (int) Math.round(progress * (STACK_FRAME_COUNT - 1));
+        examPapersSprite.setFrame(frameIndex);
+    }
     public void showStampAnimation(StampType stamptype) {
         AnimatedSprite stamp;
         if(stamptype.equals(StampType.PASSED)){
@@ -227,6 +259,28 @@ public class GameView extends Pane {
         SequentialTransition fullAnimation = new SequentialTransition(lift, downAnimation, bounce);
         fullAnimation.play();
     }
+    public void animateExamOut(Runnable onFinished) {
+        // Move exam down
+        TranslateTransition slideDown = new TranslateTransition(Duration.millis(450), examSprite);
+
+        slideDown.setByY(GameSettings.getScreenHeight() + examSprite.getBoundsInLocal().getHeight());
+
+        slideDown.setInterpolator(Interpolator.EASE_IN);
+
+        slideDown.setOnFinished(event -> {
+            examSprite.setVisible(false);
+            if (onFinished != null) {
+                onFinished.run();
+            }});
+
+        slideDown.play();
+        resetStampMarks();
+    }
+
+    public void resetExamSprite() {
+        examSprite.setTranslateY(0);
+        examSprite.setVisible(true);
+    }
 
     public void showExamAndCheckList() {
         examView.setVisible(true);
@@ -268,5 +322,8 @@ public class GameView extends Pane {
     public Sprite getPenSprite(){return penSprite;}
     public Sprite getMenuButton() {
         return menuButton;
+    }
+    public Sprite getSubmitExamButton() {
+        return submitExamButton;
     }
 }

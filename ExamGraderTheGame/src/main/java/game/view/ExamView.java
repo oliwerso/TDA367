@@ -16,8 +16,8 @@ public class ExamView extends Pane {
     private List<Pane> pages = new ArrayList<>();
     private List<AnimatedSprite> pageSprites = new ArrayList<>();
     private Sprite turnPageForwardSprite;
-    private Sprite turnPageBackwardSprite;
     private Sprite backgroundSprite;
+    private Sprite closeViewButton;
     private final Font fontBold;
     private final Font font;
 
@@ -30,6 +30,7 @@ public class ExamView extends Pane {
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
         createTurnPageForwardArrow();
+        createCloseButton();
         setPickOnBounds(false);
     }
 
@@ -44,6 +45,7 @@ public class ExamView extends Pane {
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
         createTurnPageForwardArrow();
+        createCloseButton();
     }
 
     private void createBackground(){
@@ -53,6 +55,12 @@ public class ExamView extends Pane {
         backgroundSprite.setPosition(0,-GameSettings.getScreenHeightOffset());
 
         getChildren().add(backgroundSprite);
+    }
+    private void createCloseButton(){
+        SpriteSheet sheet = new SpriteSheet("gameCloseViewButton.png",30,30);
+        closeViewButton = new Sprite(sheet);
+        closeViewButton.setPosition(430,10);
+        getChildren().add(closeViewButton);
     }
 
     private void createCoverSheet(CoverSheet coverSheet) {
@@ -215,8 +223,7 @@ public class ExamView extends Pane {
 
     public Sprite getTurnPageForwardSprite(){return turnPageForwardSprite;}
     public Sprite getBackgroundSprite(){return backgroundSprite;}
-
-    public Sprite getTurnPageBackwardSprite() {
-        return turnPageBackwardSprite;
+    public Sprite getCloseViewButton() {
+        return closeViewButton;
     }
 }

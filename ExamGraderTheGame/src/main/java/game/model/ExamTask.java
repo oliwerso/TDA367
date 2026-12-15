@@ -6,6 +6,7 @@ public class ExamTask {
     
     private final Exam exam;
     private final CheckList checkList;
+    private StampType playerStamp;
 
     public ExamTask(Exam exam, CheckList checkList) {
         this.exam = exam;
@@ -19,4 +20,12 @@ public class ExamTask {
    public CheckList getCheckList() {
     return checkList;
 }
+
+    public StampType getPlayerStamp() {
+        return playerStamp;
+    }
+
+    public void setPlayerStamp(StampType playerStamp) {
+        this.playerStamp = playerStamp;
+    }
 }

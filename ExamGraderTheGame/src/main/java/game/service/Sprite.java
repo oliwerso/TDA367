@@ -26,5 +26,7 @@ public class Sprite extends BaseSprite {
         setLayoutX(x * GameSettings.getScreenScale());
         setLayoutY(y * GameSettings.getScreenScale());
     }
-
+    public void setFrame(int index) {
+        setViewport(spriteSheet.getFrame(index));
+    }
 }

@@ -28,7 +28,7 @@ public class LevelManager {
         checkListContent.add(RandomizationType.INVIGILATOR_APPROVAL);
         checkListContent.add(RandomizationType.STUDENT_APPROVAL);
 
-        levels.add(new Level(1,false, ExamType.MATH,13, 10, Set.of(),checkListContent)); // Exempel
+        levels.add(new Level(1,false, ExamType.MATH,13, 4, Set.of(),checkListContent)); // Exempel
         levels.add(new Level(2,true, ExamType.MATH,13,10, Set.of(),checkListContent));
         levels.add(new Level(3,true, ExamType.MATH,13,10, Set.of(),checkListContent));
         levels.add(new Level(4,true, ExamType.MATH,13,10, Set.of(),checkListContent));
