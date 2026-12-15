@@ -1,5 +1,7 @@
-package game.model;
+package game.model.CheckList;
 
+import game.model.CheckListEvaluation;
+import game.model.PlayerAnswer;
 import game.model.checkItems.AbstractCheckList;
 import game.model.checkItems.CheckList;
 
