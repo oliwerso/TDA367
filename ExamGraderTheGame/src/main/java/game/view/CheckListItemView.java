@@ -9,6 +9,9 @@ import javafx.scene.paint.Color;
 public class CheckListItemView extends Pane {
 
     private final AbstractCheckList checkListItem;
+    private static final SpriteSheet CHECKBOX_SHEET = new SpriteSheet("gameChecklistViewCheckbox.png", 18, 15);
+    private static final SpriteSheet CHECKMARK_SHEET = new SpriteSheet("gameChecklistViewCheckMark.png", 18, 15);
+    private static final Font FONT = Font.fromTtf("Pixellari.ttf",10,8,11);
 
     private Sprite greenBox;
     private Sprite redBox;
@@ -23,19 +26,16 @@ public class CheckListItemView extends Pane {
 
     private void createSprites() {
         // Checkboxes - green and red
-        SpriteSheet sheet = new SpriteSheet("gameChecklistViewCheckbox.png",18,15);
-        greenBox = new Sprite(sheet);
-        redBox = new Sprite(sheet);
+        greenBox = new Sprite(CHECKBOX_SHEET);
+        redBox = new Sprite(CHECKBOX_SHEET);
         greenBox.setPosition(300,500);
         redBox.setPosition(260,500);
         // cross for checked box
-        SpriteSheet sheetCross = new SpriteSheet("gameChecklistViewCheckMark.png",18,15);
-        cross = new Sprite(sheetCross);
+        cross = new Sprite(CHECKMARK_SHEET);
         cross.setPosition(300,500);
-        cross.setVisible(false);//
+        cross.setVisible(false);
         // Checklist item text
-        Font font = Font.fromTtf("Pixellari.ttf",10,8,11);
-        text = new TextSprite(font,checkListItem.getName());
+        text = new TextSprite(FONT,checkListItem.getName());
         text.setPosition(300,500);
         text.setFill(Color.BLACK);
         // adds to screen
