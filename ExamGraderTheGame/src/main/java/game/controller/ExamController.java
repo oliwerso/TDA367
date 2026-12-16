@@ -7,20 +7,21 @@ import game.view.ExamView;
 import javafx.scene.paint.Color;
 
 public class ExamController {
-    private final Exam exam;
     private final ExamView view;
     private int currentPaper = 0;
     private boolean isTurningPage = false;
 
-    public ExamController(Exam exam, ExamView view) {
-        this.exam = exam;
+    public ExamController(ExamView view) {
         this.view = view;
-
-        setUpListener();
+        updateListener();
     }
 
-    private void setUpListener() {
+    public void updateListener() {
         Clickable.enable(view.getTurnPageForwardSprite(), this::turnPageForward, Color.WHITE);
+    }
+    public void reset(){
+        currentPaper = 0;
+        isTurningPage = false;
     }
 
     private void turnPageForward() {

@@ -1,6 +1,9 @@
 package game.controller;
 
 import game.model.*;
+import game.model.checkItems.CheckList;
+import game.model.factory.ExamFactory;
+import game.model.factory.StudentFactory;
 import game.view.*;
 import game.service.CursorSprite;
 import game.service.GameSettings;
@@ -25,11 +28,13 @@ public class ScreenController implements ScreenNavigator{
     private final Stage stage;
     private final Scene scene;
     private final StackPane root = new StackPane();
-    private LevelManager levelManager;
+    private final LevelManager levelManager;
+    private final LevelConfiguration levelConfiguration;
 
     public ScreenController(Stage stage, LevelManager levelManager) {
         this.stage = stage;
         this.levelManager = levelManager;
+        levelConfiguration = new LevelConfiguration(new StudentFactory(),new ExamFactory());
 
         root.setStyle("-fx-background-color: black;");
         scene = new Scene(root, GameSettings.getScreenWidth(), GameSettings.getScreenHeight());
@@ -60,27 +65,21 @@ public class ScreenController implements ScreenNavigator{
         show(view);
     }
 
-    public void showGameScreen(){
+    public void showGameScreen(int levelNumber){
         Media.play("click.mp3");
-        // TODO flytta senare. endast för test.
-        LocalDate date1 = LocalDate.of(2026, 12, 5);
-        CoverSheet coverSheet = new CoverSheet(4,4,true,true,"MVE554-HUR-765",date1);
-        List<AnswerSheet> answers = new ArrayList<>();
-        for(int i = 1; i<4;i++) {
-            AnswerSheet answerSheet = new AnswerSheet("MVE554-HUR-765", "4"+ i, i, i);
-            answers.add(answerSheet);
-        }
 
-        Exam exam = new Exam(coverSheet,answers, ExamStatus.PENDING,date1, ExamType.MATH);
+        Level level = levelManager.getLevel(levelNumber);
 
-        ExamView examView = new ExamView(exam);
-        MenuView menuView = new MenuView();
-        ComputerView computerView = new ComputerView();
-        GameView view = new GameView(examView, menuView, computerView);
-        ExamController examC = new ExamController(exam,examView);
-        ComputerController computerC = new ComputerController(computerView, view::closeComputerView);
-        GameController controller = new GameController(this, view);
-        show(view);
+        GameLevel gameLevel = levelConfiguration.configureLevel(level); // Creates a Gamelevel from Level object structure.
+
+        GameModel gameModel = new GameModel(gameLevel);
+
+        GameView gameView = new GameView(new ExamView(gameModel.getCurrentExam()),new MenuView(),new CheckListView(gameModel.getCurrentCheckList()), new ComputerView());
+
+        GameController gameController = new GameController(this,gameModel,gameView);
+
+
+        show(gameView);
     }
 
     private void show(Pane view) {

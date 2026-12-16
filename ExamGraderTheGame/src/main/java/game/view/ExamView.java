@@ -30,6 +30,20 @@ public class ExamView extends Pane {
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
         createTurnPageForwardArrow();
+        setPickOnBounds(false);
+    }
+
+    public void updateExam(Exam exam){
+        this.exam = exam;
+        getChildren().clear();
+        pages.clear();
+        pageSprites.clear();
+
+        createBackground();
+        createCoverSheet(this.exam.getCoverSheet());
+        createAnswerSheets(this.exam.getAnswerSheets());
+        showPage(0); // First page on top.
+        createTurnPageForwardArrow();
     }
 
     private void createBackground(){
@@ -112,7 +126,6 @@ public class ExamView extends Pane {
         dateText.setPosition(280,220);
         pages.get(0).getChildren().add(dateText);
 
-
         //Submitted pages adding to coverSheet
         TextSprite submittedPages = new TextSprite(fontBold, String.valueOf(coverSheet.getSheetsAmount()));
         submittedPages.setFill(Color.BLACK);
@@ -133,7 +146,7 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
-            TextSprite answer = new TextSprite(font,answerSheets.get(i).getAnswer());
+            TextSprite answer = new TextSprite(font,answerSheets.get(i).getAnswer().getAnswer());
             answer.setFill(Color.BLACK);
             answer.setPosition(280,160);
             pages.get(i+1).getChildren().add(answer);
@@ -145,7 +158,10 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(pageNumber);
 
             // Adding Question number to answerSheet
-            //TODO
+            TextSprite questionNr = new TextSprite(font, String.valueOf(answerSheets.get(i).getPageNumber()));
+            questionNr.setFill(Color.BLACK);
+            questionNr.setPosition(260,60);
+            pages.get(i+1).getChildren().add(questionNr);
 
         }
     }
@@ -167,7 +183,7 @@ public class ExamView extends Pane {
         });
     }
     public void turnPageBackward(int currentPage){
-        //TODO lösa så att jag kan göra animationen baklänges in i skärmen
+        //TODO lösa så att man kan göra animationen baklänges in i skärmen
 
     }
     public void showPage(int pageIndex) {

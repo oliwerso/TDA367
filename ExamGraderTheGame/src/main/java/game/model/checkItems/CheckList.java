@@ -12,10 +12,15 @@ public class CheckList {
     public CheckList(Exam exam){
         checkList.add(new CheckPageNumbers(exam));
         checkList.add(new CheckQuestionNumbers(exam));
+        checkList.add(new CheckPageNumbers(exam));
     }
 
     public List<AbstractCheckList> getCheckList(){
         return checkList;
+    }
+
+    public void addCheckList(AbstractCheckList item){
+        checkList.add(item);
     }
 
 }
