@@ -44,7 +44,7 @@ public class ExamFactory {
 
 
     private List<Question> createSelectedQuestions(List<Question> questions){
-        int amount = Rg.generateInt(2, questions.size()-2);
+        int amount = Rg.generateInt(questions.size()-2, questions.size()-2);
 
         List<Question> selectedQuestions = new ArrayList<>(Collections.nCopies(questions.size(), null));
 

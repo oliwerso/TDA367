@@ -160,7 +160,7 @@ public class ExamView extends Pane {
             //Adding anonymousCode to answerSheet
             TextSprite code = new TextSprite(fontBold, answerSheets.get(i).getAnonymousCode());
             code.setFill(Color.BLACK);
-            code.setPosition(280,45);
+            code.setPosition(270,45);
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
@@ -176,9 +176,9 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(pageNumber);
 
             // Adding Question number to answerSheet
-            TextSprite questionNr = new TextSprite(font, String.valueOf(answerSheets.get(i).getQuestionNumber()));
+            TextSprite questionNr = new TextSprite(font,"Question nr: "+ String.valueOf(answerSheets.get(i).getQuestionNumber()));
             questionNr.setFill(Color.BLACK);
-            questionNr.setPosition(260,60);
+            questionNr.setPosition(240,32);
             pages.get(i+1).getChildren().add(questionNr);
 
         }
