@@ -3,29 +3,45 @@ package game.service;
 
 public class StopWatch {
     private long startTime;
+    private long elapsedTime;
     private Boolean running;
 
     public void start(){
-        startTime = System.nanoTime();
-        running = true;
+        if (!running) {
+            startTime = System.nanoTime();
+            running = true;
+        }
     }
 
-    public long stop(){
-        long timeElapsed = getTimeElapsedSeconds();
+    public void pause(){
+        if (running) {
+            elapsedTime += System.nanoTime() - startTime;
+            running = false;
+        }
+    }
+
+
+    public void stop(){
+        pause();
+    }
+
+    public void reset() {
+        elapsedTime = 0;
+        startTime = 0;
         running = false;
-        return timeElapsed;
-    }
-
-    public void reset(){
-        startTime = System.nanoTime();
-        running = true;
     }
     public long getTimeElapsedSeconds(){
-        if(!running){
-            return 0;
+        long elapsed = elapsedTime;
+        if (running) {
+            elapsed += System.nanoTime() - startTime;
         }
-        long timeElapsed = System.nanoTime() - startTime;
-        return  (System.nanoTime() - startTime)/ 1_000_000_000L;
+
+        return elapsed / 1_000_000_000L;
+    }
+
+
+    public void resume(){
+        start();
     }
 
 }
