@@ -55,11 +55,16 @@ public class GameModel {
         EvaluationResult evaluationResult = playerEvaluation.evaluate(getCurrentExamTask());
         evaluationResultList.add(evaluationResult);
     }
-    public List<EvaluationResult> getEvaluationResultList(){ return evaluationResultList;}
+    public int getPlayerScore(){
+        return playerEvaluation.calculateTotalPlayerScore(evaluationResultList);
+    }
+    public int getMaxScore(){
+        return playerEvaluation.maxScore(evaluationResultList);
+    }
 
     public StampType getPlayerStamp() {
     return getCurrentExamTask().getPlayerStamp();
-}
+    }
 
     public void stampCurrentExam(StampType stampType) {
         getCurrentExamTask().setPlayerStamp(stampType);

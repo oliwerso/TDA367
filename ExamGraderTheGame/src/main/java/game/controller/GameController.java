@@ -7,6 +7,8 @@ import game.service.Sprite;
 import game.view.GameView;
 import javafx.scene.paint.Color;
 
+import java.sql.Time;
+
 public class GameController {
     private final GameView view;
     private final ScreenNavigator screenNavigator;
@@ -87,7 +89,6 @@ public class GameController {
             // Reset visual objects
             view.resetExamSprite();
 
-
             // Update listeners
             checkListController.updateListners();
             examController.reset();
@@ -108,6 +109,9 @@ public class GameController {
     }
 
     private void finishGame(){
-        levelManager.reportLevelResult(gameModel.getCurrentLevelNumber(), gameModel.getEvaluationResultList());
+        int playerScore = gameModel.getPlayerScore();
+        int maxScore = gameModel.getMaxScore();
+        // TODO rapportera spelarens faktiska tid
+        levelManager.reportLevelResult(gameModel.getCurrentLevelNumber(),playerScore,maxScore, new Time(0));
     }
 }
