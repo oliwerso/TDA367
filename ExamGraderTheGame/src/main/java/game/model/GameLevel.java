@@ -21,5 +21,7 @@ public class GameLevel {
         return examTasks;
     }
 
+    public ExamTask getExamTask(int index){return examTasks.get(index);}
+
    
 }

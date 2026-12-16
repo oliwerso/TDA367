@@ -1,5 +1,6 @@
 package game.model;
 
+import java.sql.Time;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -33,7 +34,7 @@ public class LevelManager {
         checkListContent.add(RandomizationType.INVIGILATOR_APPROVAL);
         checkListContent.add(RandomizationType.STUDENT_APPROVAL);
 
-        levels.add(new Level(1,false, ExamType.MATH,13, 10, Set.of(),checkListContent)); // Exempel
+        levels.add(new Level(1,false, ExamType.MATH,13, 4, Set.of(),checkListContent)); // Exempel
         levels.add(new Level(2,true, ExamType.MATH,13,10, Set.of(),checkListContent));
         levels.add(new Level(3,true, ExamType.MATH,13,10, Set.of(),checkListContent));
         levels.add(new Level(4,true, ExamType.MATH,13,10, Set.of(),checkListContent));
@@ -55,16 +56,15 @@ public class LevelManager {
         if (0<=levelNumber && amountOfLevels > levelNumber)
             levels.get(levelNumber -1).setLocked(false);
     }
+    public void reportLevelResult(int levelNumber, int playerScore, int maxScore, Time time){
+       // TODO save and show player there result.
+
+    }
 
    // TODO: Skapa jason fil för att spara level resultat. Subtask - läsa skriva till filer.
 
-    public int getLevelResult(int points, int time, int levelNumber){
-        // Räknar ut resultatet och kollar om det är nytt person bästa.
-        int result = calculateLevelResult(points, time, levelNumber);
-        if (result> levels.get(levelNumber -1).getStars()){
-            levels.get(levelNumber -1).setStars(result);
-        }
-        return result;
+    private void calculateMoney(int score){
+        int money = score * 100; // ??? uträckning för att få pengar vem får detta?
     }
 
     private int calculateLevelResult(int points, int time, int levelNumber){
