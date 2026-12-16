@@ -3,7 +3,7 @@ package game.service;
 public class GameSettings {
     private static final int baseWidth = 480;
     private static final int baseHeight = 270;
-    private static final double maxCrop = 0.20;
+    private static final double maxCrop = 0.05;
 
     private static int screenWidth = baseWidth;
     private static int screenHeight = baseHeight;

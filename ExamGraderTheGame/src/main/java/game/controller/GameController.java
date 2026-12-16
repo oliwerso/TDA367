@@ -16,6 +16,7 @@ public class GameController {
     private final GameModel gameModel;
     private final ExamController examController;
     private final CheckListController checkListController;
+    private final ComputerController computerController;
     private boolean stamped = false;
 
     public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view){
@@ -24,6 +25,7 @@ public class GameController {
         this.view = view;
         examController = new ExamController(view.getExamView());
         checkListController = new CheckListController(view.getCheckListView());
+        computerController = new ComputerController(view.getComputerView(), view::closeComputerView);
         setUpListeners();
     }
 
