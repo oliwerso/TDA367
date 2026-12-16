@@ -32,7 +32,7 @@ public class Game extends Application{
         }
         LevelManager levelManager = new LevelManager(gameProgress);
 
-        ScreenController controller = new ScreenController(stage,levelManager);
+        ScreenController controller = new ScreenController(stage,levelManager,gameProgress,gameProgressService);
         controller.showHomeScreen();
     }
 

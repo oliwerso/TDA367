@@ -1,12 +1,16 @@
 package game.model.progress;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 public class LevelProgress {
-    private List<LevelResult> bestResults = new ArrayList<>();
+    private List<LevelResult> bestResults;
     private int bestGrade;
+
+    public LevelProgress() {
+        this.bestResults = new ArrayList<>();
+        this.bestGrade = 0;
+    }
 
     public List<LevelResult> getBestResults() {return bestResults;}
     public void setBestResults(List<LevelResult> bestResults) {this.bestResults = bestResults;}

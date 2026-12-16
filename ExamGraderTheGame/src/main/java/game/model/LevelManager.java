@@ -1,14 +1,10 @@
 package game.model;
 
-import java.sql.Time;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import com.fasterxml.jackson.databind.jsonschema.SchemaAware;
-import game.model.factory.StudentFactory;
-import game.model.factory.ExamFactory;
 import game.model.progress.GameProgress;
 import game.model.progress.LevelProgress;
 
@@ -53,21 +49,37 @@ public class LevelManager {
     }
 
     public void unLockLevel(int levelNumber){
-        if (0<=levelNumber && amountOfLevels > levelNumber)
+        if (1 <= levelNumber && amountOfLevels >= levelNumber)
             levels.get(levelNumber -1).setLocked(false);
     }
-    public void reportLevelResult(int levelNumber, int playerScore, int maxScore, Time time){
-       // TODO save and show player there result.
+    public void updateLevelResult(int levelNumber, int playerScore, int maxScore, int time){
+       // saves and updates the levels' results.
+        int grade = calculateLevelResult(playerScore, maxScore, time, levelNumber);
+        Level level = getLevel(levelNumber);
 
+        LevelProgress levelProgress = gameProgress.getLevelProgress(levelNumber);
+        levelProgress.addResult(playerScore, time);
+        levelProgress.updateGrade(grade);
+        level.setGrade(levelProgress.getBestGrade());
+
+        if (grade >= 3 && levelNumber < amountOfLevels){
+            unLockLevel(levelNumber + 1);
+        }
+    }
+
+    public void updateMoney(int score){
+        int money = calculateMoney(score);
+        gameProgress.setMoney(gameProgress.getMoney() + money);
     }
 
    // TODO: Skapa jason fil för att spara level resultat. Subtask - läsa skriva till filer.
 
-    private void calculateMoney(int score){
+    private int calculateMoney(int score){
         int money = score * 100; // ??? uträckning för att få pengar vem får detta?
+        return money;
     }
 
-    private int calculateLevelResult(int points, int time, int levelNumber){
+    private int calculateLevelResult(int points, int maxscore, int time, int levelNumber){
         // TODO: Specifisera hur gränser för level resultat/ betyg/ stjärnor.
         return 3;
     }
@@ -76,8 +88,11 @@ public class LevelManager {
         for (int i = 1; i <= amountOfLevels; i++) {
             Level level = getLevel(i);
             LevelProgress progress = gameProgress.getLevelProgress(i);
-            level.setStars(progress.getBestGrade());
+            level.setGrade(progress.getBestGrade());
+
+            if (progress.getBestGrade() > 2 && i < amountOfLevels) {
+                getLevel(i + 1).setLocked(false);
+            }
         }
     }
-
 }

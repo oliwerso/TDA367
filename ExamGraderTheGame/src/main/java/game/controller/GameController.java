@@ -1,12 +1,15 @@
 package game.controller;
 
 import game.model.*;
+import game.model.progress.GameProgress;
 import game.service.Clickable;
 import game.service.Draggable;
+import game.service.GameProgressService;
 import game.service.Sprite;
 import game.view.GameView;
 import javafx.scene.paint.Color;
 
+import java.io.IOException;
 import java.sql.Time;
 
 public class GameController {
@@ -14,17 +17,21 @@ public class GameController {
     private final ScreenNavigator screenNavigator;
     private final GameModel gameModel;
     private final LevelManager levelManager;
+    private final GameProgress gameProgress;
+    private final GameProgressService gameProgressService;
     private final ExamController examController;
     private final CheckListController checkListController;
     private boolean submittingExam = false;
 
-    public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view,LevelManager levelManager){
+    public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view, LevelManager levelManager, GameProgress gameProgress, GameProgressService gameProgressService){
         this.screenNavigator = screenNavigator;
         this.gameModel = gameModel;
         this.view = view;
         examController = new ExamController(view.getExamView());
         checkListController = new CheckListController(view.getCheckListView());
         this.levelManager = levelManager;
+        this.gameProgress = gameProgress;
+        this.gameProgressService = gameProgressService;
         setUpListeners();
         updateExamViewCloseButtonListener();
     }
@@ -111,7 +118,13 @@ public class GameController {
     private void finishGame(){
         int playerScore = gameModel.getPlayerScore();
         int maxScore = gameModel.getMaxScore();
-        // TODO rapportera spelarens faktiska tid
-        levelManager.reportLevelResult(gameModel.getCurrentLevelNumber(),playerScore,maxScore, new Time(0));
+        // TODO rapportera spelarens faktiska tid just nu bara "0"
+        levelManager.updateLevelResult(gameModel.getCurrentLevelNumber(),playerScore, maxScore, 0);
+
+        try {
+            gameProgressService.saveProgress(gameProgress);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

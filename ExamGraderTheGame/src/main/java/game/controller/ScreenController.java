@@ -4,6 +4,8 @@ import game.model.*;
 import game.model.checkItems.CheckList;
 import game.model.factory.ExamFactory;
 import game.model.factory.StudentFactory;
+import game.model.progress.GameProgress;
+import game.service.GameProgressService;
 import game.view.*;
 import game.service.CursorSprite;
 import game.service.GameSettings;
@@ -30,10 +32,14 @@ public class ScreenController implements ScreenNavigator{
     private final StackPane root = new StackPane();
     private final LevelManager levelManager;
     private final LevelConfiguration levelConfiguration;
+    private final GameProgress gameProgress;
+    private final GameProgressService gameProgressService;
 
-    public ScreenController(Stage stage, LevelManager levelManager) {
+    public ScreenController(Stage stage, LevelManager levelManager, GameProgress gameProgress, GameProgressService gameProgressService) {
         this.stage = stage;
         this.levelManager = levelManager;
+        this.gameProgress = gameProgress;
+        this.gameProgressService = gameProgressService;
         levelConfiguration = new LevelConfiguration(new StudentFactory(),new ExamFactory());
 
         root.setStyle("-fx-background-color: black;");
@@ -76,7 +82,7 @@ public class ScreenController implements ScreenNavigator{
 
         GameView gameView = new GameView(new ExamView(gameModel.getCurrentExam()),new MenuView(),new CheckListView(gameModel.getCurrentCheckList()));
 
-        GameController gameController = new GameController(this,gameModel,gameView, levelManager);
+        GameController gameController = new GameController(this,gameModel,gameView, levelManager, gameProgress, gameProgressService);
 
         show(gameView);
     }

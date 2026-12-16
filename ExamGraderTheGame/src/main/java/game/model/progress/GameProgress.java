@@ -1,6 +1,5 @@
 package game.model.progress;
 
-import game.Game;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,6 +11,10 @@ public class GameProgress {
     public GameProgress(){
         this.money = 0;
         this.levels = new HashMap<>();
+
+        for (int i = 1; i <= 9; i++) {
+            levels.put(String.valueOf(i), new LevelProgress());
+        }
     }
 
     public int getMoney() {return money;}
