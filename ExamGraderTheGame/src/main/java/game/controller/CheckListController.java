@@ -12,10 +12,10 @@ public class CheckListController {
 
     public CheckListController(CheckListView view){
         this.view = view;
-        setUpListners();
+        updateListners();
     }
 
-    private void setUpListners(){
+    public void updateListners(){
         for(CheckListItemView item: view.getItems()){
             Clickable.enable(item.getGreenBox(),()-> selectAnswer(item, PlayerAnswer.GREEN), Color.WHITE);
             Clickable.enable(item.getRedBox(), ()-> selectAnswer(item,PlayerAnswer.RED), Color.WHITE);

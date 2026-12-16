@@ -1,0 +1,1234 @@
+[
+  {
+    "question": "Given f(x) = 3x^2 + 2x - 5, calculate f'(2).",
+    "correctAnswer": "14",
+    "possibleAnswers": ["14", "12", "9"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "f'(x) = 6x + 2",
+        "possibleAnswers": ["6x + 2", "3x + 2", "6x - 5"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "6(2) + 2",
+        "possibleAnswers": ["6(2) + 2", "3(2) + 2", "6(2) - 5"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "14",
+        "possibleAnswers": ["14", "12", "9"]
+      }
+    ]
+  },
+  {
+    "question": "Evaluate the definite integral of f(x) = 2x + 3 from x = 0 to x = 2.",
+    "correctAnswer": "10",
+    "possibleAnswers": ["10", "8", "12"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "F(x) = x^2 + 3x",
+        "possibleAnswers": ["x^2 + 3x", "2x^2 + 3x", "x^2 + 2x"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "(2^2 + 3(2)) - (0^2 + 3(0))",
+        "possibleAnswers": ["(2^2 + 3(2)) - (0^2 + 3(0))", "(2^2 + 3(0)) - (0^2 + 3(2))", "(2 + 3) - 0"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "10",
+        "possibleAnswers": ["10", "8", "12"]
+      }
+    ]
+  },
+  {
+    "question": "Evaluate the limit as x approaches 3 of (x^2 - 9) / (x - 3).",
+    "correctAnswer": "6",
+    "possibleAnswers": ["6", "3", "9"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "(x - 3)(x + 3)",
+        "possibleAnswers": ["(x - 3)(x + 3)", "(x + 3)^2", "(x - 3)^2"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "x + 3",
+        "possibleAnswers": ["x + 3", "x - 3", "x^2 + 3"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "6",
+        "possibleAnswers": ["6", "3", "9"]
+      }
+    ]
+  },
+  {
+    "question": "Given f(x) = 4x^2 - 3x + 1, calculate f'(3).",
+    "correctAnswer": "21",
+    "possibleAnswers": ["21", "18", "24"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "f'(x) = 8x - 3",
+        "possibleAnswers": ["8x - 3", "4x - 3", "8x + 1"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "8(3) - 3",
+        "possibleAnswers": ["8(3) - 3", "4(3) - 3", "8(3) + 1"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "21",
+        "possibleAnswers": ["21", "18", "24"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the derivative of f(x) = 5x^3 at x = 2.",
+    "correctAnswer": "60",
+    "possibleAnswers": ["60", "40", "30"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "f'(x) = 15x^2",
+        "possibleAnswers": ["15x^2", "5x^2", "15x^3"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "15(2^2)",
+        "possibleAnswers": ["15(2^2)", "5(2^2)", "15(2^3)"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "60",
+        "possibleAnswers": ["60", "40", "30"]
+      }
+    ]
+  },
+  {
+    "question": "Evaluate the definite integral of f(x) = 3x^2 from x = 0 to x = 2.",
+    "correctAnswer": "8",
+    "possibleAnswers": ["8", "6", "12"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "F(x) = x^3",
+        "possibleAnswers": ["x^3", "3x^3", "x^2"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "2^3 - 0^3",
+        "possibleAnswers": ["2^3 - 0^3", "3(2^2) - 3(0^2)", "2^2 - 0^2"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "8",
+        "possibleAnswers": ["8", "6", "12"]
+      }
+    ]
+  },
+  {
+    "question": "Evaluate the limit as x approaches 2 of (x^2 - 4) / (x - 2).",
+    "correctAnswer": "4",
+    "possibleAnswers": ["4", "2", "6"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "(x - 2)(x + 2)",
+        "possibleAnswers": ["(x - 2)(x + 2)", "(x + 2)^2", "(x - 2)^2"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "x + 2",
+        "possibleAnswers": ["x + 2", "x - 2", "x^2 + 2"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "4",
+        "possibleAnswers": ["4", "2", "6"]
+      }
+    ]
+  },
+  {
+    "question": "Given f(x) = 2x^3 - 4x, calculate f'(1).",
+    "correctAnswer": "2",
+    "possibleAnswers": ["2", "4", "6"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "f'(x) = 6x^2 - 4",
+        "possibleAnswers": ["6x^2 - 4", "2x^2 - 4", "6x^2 + 4"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "6(1^2) - 4",
+        "possibleAnswers": ["6(1^2) - 4", "2(1^2) - 4", "6(1^2) + 4"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "2",
+        "possibleAnswers": ["2", "4", "6"]
+      }
+    ]
+  },
+  {
+    "question": "Evaluate the definite integral of f(x) = 4x from x = 1 to x = 3.",
+    "correctAnswer": "16",
+    "possibleAnswers": ["16", "12", "20"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "F(x) = 2x^2",
+        "possibleAnswers": ["2x^2", "4x^2", "2x"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "2(3^2) - 2(1^2)",
+        "possibleAnswers": ["2(3^2) - 2(1^2)", "4(3^2) - 4(1^2)", "2(3) - 2(1)"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "16",
+        "possibleAnswers": ["16", "12", "20"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the derivative of f(x) = x^4 at x = 2.",
+    "correctAnswer": "32",
+    "possibleAnswers": ["32", "16", "24"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "f'(x) = 4x^3",
+        "possibleAnswers": ["4x^3", "x^3", "4x^4"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "4(2^3)",
+        "possibleAnswers": ["4(2^3)", "2(2^3)", "4(2^4)"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "32",
+        "possibleAnswers": ["32", "16", "24"]
+      }
+    ]
+  },
+  {
+    "question": "Evaluate the limit as x approaches 4 of (x^2 - 16) / (x - 4).",
+    "correctAnswer": "8",
+    "possibleAnswers": ["8", "4", "12"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "(x - 4)(x + 4)",
+        "possibleAnswers": ["(x - 4)(x + 4)", "(x + 4)^2", "(x - 4)^2"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "x + 4",
+        "possibleAnswers": ["x + 4", "x - 4", "x^2 + 4"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "8",
+        "possibleAnswers": ["8", "4", "12"]
+      }
+    ]
+  },
+  {
+    "question": "Given f(x) = 7x^2 - 5x + 2, calculate f'(2).",
+    "correctAnswer": "23",
+    "possibleAnswers": ["23", "19", "28"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "f'(x) = 14x - 5",
+        "possibleAnswers": ["14x - 5", "7x - 5", "14x + 2"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "14(2) - 5",
+        "possibleAnswers": ["14(2) - 5", "7(2) - 5", "14(2) + 2"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "23",
+        "possibleAnswers": ["23", "19", "28"]
+      }
+    ]
+  },
+  {
+    "question": "Evaluate the definite integral of f(x) = 6x + 2 from x = 0 to x = 2.",
+    "correctAnswer": "16",
+    "possibleAnswers": ["16", "14", "18"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "F(x) = 3x^2 + 2x",
+        "possibleAnswers": ["3x^2 + 2x", "6x^2 + 2x", "3x^2 + x"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "(3(2^2) + 2(2)) - (3(0^2) + 2(0))",
+        "possibleAnswers": ["(3(2^2) + 2(2)) - (3(0^2) + 2(0))", "(6(2^2) + 2(2)) - 0", "(3(2) + 2) - 0"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "16",
+        "possibleAnswers": ["16", "14", "18"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the derivative of f(x) = 3x^3 + 2x^2 at x = 1.",
+    "correctAnswer": "13",
+    "possibleAnswers": ["13", "11", "15"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "f'(x) = 9x^2 + 4x",
+        "possibleAnswers": ["9x^2 + 4x", "3x^2 + 4x", "9x^2 + 2x"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "9(1^2) + 4(1)",
+        "possibleAnswers": ["9(1^2) + 4(1)", "3(1^2) + 4(1)", "9(1^2) + 2(1)"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "13",
+        "possibleAnswers": ["13", "11", "15"]
+      }
+    ]
+  },
+  {
+    "question": "Solve the equation 3x + 7 = 22.",
+    "correctAnswer": "x = 5",
+    "possibleAnswers": ["x = 5", "x = 7", "x = 3"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "3x = 22 - 7",
+        "possibleAnswers": ["3x = 22 - 7", "3x = 22 + 7", "3x = 22 / 7"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "3x = 15",
+        "possibleAnswers": ["3x = 15", "3x = 29", "3x = 7"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "x = 5",
+        "possibleAnswers": ["x = 5", "x = 7", "x = 3"]
+      }
+    ]
+  },
+  {
+    "question": "Solve the equation 5x - 4 = 21.",
+    "correctAnswer": "x = 5",
+    "possibleAnswers": ["x = 5", "x = 4", "x = 6"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "5x = 21 + 4",
+        "possibleAnswers": ["5x = 21 + 4", "5x = 21 - 4", "5x = 21 * 4"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "5x = 25",
+        "possibleAnswers": ["5x = 25", "5x = 17", "5x = 84"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "x = 5",
+        "possibleAnswers": ["x = 5", "x = 4", "x = 6"]
+      }
+    ]
+  },
+  {
+    "question": "Solve the equation 2(x + 3) = 18.",
+    "correctAnswer": "x = 6",
+    "possibleAnswers": ["x = 6", "x = 9", "x = 3"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "2x + 6 = 18",
+        "possibleAnswers": ["2x + 6 = 18", "2x + 3 = 18", "x + 6 = 18"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "2x = 18 - 6",
+        "possibleAnswers": ["2x = 18 - 6", "2x = 18 + 6", "2x = 18 / 6"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "x = 6",
+        "possibleAnswers": ["x = 6", "x = 9", "x = 3"]
+      }
+    ]
+  },
+  {
+    "question": "Solve the quadratic equation x^2 - 5x + 6 = 0.",
+    "correctAnswer": "x = 2 or x = 3",
+    "possibleAnswers": ["x = 2 or x = 3", "x = 1 or x = 6", "x = -2 or x = -3"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "(x - 2)(x - 3) = 0",
+        "possibleAnswers": ["(x - 2)(x - 3) = 0", "(x + 2)(x + 3) = 0", "(x - 1)(x - 6) = 0"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "x - 2 = 0 or x - 3 = 0",
+        "possibleAnswers": ["x - 2 = 0 or x - 3 = 0", "x + 2 = 0 or x + 3 = 0", "x - 1 = 0 or x - 6 = 0"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "x = 2 or x = 3",
+        "possibleAnswers": ["x = 2 or x = 3", "x = 1 or x = 6", "x = -2 or x = -3"]
+      }
+    ]
+  },
+  {
+    "question": "Solve the equation 4x + 9 = 2x + 17.",
+    "correctAnswer": "x = 4",
+    "possibleAnswers": ["x = 4", "x = 3", "x = 5"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "4x - 2x = 17 - 9",
+        "possibleAnswers": ["4x - 2x = 17 - 9", "4x + 2x = 17 + 9", "4x - 2x = 17 + 9"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "2x = 8",
+        "possibleAnswers": ["2x = 8", "2x = 26", "6x = 8"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "x = 4",
+        "possibleAnswers": ["x = 4", "x = 3", "x = 5"]
+      }
+    ]
+  },
+  {
+    "question": "Simplify the expression (2x + 3) + (4x - 5) when x = 2.",
+    "correctAnswer": "6",
+    "possibleAnswers": ["6", "8", "4"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "6x - 2",
+        "possibleAnswers": ["6x - 2", "2x - 2", "6x + 8"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "6(2) - 2",
+        "possibleAnswers": ["6(2) - 2", "6(2) + 2", "2(2) - 2"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "10",
+        "possibleAnswers": ["10", "6", "8"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the value of 2^3 + 3^2.",
+    "correctAnswer": "17",
+    "possibleAnswers": ["17", "13", "19"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "2^3 = 8",
+        "possibleAnswers": ["2^3 = 8", "2^3 = 6", "2^3 = 9"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "3^2 = 9",
+        "possibleAnswers": ["3^2 = 9", "3^2 = 6", "3^2 = 12"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "8 + 9 = 17",
+        "possibleAnswers": ["8 + 9 = 17", "8 + 9 = 16", "8 + 9 = 18"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the value of (12 + 8) / 4.",
+    "correctAnswer": "5",
+    "possibleAnswers": ["5", "4", "6"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "12 + 8 = 20",
+        "possibleAnswers": ["12 + 8 = 20", "12 + 8 = 18", "12 + 8 = 22"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "20 / 4",
+        "possibleAnswers": ["20 / 4", "20 * 4", "20 - 4"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "5",
+        "possibleAnswers": ["5", "4", "6"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the percentage increase from 50 to 60.",
+    "correctAnswer": "20%",
+    "possibleAnswers": ["20%", "10%", "25%"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "60 - 50 = 10",
+        "possibleAnswers": ["60 - 50 = 10", "60 + 50 = 110", "60 / 50 = 1.2"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "(10 / 50) * 100",
+        "possibleAnswers": ["(10 / 50) * 100", "(10 / 60) * 100", "(50 / 10) * 100"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "20%",
+        "possibleAnswers": ["20%", "10%", "25%"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the area of a triangle with base 8 and height 5.",
+    "correctAnswer": "20",
+    "possibleAnswers": ["20", "40", "13"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "A = (base * height) / 2",
+        "possibleAnswers": ["A = (base * height) / 2", "A = base * height", "A = base + height"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "A = (8 * 5) / 2",
+        "possibleAnswers": ["A = (8 * 5) / 2", "A = 8 + 5", "A = 8 * 5 * 2"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "20",
+        "possibleAnswers": ["20", "40", "13"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the circumference of a circle with radius 3. Use pi = 3.14.",
+    "correctAnswer": "18.84",
+    "possibleAnswers": ["18.84", "9.42", "28.26"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "C = 2 * pi * r",
+        "possibleAnswers": ["C = 2 * pi * r", "C = pi * r^2", "C = pi * r"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "C = 2 * 3.14 * 3",
+        "possibleAnswers": ["C = 2 * 3.14 * 3", "C = 3.14 * 3^2", "C = 2 * 3.14 * 3^2"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "18.84",
+        "possibleAnswers": ["18.84", "9.42", "28.26"]
+      }
+    ]
+  },
+  {
+    "question": "Solve the system x + y = 10 and x - y = 2.",
+    "correctAnswer": "x = 6, y = 4",
+    "possibleAnswers": ["x = 6, y = 4", "x = 5, y = 5", "x = 7, y = 3"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "2x = 12",
+        "possibleAnswers": ["2x = 12", "2x = 10", "2x = 8"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "x = 6",
+        "possibleAnswers": ["x = 6", "x = 5", "x = 7"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "y = 4",
+        "possibleAnswers": ["y = 4", "y = 5", "y = 3"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the determinant of the matrix [[3, 2], [1, 4]].",
+    "correctAnswer": "10",
+    "possibleAnswers": ["10", "12", "14"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "det(A) = (3 * 4) - (2 * 1)",
+        "possibleAnswers": ["det(A) = (3 * 4) - (2 * 1)", "det(A) = (3 * 1) - (2 * 4)", "det(A) = (3 * 4) + (2 * 1)"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "12 - 2",
+        "possibleAnswers": ["12 - 2", "12 + 2", "3 - 4"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "10",
+        "possibleAnswers": ["10", "12", "14"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the dot product of vectors (2, 3) and (4, 1).",
+    "correctAnswer": "11",
+    "possibleAnswers": ["11", "14", "7"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "(2 * 4) + (3 * 1)",
+        "possibleAnswers": ["(2 * 4) + (3 * 1)", "(2 + 4) + (3 + 1)", "(2 * 1) + (3 * 4)"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "8 + 3",
+        "possibleAnswers": ["8 + 3", "8 + 4", "6 + 3"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "11",
+        "possibleAnswers": ["11", "14", "7"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the sum of the matrices [[1, 2], [3, 4]] and [[2, 1], [0, 3]].",
+    "correctAnswer": "[[3, 3], [3, 7]]",
+    "possibleAnswers": ["[[3, 3], [3, 7]]", "[[2, 2], [3, 12]]", "[[3, 2], [3, 7]]"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "Add corresponding entries",
+        "possibleAnswers": ["Add corresponding entries", "Multiply corresponding entries", "Subtract the rows"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "[[1+2, 2+1], [3+0, 4+3]]",
+        "possibleAnswers": ["[[1+2, 2+1], [3+0, 4+3]]", "[[1*2, 2*1], [3*0, 4*3]]", "[[1-2, 2-1], [3-0, 4-3]]"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "[[3, 3], [3, 7]]",
+        "possibleAnswers": ["[[3, 3], [3, 7]]", "[[2, 2], [3, 12]]", "[[3, 2], [3, 7]]"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the magnitude of the vector (3, 4).",
+    "correctAnswer": "5",
+    "possibleAnswers": ["5", "7", "12"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "|v| = sqrt(3^2 + 4^2)",
+        "possibleAnswers": ["|v| = sqrt(3^2 + 4^2)", "|v| = 3 + 4", "|v| = sqrt(3 + 4)"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "sqrt(9 + 16)",
+        "possibleAnswers": ["sqrt(9 + 16)", "sqrt(9 + 4)", "sqrt(3 + 16)"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "5",
+        "possibleAnswers": ["5", "7", "12"]
+      }
+    ]
+  },
+  {
+    "question": "Find the solution of the equation 2x + y = 7 and x + y = 5.",
+    "correctAnswer": "x = 2, y = 3",
+    "possibleAnswers": ["x = 2, y = 3", "x = 3, y = 2", "x = 1, y = 4"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "x = 7 - 5",
+        "possibleAnswers": ["x = 7 - 5", "x = 7 + 5", "x = 7 / 5"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "x = 2",
+        "possibleAnswers": ["x = 2", "x = 3", "x = 1"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "y = 3",
+        "possibleAnswers": ["y = 3", "y = 2", "y = 4"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the product of the matrices [[1, 2], [0, 1]] and [[2, 0], [1, 3]].",
+    "correctAnswer": "[[4, 6], [1, 3]]",
+    "possibleAnswers": ["[[4, 6], [1, 3]]", "[[2, 6], [1, 3]]", "[[4, 3], [1, 0]]"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "Multiply each row of the first matrix by each column of the second",
+        "possibleAnswers": ["Multiply each row of the first matrix by each column of the second", "Add all corresponding entries", "Multiply only the diagonal entries"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "[[1*2+2*1, 1*0+2*3], [0*2+1*1, 0*0+1*3]]",
+        "possibleAnswers": ["[[1*2+2*1, 1*0+2*3], [0*2+1*1, 0*0+1*3]]", "[[1*2, 2*3], [0*2, 1*3]]", "[[1+2, 0+3], [0+1, 0+3]]"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "[[4, 6], [1, 3]]",
+        "possibleAnswers": ["[[4, 6], [1, 3]]", "[[2, 6], [1, 3]]", "[[4, 3], [1, 0]]"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the determinant of the matrix [[5, 2], [3, 1]].",
+    "correctAnswer": "-1",
+    "possibleAnswers": ["-1", "1", "11"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "det(A) = (5 * 1) - (2 * 3)",
+        "possibleAnswers": ["det(A) = (5 * 1) - (2 * 3)", "det(A) = (5 * 3) - (2 * 1)", "det(A) = (5 * 1) + (2 * 3)"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "5 - 6",
+        "possibleAnswers": ["5 - 6", "5 + 6", "15 - 2"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "-1",
+        "possibleAnswers": ["-1", "1", "11"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the distance between the points (1, 2) and (4, 6).",
+    "correctAnswer": "5",
+    "possibleAnswers": ["5", "4", "7"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "d = sqrt((4-1)^2 + (6-2)^2)",
+        "possibleAnswers": ["d = sqrt((4-1)^2 + (6-2)^2)", "d = sqrt((4+1)^2 + (6+2)^2)", "d = (4-1) + (6-2)"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "sqrt(3^2 + 4^2) = sqrt(25)",
+        "possibleAnswers": ["sqrt(3^2 + 4^2) = sqrt(25)", "sqrt(3 + 4) = sqrt(7)", "sqrt(9 - 16)"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "5",
+        "possibleAnswers": ["5", "4", "7"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the probability of rolling an even number on a fair six-sided die.",
+    "correctAnswer": "1/2",
+    "possibleAnswers": ["1/2", "1/3", "2/3"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "Favorable outcomes = 3",
+        "possibleAnswers": ["Favorable outcomes = 3", "Favorable outcomes = 2", "Favorable outcomes = 4"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "Total outcomes = 6",
+        "possibleAnswers": ["Total outcomes = 6", "Total outcomes = 3", "Total outcomes = 12"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "3/6 = 1/2",
+        "possibleAnswers": ["3/6 = 1/2", "2/6 = 1/3", "4/6 = 2/3"]
+      }
+    ]
+  },
+  {
+    "question": "How many different ways can 3 people be arranged in a line?",
+    "correctAnswer": "6",
+    "possibleAnswers": ["6", "3", "9"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "3! = 3 * 2 * 1",
+        "possibleAnswers": ["3! = 3 * 2 * 1", "3! = 3 + 2 + 1", "3! = 3 * 3"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "3 * 2 = 6",
+        "possibleAnswers": ["3 * 2 = 6", "3 + 2 = 5", "3 * 3 = 9"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "6",
+        "possibleAnswers": ["6", "3", "9"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the number of ways to choose 2 items from a set of 4 items.",
+    "correctAnswer": "6",
+    "possibleAnswers": ["6", "8", "4"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "C(4,2) = 4! / (2! * 2!)",
+        "possibleAnswers": ["C(4,2) = 4! / (2! * 2!)", "C(4,2) = 4! / 2!", "C(4,2) = 2! / 4!"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "24 / (2 * 2)",
+        "possibleAnswers": ["24 / (2 * 2)", "24 / 2", "12 / 4"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "6",
+        "possibleAnswers": ["6", "8", "4"]
+      }
+    ]
+  },
+  {
+    "question": "A bag contains 3 red balls and 2 blue balls. What is the probability of drawing a red ball?",
+    "correctAnswer": "3/5",
+    "possibleAnswers": ["3/5", "2/5", "1/2"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "Total balls = 3 + 2 = 5",
+        "possibleAnswers": ["Total balls = 3 + 2 = 5", "Total balls = 3 * 2 = 6", "Total balls = 3 - 2 = 1"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "Red balls = 3",
+        "possibleAnswers": ["Red balls = 3", "Red balls = 2", "Red balls = 5"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "3/5",
+        "possibleAnswers": ["3/5", "2/5", "1/2"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the mean of the numbers 4, 6, 8, and 10.",
+    "correctAnswer": "7",
+    "possibleAnswers": ["7", "6", "8"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "4 + 6 + 8 + 10 = 28",
+        "possibleAnswers": ["4 + 6 + 8 + 10 = 28", "4 + 6 + 8 + 10 = 26", "4 + 6 + 8 + 10 = 30"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "28 / 4",
+        "possibleAnswers": ["28 / 4", "28 / 3", "28 / 5"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "7",
+        "possibleAnswers": ["7", "6", "8"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the median of the numbers 3, 7, 9, 11, and 15.",
+    "correctAnswer": "9",
+    "possibleAnswers": ["9", "7", "11"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "The numbers are already sorted",
+        "possibleAnswers": ["The numbers are already sorted", "The numbers must be multiplied", "The numbers must be reversed"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "The middle value is the third number",
+        "possibleAnswers": ["The middle value is the third number", "The middle value is the second number", "The middle value is the fourth number"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "9",
+        "possibleAnswers": ["9", "7", "11"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the sum of the first 5 positive integers.",
+    "correctAnswer": "15",
+    "possibleAnswers": ["15", "10", "20"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "1 + 2 + 3 + 4 + 5",
+        "possibleAnswers": ["1 + 2 + 3 + 4 + 5", "1 * 2 * 3 * 4 * 5", "1 + 2 + 3 + 4"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "3 + 7 + 5",
+        "possibleAnswers": ["3 + 7 + 5", "2 + 6 + 5", "3 * 7 * 5"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "15",
+        "possibleAnswers": ["15", "10", "20"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the value of the expression 2x + 3y when x = 4 and y = 2.",
+    "correctAnswer": "14",
+    "possibleAnswers": ["14", "12", "16"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "2(4) + 3(2)",
+        "possibleAnswers": ["2(4) + 3(2)", "2(2) + 3(4)", "2(4) + 3(4)"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "8 + 6",
+        "possibleAnswers": ["8 + 6", "4 + 6", "8 + 8"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "14",
+        "possibleAnswers": ["14", "12", "16"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the value of 5^2 - 3^2.",
+    "correctAnswer": "16",
+    "possibleAnswers": ["16", "8", "34"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "5^2 = 25",
+        "possibleAnswers": ["5^2 = 25", "5^2 = 10", "5^2 = 15"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "3^2 = 9",
+        "possibleAnswers": ["3^2 = 9", "3^2 = 6", "3^2 = 12"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "25 - 9 = 16",
+        "possibleAnswers": ["25 - 9 = 16", "25 + 9 = 34", "25 - 9 = 14"]
+      }
+    ]
+  },
+  {
+    "question": "Solve the equation 7x = 56.",
+    "correctAnswer": "x = 8",
+    "possibleAnswers": ["x = 8", "x = 7", "x = 9"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "x = 56 / 7",
+        "possibleAnswers": ["x = 56 / 7", "x = 56 * 7", "x = 56 - 7"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "x = 8",
+        "possibleAnswers": ["x = 8", "x = 7", "x = 9"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "7 * 8 = 56",
+        "possibleAnswers": ["7 * 8 = 56", "7 * 7 = 56", "7 * 9 = 56"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the area of a rectangle with length 9 and width 4.",
+    "correctAnswer": "36",
+    "possibleAnswers": ["36", "26", "18"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "A = length * width",
+        "possibleAnswers": ["A = length * width", "A = 2 * (length + width)", "A = length + width"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "A = 9 * 4",
+        "possibleAnswers": ["A = 9 * 4", "A = 2 * (9 + 4)", "A = 9 + 4"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "36",
+        "possibleAnswers": ["36", "26", "18"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the perimeter of a square with side length 6.",
+    "correctAnswer": "24",
+    "possibleAnswers": ["24", "36", "12"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "P = 4 * side",
+        "possibleAnswers": ["P = 4 * side", "P = side^2", "P = 2 * side"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "P = 4 * 6",
+        "possibleAnswers": ["P = 4 * 6", "P = 6 * 6", "P = 2 * 6"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "24",
+        "possibleAnswers": ["24", "36", "12"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the simple interest on 200 dollars at 5% per year for 2 years.",
+    "correctAnswer": "20",
+    "possibleAnswers": ["20", "10", "25"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "I = P * r * t",
+        "possibleAnswers": ["I = P * r * t", "I = P + r + t", "I = P * r / t"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "I = 200 * 0.05 * 2",
+        "possibleAnswers": ["I = 200 * 0.05 * 2", "I = 200 * 0.5 * 2", "I = 200 * 0.05 / 2"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "20",
+        "possibleAnswers": ["20", "10", "25"]
+      }
+    ]
+  },
+  {
+    "question": "A car travels 150 kilometers in 3 hours. Calculate its average speed.",
+    "correctAnswer": "50 km/h",
+    "possibleAnswers": ["50 km/h", "45 km/h", "60 km/h"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "Speed = distance / time",
+        "possibleAnswers": ["Speed = distance / time", "Speed = distance * time", "Speed = time / distance"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "150 / 3",
+        "possibleAnswers": ["150 / 3", "150 * 3", "150 - 3"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "50 km/h",
+        "possibleAnswers": ["50 km/h", "45 km/h", "60 km/h"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the value of sqrt(144).",
+    "correctAnswer": "12",
+    "possibleAnswers": ["12", "14", "10"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "Find a number that multiplied by itself equals 144",
+        "possibleAnswers": ["Find a number that multiplied by itself equals 144", "Find a number that added to itself equals 144", "Find a number that divided by itself equals 144"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "12 * 12 = 144",
+        "possibleAnswers": ["12 * 12 = 144", "14 * 14 = 144", "10 * 10 = 144"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "12",
+        "possibleAnswers": ["12", "14", "10"]
+      }
+    ]
+  },
+  {
+    "question": "Solve the equation x^2 = 49.",
+    "correctAnswer": "x = 7 or x = -7",
+    "possibleAnswers": ["x = 7 or x = -7", "x = 7", "x = 49 or x = -49"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "Take the square root of both sides",
+        "possibleAnswers": ["Take the square root of both sides", "Multiply both sides by 2", "Subtract 49 from both sides"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "x = +/- sqrt(49)",
+        "possibleAnswers": ["x = +/- sqrt(49)", "x = sqrt(49)", "x = +/- 49"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "x = 7 or x = -7",
+        "possibleAnswers": ["x = 7 or x = -7", "x = 7", "x = 49 or x = -49"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the sum of the interior angles of a triangle.",
+    "correctAnswer": "180 degrees",
+    "possibleAnswers": ["180 degrees", "90 degrees", "360 degrees"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "A triangle has 3 interior angles",
+        "possibleAnswers": ["A triangle has 3 interior angles", "A triangle has 2 interior angles", "A triangle has 4 interior angles"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "The sum is always 180 degrees",
+        "possibleAnswers": ["The sum is always 180 degrees", "The sum is always 90 degrees", "The sum is always 360 degrees"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "180 degrees",
+        "possibleAnswers": ["180 degrees", "90 degrees", "360 degrees"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the value of (3 + 5)^2.",
+    "correctAnswer": "64",
+    "possibleAnswers": ["64", "34", "16"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "3 + 5 = 8",
+        "possibleAnswers": ["3 + 5 = 8", "3 + 5 = 7", "3 + 5 = 9"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "8^2 = 8 * 8",
+        "possibleAnswers": ["8^2 = 8 * 8", "8^2 = 8 + 8", "8^2 = 8 * 2"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "64",
+        "possibleAnswers": ["64", "34", "16"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the value of 100 - 4 * 8.",
+    "correctAnswer": "68",
+    "possibleAnswers": ["68", "32", "96"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "4 * 8 = 32",
+        "possibleAnswers": ["4 * 8 = 32", "4 * 8 = 24", "4 * 8 = 36"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "100 - 32",
+        "possibleAnswers": ["100 - 32", "100 + 32", "100 / 32"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "68",
+        "possibleAnswers": ["68", "32", "96"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the value of 3/4 + 1/4.",
+    "correctAnswer": "1",
+    "possibleAnswers": ["1", "1/2", "2"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "The denominators are equal",
+        "possibleAnswers": ["The denominators are equal", "The denominators must be multiplied", "The numerators must be divided"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "(3 + 1) / 4 = 4/4",
+        "possibleAnswers": ["(3 + 1) / 4 = 4/4", "(3 + 1) / 8 = 4/8", "(3 * 1) / 4 = 3/4"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "1",
+        "possibleAnswers": ["1", "1/2", "2"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the value of 2/3 * 3/4.",
+    "correctAnswer": "1/2",
+    "possibleAnswers": ["1/2", "2/7", "3/4"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "(2 * 3) / (3 * 4)",
+        "possibleAnswers": ["(2 * 3) / (3 * 4)", "(2 + 3) / (3 + 4)", "(2 * 4) / (3 * 3)"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "6/12",
+        "possibleAnswers": ["6/12", "5/7", "8/9"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "1/2",
+        "possibleAnswers": ["1/2", "2/7", "3/4"]
+      }
+    ]
+  },
+  {
+    "question": "Calculate the value of 15% of 200.",
+    "correctAnswer": "30",
+    "possibleAnswers": ["30", "15", "45"],
+    "calculationParts": [
+      {
+        "part": 1,
+        "correctAnswer": "15% = 0.15",
+        "possibleAnswers": ["15% = 0.15", "15% = 1.5", "15% = 0.015"]
+      },
+      {
+        "part": 2,
+        "correctAnswer": "0.15 * 200",
+        "possibleAnswers": ["0.15 * 200", "0.15 + 200", "15 * 200"]
+      },
+      {
+        "part": 3,
+        "correctAnswer": "30",
+        "possibleAnswers": ["30", "15", "45"]
+      }
+    ]
+  }
+]

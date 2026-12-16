@@ -19,4 +19,8 @@ public class CheckList {
         return checkList;
     }
 
+    public void addCheckList(AbstractCheckList item){
+        checkList.add(item);
+    }
+
 }

@@ -33,6 +33,19 @@ public class ExamView extends Pane {
         setPickOnBounds(false);
     }
 
+    public void updateExam(Exam exam){
+        this.exam = exam;
+        getChildren().clear();
+        pages.clear();
+        pageSprites.clear();
+
+        createBackground();
+        createCoverSheet(this.exam.getCoverSheet());
+        createAnswerSheets(this.exam.getAnswerSheets());
+        showPage(0); // First page on top.
+        createTurnPageForwardArrow();
+    }
+
     private void createBackground(){
         SpriteSheet backgroundSheet = new SpriteSheet("gameExamViewBackground.png",480,350);
         backgroundSprite = new Sprite(backgroundSheet);
@@ -133,7 +146,7 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
-            TextSprite answer = new TextSprite(font,answerSheets.get(i).getAnswer());
+            TextSprite answer = new TextSprite(font,answerSheets.get(i).getAnswer().getAnswer());
             answer.setFill(Color.BLACK);
             answer.setPosition(280,160);
             pages.get(i+1).getChildren().add(answer);
