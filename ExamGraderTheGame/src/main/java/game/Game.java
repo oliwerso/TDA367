@@ -2,12 +2,15 @@ package game;
 
 import game.controller.ScreenController;
 import game.model.*;
+import game.model.progress.GameProgress;
 import game.service.*;
 import javafx.application.Application;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.image.Image;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class Game extends Application{
 
@@ -19,7 +22,16 @@ public class Game extends Application{
         GameSettings.setScreenHeight((int) bounds.getHeight() - GameSettings.getScreenHeightOffset());
 
         stage.getIcons().add(new Image(getClass().getResourceAsStream("/game/sprites/icon.png")));
-        LevelManager levelManager = new LevelManager();
+
+        GameProgressService gameProgressService = new GameProgressService();
+        GameProgress gameProgress;
+        try {
+            gameProgress = gameProgressService.loadProgress();
+        } catch (IOException e) {
+            throw new RuntimeException("Could not load game progress", e);
+        }
+        LevelManager levelManager = new LevelManager(gameProgress);
+
         ScreenController controller = new ScreenController(stage,levelManager);
         controller.showHomeScreen();
     }

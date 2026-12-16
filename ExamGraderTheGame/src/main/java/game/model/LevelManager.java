@@ -8,17 +8,22 @@ import java.util.Set;
 import com.fasterxml.jackson.databind.jsonschema.SchemaAware;
 import game.model.factory.StudentFactory;
 import game.model.factory.ExamFactory;
+import game.model.progress.GameProgress;
+import game.model.progress.LevelProgress;
 
 
 public class LevelManager {
 
     private List<Level> levels;
     private int amountOfLevels;
+    private final GameProgress gameProgress;
 
-    public LevelManager(){
+    public LevelManager(GameProgress gameProgress){
+        this.gameProgress = gameProgress;
         levels = new ArrayList<>();
         amountOfLevels = 9;
         createLevels();
+        loadProgress();
     }
 
     private void createLevels(){
@@ -65,6 +70,14 @@ public class LevelManager {
     private int calculateLevelResult(int points, int time, int levelNumber){
         // TODO: Specifisera hur gränser för level resultat/ betyg/ stjärnor.
         return 3;
+    }
+
+    private void loadProgress() {
+        for (int i = 1; i <= amountOfLevels; i++) {
+            Level level = getLevel(i);
+            LevelProgress progress = gameProgress.getLevelProgress(i);
+            level.setStars(progress.getBestGrade());
+        }
     }
 
 }
