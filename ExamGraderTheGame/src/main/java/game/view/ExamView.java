@@ -133,7 +133,25 @@ public class ExamView extends Pane {
         pages.get(0).getChildren().add(submittedPages);
 
         // Answered questions report adding to coverSheet
-        // TODO
+        double margin = 18;
+        double posX = 245;
+        List<Boolean> answeredQuestions = coverSheet.getAnsweredQuestions();
+        System.out.println(coverSheet.getAnsweredQuestions());
+        SpriteSheet Cross = new SpriteSheet("gameChecklistViewCheckMark.png",15,15);
+        SpriteSheet blank = new SpriteSheet("blank.png",15,15);
+
+        for(int i = 0; i < answeredQuestions.size(); i++){
+            Sprite sCross = new Sprite(Cross);
+            Sprite sBlank = new Sprite(blank);
+            if(answeredQuestions.get(i)){
+                sCross.setPosition(posX,113);
+            }
+            else{
+                sBlank.setPosition(posX,113);
+            }
+            pages.get(0).getChildren().add(sCross);
+            posX = posX + margin;
+        }
 
     }
 
@@ -158,7 +176,7 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(pageNumber);
 
             // Adding Question number to answerSheet
-            TextSprite questionNr = new TextSprite(font, String.valueOf(answerSheets.get(i).getPageNumber()));
+            TextSprite questionNr = new TextSprite(font, String.valueOf(answerSheets.get(i).getQuestionNumber()));
             questionNr.setFill(Color.BLACK);
             questionNr.setPosition(260,60);
             pages.get(i+1).getChildren().add(questionNr);
