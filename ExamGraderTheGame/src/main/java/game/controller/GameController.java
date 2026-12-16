@@ -4,13 +4,11 @@ import game.model.*;
 import game.model.progress.GameProgress;
 import game.service.Clickable;
 import game.service.Draggable;
-import game.service.GameProgressService;
-import game.service.Sprite;
+import game.model.progress.GameProgressService;
 import game.view.GameView;
 import javafx.scene.paint.Color;
 
 import java.io.IOException;
-import java.sql.Time;
 
 public class GameController {
     private final GameView view;

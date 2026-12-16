@@ -20,7 +20,7 @@ public class LevelManager {
         levels = new ArrayList<>();
         amountOfLevels = 9;
         createLevels();
-        loadProgress();
+        applySavedProgress();
     }
 
     private void createLevels(){
@@ -53,7 +53,7 @@ public class LevelManager {
             levels.get(levelNumber -1).setLocked(false);
     }
     public void updateLevelResult(int levelNumber, int playerScore, int maxScore, int time){
-       // saves and updates the levels' results.
+       // updates the levels' results.
         int grade = calculateLevelResult(playerScore, maxScore, time, levelNumber);
         Level level = getLevel(levelNumber);
 
@@ -84,7 +84,7 @@ public class LevelManager {
         return 3;
     }
 
-    private void loadProgress() {
+    private void applySavedProgress() {
         for (int i = 1; i <= amountOfLevels; i++) {
             Level level = getLevel(i);
             LevelProgress progress = gameProgress.getLevelProgress(i);

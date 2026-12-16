@@ -1,8 +1,9 @@
-package game.service;
+package game.model.progress;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.SerializationFeature;
-import game.model.progress.GameProgress;
+import game.service.ReadJSON;
+import game.service.WriteJSON;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -11,7 +12,8 @@ import java.nio.file.Paths;
 
 public class GameProgressService {
     private final ReadJSON readJSON = new ReadJSON();
-    private final ObjectMapper mapper = new ObjectMapper();
+    private final WriteJSON writeJSON = new WriteJSON();
+
     private final Path savePath = Paths.get(System.getProperty("user.home"), "the-examiner-savefile",
             "game-progress.json");
 
@@ -25,8 +27,6 @@ public class GameProgressService {
     }
 
     public void saveProgress(GameProgress progress) throws IOException {
-        Files.createDirectories(savePath.getParent());
-        mapper.enable(SerializationFeature.INDENT_OUTPUT);
-        mapper.writeValue(savePath.toFile(), progress);
+        writeJSON.saveToFile(savePath, progress);
     }
 }

@@ -1,11 +1,10 @@
 package game.controller;
 
 import game.model.*;
-import game.model.checkItems.CheckList;
 import game.model.factory.ExamFactory;
 import game.model.factory.StudentFactory;
 import game.model.progress.GameProgress;
-import game.service.GameProgressService;
+import game.model.progress.GameProgressService;
 import game.view.*;
 import game.service.CursorSprite;
 import game.service.GameSettings;
@@ -16,13 +15,8 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.shape.Rectangle;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
 
 
 public class ScreenController implements ScreenNavigator{

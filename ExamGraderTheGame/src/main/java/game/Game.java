@@ -3,6 +3,7 @@ package game;
 import game.controller.ScreenController;
 import game.model.*;
 import game.model.progress.GameProgress;
+import game.model.progress.GameProgressService;
 import game.service.*;
 import javafx.application.Application;
 import javafx.geometry.Rectangle2D;
