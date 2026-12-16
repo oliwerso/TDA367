@@ -21,6 +21,7 @@ public class ExamView extends Pane {
     private final Font fontBold;
     private final Font font;
 
+
     public ExamView(Exam exam){
         fontBold = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
         font = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8); // 8px minsta möjliga
@@ -164,10 +165,18 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
-            TextSprite answer = new TextSprite(font,answerSheets.get(i).getAnswer().getAnswer());
-            answer.setFill(Color.BLACK);
-            answer.setPosition(280,160);
-            pages.get(i+1).getChildren().add(answer);
+            String answerText = answerSheets.get(i).getAnswer().getAnswer();
+            answerText = answerText.replace("=>", "\n=>");
+            List<String> lines = wrapText(answerText, font, 500);
+            double y = 80;
+            for (String line : lines) {
+                TextSprite answer = new TextSprite(font, line);
+                answer.setFill(Color.BLACK);
+                answer.setPosition(260, y);
+                pages.get(i+1).getChildren().add(answer);
+
+                y += 16;
+            }
 
             // Adding pageNumber to answerSheet
             TextSprite pageNumber = new TextSprite(font,String.valueOf(answerSheets.get(i).getPageNumber()));
@@ -236,5 +245,35 @@ public class ExamView extends Pane {
 
     public Sprite getTurnPageBackwardSprite() {
         return turnPageBackwardSprite;
+    }
+
+
+    private List<String> wrapText(String text, Font font, double maxWidth) {
+
+        List<String> lines = new ArrayList<>();
+        String[] paragraphs = text.split("\\R");
+
+        for (String paragraph : paragraphs) {
+            String currentLine = "";
+            for (String word : paragraph.split("\\s+")) {
+
+                String candidate = currentLine.isEmpty() ? word : currentLine + " " + word;
+                TextSprite measurement = new TextSprite(font, candidate);
+
+                if (measurement.getLayoutBounds().getWidth() <= maxWidth) {
+                    currentLine = candidate;
+                }
+                else {
+                    if (!currentLine.isEmpty()) {lines.add(currentLine);}
+                    currentLine = word;
+                }
+            }
+
+            if (!currentLine.isEmpty()) {
+                lines.add(currentLine);
+            }
+        }
+
+        return lines;
     }
 }
