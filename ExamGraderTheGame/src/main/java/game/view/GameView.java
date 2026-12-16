@@ -46,7 +46,7 @@ public class GameView extends Pane {
         createPassAndFailStamps();
         crateComputerSprite();
         createLampSprits();
-        createExamPapperStack();
+        createExamPaperStack();
 
         this.checkListView.setVisible(false);
         this.examView.setVisible(false);
@@ -81,7 +81,7 @@ public class GameView extends Pane {
         submitExamButton.setPosition(20,230);
         getChildren().add(submitExamButton);
     }
-    public void createExamPapperStack(){
+    public void createExamPaperStack(){
         SpriteSheet sheet = new SpriteSheet("gameExamPapersSpriteSheet.png",101,130);
         examPapersSprite = new Sprite(sheet);
         examPapersSprite.setPosition(385,100);
