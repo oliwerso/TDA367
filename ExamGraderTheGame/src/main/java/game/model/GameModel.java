@@ -2,13 +2,20 @@ package game.model;
 
 import game.model.checkItems.CheckList;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class GameModel {
 
     private final GameLevel gameLevel;
+    private int currentLevelNumber;
     private int currentExamIndex;
+    PlayerEvaluation playerEvaluation = new PlayerEvaluation();
+    private List<EvaluationResult> evaluationResultList = new ArrayList<>();
 
-    public GameModel(GameLevel gameLevel) {
+    public GameModel(GameLevel gameLevel, int currentLevelNumber) {
         this.gameLevel = gameLevel;
+        this.currentLevelNumber = currentLevelNumber;
         this.currentExamIndex = 0;
     }
 
@@ -21,7 +28,7 @@ public class GameModel {
     }
 
     private ExamTask getCurrentExamTask() {
-        return gameLevel.getExamTasks().get(currentExamIndex);
+        return gameLevel.getExamTask(currentExamIndex);
     }
 
     public boolean nextExam() {
@@ -39,11 +46,26 @@ public class GameModel {
     public int getRemainingExamsAfterCurrent() {
         return getTotalExamCount() - currentExamIndex - 1;
     }
+    public boolean canSubmitCurrentExam() {
+        CheckListEvaluation evaluation = new CheckListEvaluation(getCurrentCheckList());
+        return evaluation.isCheckListComplete() && getPlayerStamp() != null;
+    }
+
+    public void reportExamTaskResult(){
+        EvaluationResult evaluationResult = playerEvaluation.evaluate(getCurrentExamTask());
+        evaluationResultList.add(evaluationResult);
+    }
+    public List<EvaluationResult> getEvaluationResultList(){ return evaluationResultList;}
+
     public StampType getPlayerStamp() {
     return getCurrentExamTask().getPlayerStamp();
 }
 
     public void stampCurrentExam(StampType stampType) {
         getCurrentExamTask().setPlayerStamp(stampType);
+    }
+
+    public int getCurrentLevelNumber() {
+        return currentLevelNumber;
     }
 }

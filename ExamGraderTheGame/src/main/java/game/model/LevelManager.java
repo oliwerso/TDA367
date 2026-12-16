@@ -50,6 +50,9 @@ public class LevelManager {
         if (0<=levelNumber && amountOfLevels > levelNumber)
             levels.get(levelNumber -1).setLocked(false);
     }
+    public void reportLevelResult(int levelNumber, List<EvaluationResult> evaluationResultList){
+        // TODO imorgon...
+    }
 
    // TODO: Skapa jason fil för att spara level resultat. Subtask - läsa skriva till filer.
 

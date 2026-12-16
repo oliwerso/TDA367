@@ -11,16 +11,18 @@ public class GameController {
     private final GameView view;
     private final ScreenNavigator screenNavigator;
     private final GameModel gameModel;
+    private final LevelManager levelManager;
     private final ExamController examController;
     private final CheckListController checkListController;
     private boolean submittingExam = false;
 
-    public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view){
+    public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view,LevelManager levelManager){
         this.screenNavigator = screenNavigator;
         this.gameModel = gameModel;
         this.view = view;
         examController = new ExamController(view.getExamView());
         checkListController = new CheckListController(view.getCheckListView());
+        this.levelManager = levelManager;
         setUpListeners();
         updateExamViewCloseButtonListener();
     }
@@ -61,14 +63,8 @@ public class GameController {
         if (submittingExam) {
             return;
         }
-
-        CheckListEvaluation evaluation = new CheckListEvaluation(gameModel.getCurrentCheckList());
-
         // Check that checklist is complete and exam is stamped
-        if (!evaluation.isCheckListComplete()) {
-            return;
-        }
-        if (gameModel.getPlayerStamp() == null) {
+        if(!gameModel.canSubmitCurrentExam()){
             return;
         }
         submittingExam = true;
@@ -76,6 +72,7 @@ public class GameController {
         // Animate current exam out of the screen
         view.animateExamOut(() -> {
 
+            gameModel.reportExamTaskResult();
             view.updateExamPaperStack(gameModel.getRemainingExamsAfterCurrent(), gameModel.getTotalExamCount());
             // Check if there are more exams
             if (!gameModel.nextExam()) {
@@ -111,6 +108,6 @@ public class GameController {
     }
 
     private void finishGame(){
-        System.out.println("game done");
+        levelManager.reportLevelResult(gameModel.getCurrentLevelNumber(), gameModel.getEvaluationResultList());
     }
 }
