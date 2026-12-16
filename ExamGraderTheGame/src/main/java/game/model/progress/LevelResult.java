@@ -1,6 +1,5 @@
 package game.model.progress;
 
-
 public class LevelResult {
     private int points;
     private int time;
