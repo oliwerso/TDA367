@@ -136,21 +136,16 @@ public class ExamView extends Pane {
         // Answered questions report adding to coverSheet
         double margin = 18;
         double posX = 245;
-        List<Boolean> answeredQuestions = coverSheet.getAnsweredQuestions();
+        List<Boolean> answeredQuestions = List.of(true,false,false,true);
         System.out.println(coverSheet.getAnsweredQuestions());
         SpriteSheet Cross = new SpriteSheet("gameChecklistViewCheckMark.png",15,15);
-        SpriteSheet blank = new SpriteSheet("blank.png",15,15);
 
         for(int i = 0; i < answeredQuestions.size(); i++){
-            Sprite sCross = new Sprite(Cross);
-            Sprite sBlank = new Sprite(blank);
             if(answeredQuestions.get(i)){
+                Sprite sCross = new Sprite(Cross);
                 sCross.setPosition(posX,113);
+                pages.get(0).getChildren().add(sCross);
             }
-            else{
-                sBlank.setPosition(posX,113);
-            }
-            pages.get(0).getChildren().add(sCross);
             posX = posX + margin;
         }
 
