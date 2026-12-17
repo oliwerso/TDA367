@@ -21,6 +21,8 @@ public class GameView extends Pane {
     private Sprite lampLightSprite;
     private Sprite lampSprite;
     private Sprite computerSprite;
+    private Sprite keyboardSprite;
+    private Sprite clockSprite;
     private AnimatedSprite passStampSprite;
     private AnimatedSprite failStampSprite;
     private Sprite stampMarkFail;
@@ -32,6 +34,7 @@ public class GameView extends Pane {
     private Sprite examPapersSprite;
     private boolean lightOn = true;
     private static final int STACK_FRAME_COUNT = 11;
+    private static final Font FONT_BOLD = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
 
     public GameView(ExamView examView, MenuView menuView,CheckListView checkListView){
         this.examView = examView;
@@ -45,6 +48,8 @@ public class GameView extends Pane {
         createCheckListSprite();
         createPassAndFailStamps();
         crateComputerSprite();
+        createKeyBoardSprite();
+        createClockSprite();
         createLampSprits();
         createExamPaperStack();
 
@@ -122,7 +127,7 @@ public class GameView extends Pane {
     private void createCheckListSprite(){
         SpriteSheet sheet = new SpriteSheet("gameChecklist.png",66,56);
         checkListSprite = new Sprite(sheet);
-        checkListSprite.setPosition(120,170);
+        checkListSprite.setPosition(115,195);
         getChildren().add(checkListSprite);
     }
     private void crateComputerSprite(){
@@ -130,6 +135,18 @@ public class GameView extends Pane {
         computerSprite = new Sprite(computerSheet);
         computerSprite.setPosition(10,100-GameSettings.getScreenHeightOffset());
         getChildren().add(computerSprite);
+    }
+    private void createKeyBoardSprite(){
+        SpriteSheet sheet = new SpriteSheet("keyboard.png",140,72);
+        keyboardSprite= new Sprite(sheet);
+        keyboardSprite.setPosition(20,195-GameSettings.getScreenHeightOffset());
+        getChildren().add(keyboardSprite);
+    }
+    private void createClockSprite(){
+        SpriteSheet sheet = new SpriteSheet("clock.png",52,35);
+        clockSprite= new Sprite(sheet);
+        clockSprite.setPosition(310,160-GameSettings.getScreenHeightOffset());
+        getChildren().add(clockSprite);
     }
 
     private void createPassAndFailStamps(){
@@ -248,7 +265,7 @@ public class GameView extends Pane {
         // Play the stamp animation when it hits the paper
         downAnimation.setOnFinished(e -> {
             // shake objects when hit papper
-            Shakeable.shake(penSprite, computerSprite, penHolderSprite,lampLightSprite,lampSprite,examSprite,checkListSprite);
+            Shakeable.shake(penSprite, computerSprite, penHolderSprite,lampLightSprite,lampSprite,examSprite,checkListSprite,clockSprite,keyboardSprite);
             // show stamp mark
             showStampMark(stamptype);
             stamp.play(1, () -> {
@@ -275,6 +292,22 @@ public class GameView extends Pane {
 
         slideDown.play();
         resetStampMarks();
+    }
+
+    public void showErrorMessage(String errorMessage){
+        TextSprite errorText = new TextSprite(FONT_BOLD, errorMessage);
+        errorText.setPosition(200, 100);
+        errorText.setFill(Color.RED);
+        errorText.setOutline(Color.BLACK);
+
+        getChildren().add(errorText);
+
+        PauseTransition pause = new PauseTransition(Duration.seconds(2));
+
+        pause.setOnFinished(event -> getChildren().remove(errorText));
+
+        pause.play();
+
     }
 
     public void resetExamSprite() {
