@@ -13,8 +13,8 @@ public class GameLevel {
         this.examTasks = List.copyOf(examTasks);
     }
     
-    public Level getLevel() {
-        return  level;
+    public int getLevelNumber(){
+        return level.getLevelNumber();
     }
 
     public List<ExamTask> getExamTasks() {

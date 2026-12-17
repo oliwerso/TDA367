@@ -8,14 +8,12 @@ import java.util.List;
 public class GameModel {
 
     private final GameLevel gameLevel;
-    private int currentLevelNumber;
     private int currentExamIndex;
     PlayerEvaluation playerEvaluation = new PlayerEvaluation();
     private List<EvaluationResult> evaluationResultList = new ArrayList<>();
 
-    public GameModel(GameLevel gameLevel, int currentLevelNumber) {
+    public GameModel(GameLevel gameLevel) {
         this.gameLevel = gameLevel;
-        this.currentLevelNumber = currentLevelNumber;
         this.currentExamIndex = 0;
     }
 
@@ -71,6 +69,6 @@ public class GameModel {
     }
 
     public int getCurrentLevelNumber() {
-        return currentLevelNumber;
+        return gameLevel.getLevelNumber();
     }
 }
