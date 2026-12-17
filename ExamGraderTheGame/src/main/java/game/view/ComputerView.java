@@ -5,12 +5,21 @@ import game.service.*;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
 public class ComputerView extends Pane {
     private Sprite backgroundSprite;
     private Sprite computer;
     private Sprite closeButton;
     private ScrollWindow window;
     private Sprite mouse;
+    private Font font = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf", 8, 8, 8);
+    private Font fontBold = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf", 8, 8, 8);
+    private final Map<String, TextSprite> codeSprites = new LinkedHashMap<>();
+    private TextSprite searchText;
+    private Sprite searchBar;
 
     public ComputerView(){
         createBackground();
@@ -41,15 +50,18 @@ public class ComputerView extends Pane {
         window = new ScrollWindow(windowBackground, 0);
         window.setPosition(117, 85 - GameSettings.getScreenHeightOffset());
 
-        Font font = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf", 8,8,8);
-        for (int i = 0; i <= 50; i++){
-            TextSprite text = new TextSprite(font, "TDA367-122-085");
-            text.setFill(Color.BLACK);
-            window.add(text, 4, 4 + i*12);
-        }
+        searchText = new TextSprite(fontBold, "Search: _");
+        searchText.setFill(Color.BLACK);
+        searchText.setPosition(121, 92 - GameSettings.getScreenHeightOffset());
+
+        SpriteSheet searchBarSheet = new SpriteSheet("SearchBar.png", 259, 24);
+        searchBar = new Sprite(searchBarSheet);
+        searchBar.setPosition(117, 85 - GameSettings.getScreenHeightOffset());
 
         getChildren().add(window);
         getChildren().add(window.getLayer());
+        getChildren().add(searchBar);
+        getChildren().add(searchText);
         getChildren().add(computer);
         getChildren().add(closeButton);
     }
@@ -79,5 +91,34 @@ public class ComputerView extends Pane {
 
     public Sprite getMouse() {
         return mouse;
+    }
+
+    public Sprite getSearchBar() { return searchBar; }
+
+    public TextSprite getSearchText() {
+        return searchText;
+    }
+
+    public void setCodes(List<String> codes) {
+        codeSprites.clear();
+        for (String code : codes) {
+            TextSprite sprite = new TextSprite(font, code);
+            sprite.setFill(Color.BLACK);
+            codeSprites.put(code, sprite);
+        }
+        showCodes(codes);
+    }
+
+    public void showCodes(List<String> visible) {
+        window.clear();                                           // also scrolls back to the top
+        int row = 0;
+        for (String code : visible) {
+            window.add(codeSprites.get(code), 4, 28 + row * 12);
+            row++;
+        }
+    }
+
+    public void setSearchText(String query) {
+        searchText.setText("Search: " + query + "_");
     }
 }

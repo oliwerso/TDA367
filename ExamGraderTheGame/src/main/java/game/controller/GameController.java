@@ -10,6 +10,8 @@ import game.service.Sprite;
 import game.view.GameView;
 import javafx.scene.paint.Color;
 
+import java.util.List;
+
 public class GameController {
     private final GameView view;
     private final ScreenNavigator screenNavigator;
@@ -25,7 +27,59 @@ public class GameController {
         this.view = view;
         examController = new ExamController(view.getExamView());
         checkListController = new CheckListController(view.getCheckListView());
-        computerController = new ComputerController(view.getComputerView(), view::closeComputerView);
+        List<String> codes = List.of(
+                "ABCDEF482-731M-56",
+                "ABCDEF195-824X-39",
+                "ABCDEF637-291P-84",
+                "ABCDEF853-416R-27",
+                "ABCDEF204-958L-63",
+                "ABCDEF719-362N-45",
+                "ABCDEF581-047T-92",
+                "ABCDEF326-815K-18",
+                "ABCDEF943-572D-71",
+                "ABCDEF168-439V-25",
+                "ABCDEF572-183A-47",
+                "ABCDEF831-624B-91",
+                "ABCDEF409-752C-36",
+                "ABCDEF267-918D-54",
+                "ABCDEF694-305E-82",
+                "ABCDEF125-847F-19",
+                "ABCDEF758-291G-63",
+                "ABCDEF346-570H-28",
+                "ABCDEF912-438J-75",
+                "ABCDEF583-126K-41",
+                "ABCDEF471-859L-32",
+                "ABCDEF829-304M-67",
+                "ABCDEF156-972N-83",
+                "ABCDEF738-415P-29",
+                "ABCDEF294-681Q-50",
+                "ABCDEF615-237R-94",
+                "ABCDEF903-568S-17",
+                "ABCDEF427-193T-68",
+                "ABCDEF861-745U-23",
+                "ABCDEF350-926V-81",
+                "ABCDEF782-514W-46",
+                "ABCDEF139-867X-92",
+                "ABCDEF546-320Y-15",
+                "ABCDEF978-641Z-73",
+                "ABCDEF213-795A-48",
+                "ABCDEF684-152B-30",
+                "ABCDEF395-827C-64",
+                "ABCDEF720-469D-11",
+                "ABCDEF148-953E-87",
+                "ABCDEF567-214F-39",
+                "ABCDEF832-670G-52",
+                "ABCDEF406-318H-96",
+                "ABCDEF951-742J-24",
+                "ABCDEF278-536K-70",
+                "ABCDEF643-189L-35",
+                "ABCDEF517-864M-62",
+                "ABCDEF390-251N-98",
+                "ABCDEF764-923P-14",
+                "ABCDEF185-407Q-56",
+                "ABCDEF629-315R-83"
+        );
+        computerController = new ComputerController(view.getComputerView(), codes,view::closeComputerView);
         setUpListeners();
     }
 
