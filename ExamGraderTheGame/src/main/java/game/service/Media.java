@@ -8,7 +8,9 @@ import java.util.Map;
 
 public class Media {
 
+    private static double masterVolume = 1;
     private static final Map<String, MediaPlayer> players = new HashMap<>();
+    private static final Map<String, Double> baseVolumes = new HashMap<>();
 
     private Media() {}
 
@@ -31,43 +33,41 @@ public class Media {
             players.put(name, player);
         }
 
+        player.setVolume(baseVolumes.getOrDefault(name, 1.0) * masterVolume);   // new sounds respect the master volume
         player.stop();
         player.setCycleCount(cycleCount);
         player.play();
     }
 
-    public static void stop(String name) {
-        MediaPlayer player = players.get(name);
-
-        if (player != null)
-            player.stop();
-    }
-
-    public static void pause(String name) {
-        MediaPlayer player = players.get(name);
-
-        if (player != null)
-            player.pause();
-    }
-
-    public static void resume(String name) {
-        MediaPlayer player = players.get(name);
-
-        if (player != null)
-            player.play();
-    }
+    // stop, pause and resume stay as they are
 
     public static void setVolume(String name, double volume) {
-        MediaPlayer player = players.get(name);
+        double base = Math.clamp(volume, 0, 1);
+        baseVolumes.put(name, base);
 
+        MediaPlayer player = players.get(name);
         if (player != null)
-            player.setVolume(Math.clamp(volume, 0, 1));
+            player.setVolume(base * masterVolume);
     }
 
     public static void unload(String name) {
         MediaPlayer player = players.remove(name);
+        baseVolumes.remove(name);
 
         if (player != null)
             player.dispose();
+    }
+
+    public static void setMasterVolume(double volume){
+        masterVolume = Math.clamp(volume, 0, 1);
+
+        for (Map.Entry<String, MediaPlayer> entry : players.entrySet()) {
+            double base = baseVolumes.getOrDefault(entry.getKey(), 1.0);
+            entry.getValue().setVolume(base * masterVolume);
+        }
+    }
+
+    public static double getMasterVolume(){
+        return masterVolume;
     }
 }

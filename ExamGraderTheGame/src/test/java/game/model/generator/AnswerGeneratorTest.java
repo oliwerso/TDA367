@@ -13,7 +13,7 @@ class AnswerGeneratorTest {
 
     @Test
     void getRandomQuestion_returnsAQuestionLoadedFromResource() {
-        Question question = new AnswerGenerator().getRandomQuestion();
+        Question question = new AnswerGenerator("game/questions.json").getRandomQuestion();
 
         assertNotNull(question);
         assertNotNull(question.getQuestion());
@@ -25,7 +25,7 @@ class AnswerGeneratorTest {
     @Test
     void createAnswer_choosesAnAllowedAnswerForEveryCalculationPart() {
         Question question = questionWithTwoParts();
-        AnswerGenerator generator = new AnswerGenerator();
+        AnswerGenerator generator = new AnswerGenerator("game/questions.json");
 
         for (int attempt = 0; attempt < 30; attempt++) {
             Answer answer = generator.createAnswer(question);
@@ -50,7 +50,7 @@ class AnswerGeneratorTest {
         Question question = new Question();
         question.setCalculationParts(List.of(part));
 
-        Answer answer = new AnswerGenerator().createAnswer(question);
+        Answer answer = new AnswerGenerator("game/questions.json").createAnswer(question);
 
         assertEquals("only-option", answer.getAnswer());
         assertTrue(answer.getIsCorrect());
