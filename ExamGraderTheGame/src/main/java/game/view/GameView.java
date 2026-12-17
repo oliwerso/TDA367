@@ -296,18 +296,15 @@ public class GameView extends Pane {
 
     public void showErrorMessage(String errorMessage){
         TextSprite errorText = new TextSprite(FONT_BOLD, errorMessage);
-        errorText.setPosition(200, 100);
+        errorText.setPosition(100, 250);
         errorText.setFill(Color.RED);
-        errorText.setOutline(Color.BLACK);
-
+        errorText.setOutline(Color.WHITE);
         getChildren().add(errorText);
 
         PauseTransition pause = new PauseTransition(Duration.seconds(2));
-
         pause.setOnFinished(event -> getChildren().remove(errorText));
 
         pause.play();
-
     }
 
     public void resetExamSprite() {
