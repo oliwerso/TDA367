@@ -76,7 +76,7 @@ public class ScreenController implements ScreenNavigator{
 
         GameView gameView = new GameView(new ExamView(gameModel.getCurrentExam()),new MenuView(),new CheckListView(gameModel.getCurrentCheckList()));
 
-        GameController gameController = new GameController(this,gameModel,gameView);
+        GameController gameController = new GameController(this,gameModel,gameView, levelManager);
 
         show(gameView);
     }
