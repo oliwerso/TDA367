@@ -1,10 +1,26 @@
 package game.model.checkItems;
 
-/// TODO EJ KLAR, kolla gentemot fil innehållande alla anomymakoder om finns
+import game.model.AnswerSheet;
+import game.model.Exam;
+
+
 public class CheckAnonymousCode extends AbstractCheckList {
+    private final Exam exam;
+    private final String studentID;
+
+    public CheckAnonymousCode(Exam exam, String studentID) {
+        this.exam = exam;
+        this.studentID = studentID;
+    }
+
     @Override
     public boolean check() {
-        return false;
+        for (AnswerSheet sheet : exam.getAnswerSheets()) {
+            if (!studentID.equals(sheet.getAnonymousCode())){
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
