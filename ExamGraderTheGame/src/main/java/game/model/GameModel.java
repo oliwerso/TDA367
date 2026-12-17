@@ -2,6 +2,7 @@ package game.model;
 
 import game.model.checkItems.CheckList;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class GameModel {
@@ -40,5 +41,14 @@ public class GameModel {
 
         public List<Student> getStudents(){
             return students;
+        }
+
+        public List<String> getStudentAsStrings(){
+            List<String> codesAndNames = new ArrayList<>();
+            for(Student student : getStudents()){
+                codesAndNames.add(student.getId() + "  -  " + student.getName());
+            }
+
+            return codesAndNames;
         }
 }
