@@ -118,7 +118,6 @@ public class GameController {
         stopWatch.stop();
         int playerScore = gameModel.getPlayerScore();
         int maxScore = gameModel.getMaxScore();
-        // TODO rapportera spelarens faktiska tid
         levelManager.reportLevelResult(gameModel.getCurrentLevelNumber(),playerScore,maxScore, stopWatch.getTimeElapsedSeconds());
     }
 }
