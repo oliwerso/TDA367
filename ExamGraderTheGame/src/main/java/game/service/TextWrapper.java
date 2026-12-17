@@ -26,7 +26,7 @@ public class TextWrapper {
                         ? word
                         : currentLine + " " + word;
 
-                // Does the complete word fit on the current line?
+                // Check if the complete word fits in the current line
                 if (getTextWidth(candidate, font) <= maxWidth) {
                     currentLine = candidate;
                     continue;
@@ -38,7 +38,7 @@ public class TextWrapper {
                     currentLine = "";
                 }
 
-                // Does the word fit on an empty line?
+                // check if the word fits by itself on an empty line
                 if (getTextWidth(word, font) <= maxWidth) {
                     currentLine = word;
                 } else {
@@ -75,7 +75,7 @@ public class TextWrapper {
 
             String candidate = currentPart + c;
 
-            // Reserve space for a hyphen if the word continues
+            // Reserve space for a dash if the word continues
             if (getTextWidth(candidate + "-", font) <= maxWidth) {
                 currentPart = candidate;
             } else {
