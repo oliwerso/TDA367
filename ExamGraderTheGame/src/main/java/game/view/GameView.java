@@ -82,7 +82,7 @@ public class GameView extends Pane {
         getChildren().add(submitExamButton);
     }
     public void createExamPaperStack(){
-        SpriteSheet sheet = new SpriteSheet("gameExamPapersSpriteSheet.png",101,130);
+        SpriteSheet sheet = new SpriteSheet("gameExamPapersSheet.png",101,130);
         examPapersSprite = new Sprite(sheet);
         examPapersSprite.setPosition(385,100);
         getChildren().add(examPapersSprite);
