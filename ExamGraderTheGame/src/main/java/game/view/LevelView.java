@@ -14,6 +14,7 @@ import java.util.List;
 public class LevelView extends Pane {
     private List<Sprite> levelCirkelSprites;
     private ScrollPane scrollPane;
+    private Sprite returnHomeButton;
     private Pane levelContent;
 
     public LevelView() {
@@ -35,6 +36,7 @@ public class LevelView extends Pane {
         enableHorizontalScrolling();
 
         getChildren().add(scrollPane);
+        createReturnHomeButton();
 
     }
 
@@ -66,15 +68,21 @@ public class LevelView extends Pane {
             levelContent.getChildren().add(levelCirkelSprites.get(i));
         }
     }
+    private void createReturnHomeButton(){
+        SpriteSheet sheet = new SpriteSheet("levelReturnHomeButton.png",30,30);
+        returnHomeButton = new Sprite(sheet);
+        returnHomeButton.setPosition(6,6);
+        getChildren().add(returnHomeButton);
+    }
     public List<Sprite> getLevelCirkelSprites(){
         return levelCirkelSprites;
     }
     public Sprite getLevelCircle(int index){
         return levelCirkelSprites.get(index);
     }
+    public Sprite getReturnHomeButton(){return returnHomeButton;}
 
     private void enableHorizontalScrolling() {
-
         scrollPane.addEventFilter(ScrollEvent.SCROLL, event -> {
 
             double delta = event.getDeltaX();
@@ -86,9 +94,7 @@ public class LevelView extends Pane {
             }
 
             double contentWidth = levelContent.getBoundsInLocal().getWidth();
-
             double viewportWidth = scrollPane.getViewportBounds().getWidth();
-
             double scrollRange = contentWidth - viewportWidth;
 
             if (scrollRange <= 0) return;

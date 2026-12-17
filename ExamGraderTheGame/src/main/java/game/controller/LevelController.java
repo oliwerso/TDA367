@@ -20,6 +20,7 @@ public class LevelController {
     }
 
     public void setUpListeners(){
+        Clickable.enable(view.getReturnHomeButton(),screenNavigator::showHomeScreen,Color.WHITE);
         for (Level level: levelManager.getLevels()) {
             if(!level.getIsLocked()){
                 Clickable.enable(view.getLevelCircle(level.getLevelNumber()-1), () -> screenNavigator.showGameScreen(level.getLevelNumber()), Color.WHITE);
