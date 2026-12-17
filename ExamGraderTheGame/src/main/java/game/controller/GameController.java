@@ -28,8 +28,7 @@ public class GameController {
         examController = new ExamController(view.getExamView());
         checkListController = new CheckListController(view.getCheckListView());
 
-        String key = "This is the answerkey!";
-        computerController = new ComputerController(view.getComputerView(), gameModel.getStudentAsStrings(), key,view::closeComputerView);
+        computerController = new ComputerController(view.getComputerView(), gameModel.getStudentAsStrings(), gameModel.getQuestionsAsString(), view::closeComputerView);
         setUpListeners();
     }
 

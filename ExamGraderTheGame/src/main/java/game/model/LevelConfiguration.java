@@ -24,7 +24,7 @@ public class LevelConfiguration {
 
     private final StudentFactory studentFactory;
     private final ExamFactory examFactory;
-
+    private List<Question> questions;
    
     public LevelConfiguration(StudentFactory studentFactory, ExamFactory examFactory) {
         this.studentFactory = studentFactory;
@@ -35,7 +35,7 @@ public class LevelConfiguration {
         AnswerGenerator questionGenerator =
                 new AnswerGenerator("game/questions.json");
 
-        List<Question> questions = new ArrayList<>();
+        questions = new ArrayList<>();
 
         for (int i = 0; i < 4; i++) {
             questions.add(
@@ -128,6 +128,10 @@ public class LevelConfiguration {
         Collections.shuffle(students);
 
         return students;
+    }
+
+    public List<Question> getQuestions(){
+        return questions;
     }
 
 }
