@@ -54,7 +54,7 @@ public class LevelManager {
     }
     public void updateLevelResult(int levelNumber, int playerScore, int maxScore, int time){
        // updates the levels' results.
-        int grade = calculateLevelResult(playerScore, maxScore, time, levelNumber);
+        Grade grade = calculateLevelResult(playerScore, maxScore, time, levelNumber);
         Level level = getLevel(levelNumber);
 
         LevelProgress levelProgress = gameProgress.getLevelProgress(levelNumber);
@@ -62,7 +62,7 @@ public class LevelManager {
         levelProgress.updateGrade(grade);
         level.setGrade(levelProgress.getBestGrade());
 
-        if (grade >= 3 && levelNumber < amountOfLevels){
+        if (grade.getValue() >= 3 && levelNumber < amountOfLevels){
             unLockLevel(levelNumber + 1);
         }
     }
@@ -79,9 +79,9 @@ public class LevelManager {
         return money;
     }
 
-    private int calculateLevelResult(int points, int maxscore, int time, int levelNumber){
+    private Grade calculateLevelResult(int points, int maxscore, int time, int levelNumber){
         // TODO: Specifisera hur gränser för level resultat/ betyg/ stjärnor.
-        return 3;
+        return Grade.GRADE_3;
     }
 
     private void applySavedProgress() {
@@ -90,7 +90,7 @@ public class LevelManager {
             LevelProgress progress = gameProgress.getLevelProgress(i);
             level.setGrade(progress.getBestGrade());
 
-            if (progress.getBestGrade() > 2 && i < amountOfLevels) {
+            if (progress.getBestGrade() != Grade.GRADE_U && i < amountOfLevels) {
                 getLevel(i + 1).setLocked(false);
             }
         }

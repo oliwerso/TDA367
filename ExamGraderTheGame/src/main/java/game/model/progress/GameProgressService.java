@@ -1,7 +1,5 @@
 package game.model.progress;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import game.service.ReadJSON;
 import game.service.WriteJSON;
 

@@ -6,7 +6,7 @@ import java.util.Set;
 
 public class Level {
     private boolean isLocked;
-    private int grade = 0;
+    private Grade grade;
     private int levelNumber;
     private int time;
     private int numberOfExams;
@@ -27,7 +27,7 @@ public class Level {
     }
 //getters
     public boolean getIsLocked() {return isLocked;}
-    public int getGrade() {return grade;}
+    public Grade getGrade() {return grade;}
     public int getLevelNumber() {return levelNumber;}
     public int getTime() {return time;}
     public int getNumberOfExams() {
@@ -39,7 +39,7 @@ public class Level {
     public Set<RandomizationType> getCheckListContent(){return new HashSet<>(checkListContent);}
     //setters
     public void setTime(int time) {this.time = time;}
-    public void setGrade(int stars) {this.grade = grade;}
+    public void setGrade(Grade grade) {this.grade = grade;}
     public void setLevelNumber(int levelNumber) {this.levelNumber = levelNumber;}
     public void setLocked(boolean locked) {isLocked = locked;}
     public void setNumberOfExams(int numberOfExams) {

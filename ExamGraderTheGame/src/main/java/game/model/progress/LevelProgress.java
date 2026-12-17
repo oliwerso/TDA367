@@ -1,22 +1,24 @@
 package game.model.progress;
 
+import game.model.Grade;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class LevelProgress {
     private List<LevelResult> bestResults;
-    private int bestGrade;
+    private Grade bestGrade;
 
     public LevelProgress() {
         this.bestResults = new ArrayList<>();
-        this.bestGrade = 0;
+        this.bestGrade = Grade.GRADE_U;
     }
 
     public List<LevelResult> getBestResults() {return bestResults;}
     public void setBestResults(List<LevelResult> bestResults) {this.bestResults = bestResults;}
 
-    public int getBestGrade() {return bestGrade;}
-    public void setBestGrade(int bestGrade) {this.bestGrade = bestGrade;}
+    public Grade getBestGrade() {return bestGrade;}
+    public void setBestGrade(Grade bestGrade) {this.bestGrade = bestGrade;}
 
 
     public void addResult(int points, int time) {
@@ -36,8 +38,8 @@ public class LevelProgress {
         }
     }
 
-    public void updateGrade(int grade) {
-        if (grade > bestGrade) {
+    public void updateGrade(Grade grade) {
+        if (grade.getValue() > bestGrade.getValue()) {
             bestGrade = grade;
         }
     }
