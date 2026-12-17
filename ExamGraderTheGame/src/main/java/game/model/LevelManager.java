@@ -35,6 +35,9 @@ public class LevelManager {
         levels.add(new Level(9,true, ExamType.MATH,13,10, Set.of(),checkListContent));
 
     }
+    public List<Level> getLevels(){
+        return levels;
+    }
 
     public Level getLevel(int levelNumber){
         if (levelNumber >= 1  &&  levelNumber <= amountOfLevels){  return levels.get(levelNumber -1);}
