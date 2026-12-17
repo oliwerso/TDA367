@@ -4,7 +4,7 @@ package game.service;
 public class StopWatch {
     private long startTime;
     private long elapsedTime;
-    private Boolean running;
+    private boolean running;
 
     public void start(){
         if (!running) {
