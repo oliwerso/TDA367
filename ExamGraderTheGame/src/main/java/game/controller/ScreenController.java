@@ -70,9 +70,9 @@ public class ScreenController implements ScreenNavigator{
 
         Level level = levelManager.getLevel(levelNumber);
 
-        GameLevel gameLevel = levelConfiguration.configureLevel(level); // Creates a Gamelevel from Level object structure.
-
-        GameModel gameModel = new GameModel(gameLevel);
+        GameLevel gameLevel = levelConfiguration.configureLevel(level);// Creates a Gamelevel from Level object structure.
+        List<Student> students = levelConfiguration.generateStudentsForComputer(gameLevel);
+        GameModel gameModel = new GameModel(gameLevel,students);
 
         GameView gameView = new GameView(new ExamView(gameModel.getCurrentExam()),new MenuView(),new CheckListView(gameModel.getCurrentCheckList()), new ComputerView());
 

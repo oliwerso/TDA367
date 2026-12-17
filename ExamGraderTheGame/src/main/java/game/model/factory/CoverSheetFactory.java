@@ -29,7 +29,9 @@ public class CoverSheetFactory {
         String stuId = this.generateStudentId(RSTypes, student.getId(), courseCode);
         LocalDate date = this.generateDate(RSTypes, level);
 
-        return new CoverSheet(answeredQuestion, sheetsAmount, invApproval, stuApproval, stuId, date);
+        student.setId(stuId);
+
+        return new CoverSheet(answeredQuestion, sheetsAmount, invApproval, stuApproval, student, date);
     }
 
     //Generating methods

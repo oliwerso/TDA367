@@ -13,11 +13,8 @@ import game.model.checkItems.CheckStudentApproval;
 import game.service.ReadJSON;
 import com.fasterxml.jackson.core.type.TypeReference;
 import java.io.IOException;
-import java.util.Collections;
+import java.util.*;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
 
 import game.model.generator.AnswerGenerator;
 import game.model.factory.StudentFactory;
@@ -111,6 +108,26 @@ public class LevelConfiguration {
             }       
         }
         return checkList;
+    }
+
+    public List<Student> generateStudentsForComputer(GameLevel gameLevel){
+        Set<Student> studentSet = new HashSet<>();
+        for(ExamTask task: gameLevel.getExamTasks()){
+            Student student = task.getExam().getCoverSheet().getStudent();
+            studentSet.add(student);
+        }
+        for (int i = 0; i<25; i++){
+           String examCategory = CategoryGenerator.generate(ExamType.MATH);
+           String examCategory1 = CategoryGenerator.generate(ExamType.PROGRAMMING);
+           Student student1 =  studentFactory.createStudent(examCategory);
+           Student student2 = studentFactory.createStudent(examCategory1);
+           studentSet.add(student1);
+           studentSet.add(student2);
+        }
+        List<Student> students = new ArrayList<>(studentSet);
+        Collections.shuffle(students);
+
+        return students;
     }
 
 }

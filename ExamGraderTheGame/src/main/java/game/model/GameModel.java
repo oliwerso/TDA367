@@ -2,13 +2,17 @@ package game.model;
 
 import game.model.checkItems.CheckList;
 
+import java.util.List;
+
 public class GameModel {
 
         private final GameLevel gameLevel;
         private int currentExamIndex;
+        private final List<Student> students;
 
-        public GameModel(GameLevel gameLevel) {
+        public GameModel(GameLevel gameLevel, List<Student> students) {
             this.gameLevel = gameLevel;
+            this.students = students;
             this.currentExamIndex = 0;
         }
 
@@ -32,5 +36,9 @@ public class GameModel {
 
         public boolean hasMoreExams() {
             return currentExamIndex < gameLevel.getExamTasks().size() - 1;
+        }
+
+        public List<Student> getStudents(){
+            return students;
         }
 }
