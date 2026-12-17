@@ -50,19 +50,21 @@ public class GameController {
         //Submit exam clicked
         Clickable.enable(view.getSubmitExamButton(),this::updateCurrentExam, Color.WHITE);
         //menu clicked
-        Clickable.enable(view.getMenuButton(), view::createMenuView,Color.WHITE);
+        Clickable.enable(view.getMenuButton(), () -> {stopWatch.pause(); view.createMenuView(); },Color.WHITE);
         // in menu, Continue clicked
-        Clickable.enable(view.getMenuView().getContinueButton(),view::closeMenuView, Color.WHITE);
+        Clickable.enable(view.getMenuView().getContinueButton(),() -> {stopWatch.resume(); view.closeMenuView();}, Color.WHITE);
         // in menu, levels clicked
         Clickable.enable(view.getMenuView().getLevelButton(), screenNavigator::showLevelScreen, Color.WHITE); // Behöver mer logik bakom
         // in menu, quit clicked
         Clickable.enable(view.getMenuView().getQuitButton(), screenNavigator::showHomeScreen,Color.WHITE); // Behöver mer logik
     }
+
     private void updateExamViewCloseButtonListener(){
         // ExamView closeButton clicked - close examView and checklistView
         Clickable.enable(view.getExamView().getCloseViewButton(), view::closeExamAndCheckList, Color.WHITE);
 
     }
+
 
     private void updateCurrentExam() {
 
