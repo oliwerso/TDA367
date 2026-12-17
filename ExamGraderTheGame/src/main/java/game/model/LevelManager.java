@@ -46,7 +46,7 @@ public class LevelManager {
         if (0<=levelNumber && amountOfLevels > levelNumber)
             levels.get(levelNumber -1).setLocked(false);
     }
-    public void reportLevelResult(int levelNumber, int playerScore, int maxScore, Time time){
+    public void reportLevelResult(int levelNumber, int playerScore, int maxScore, long time){
        // TODO save and show player there result.
 
     }

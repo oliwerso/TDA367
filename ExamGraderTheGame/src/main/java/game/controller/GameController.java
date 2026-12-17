@@ -4,6 +4,7 @@ import game.model.*;
 import game.service.Clickable;
 import game.service.Draggable;
 import game.service.Sprite;
+import game.service.StopWatch;
 import game.view.GameView;
 import javafx.scene.paint.Color;
 
@@ -16,9 +17,12 @@ public class GameController {
     private final LevelManager levelManager;
     private final ExamController examController;
     private final CheckListController checkListController;
+    private final StopWatch stopWatch;
     private boolean submittingExam = false;
 
     public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view,LevelManager levelManager){
+        this.stopWatch = new StopWatch();
+        stopWatch.start();
         this.screenNavigator = screenNavigator;
         this.gameModel = gameModel;
         this.view = view;
@@ -109,9 +113,10 @@ public class GameController {
     }
 
     private void finishGame(){
+        stopWatch.stop();
         int playerScore = gameModel.getPlayerScore();
         int maxScore = gameModel.getMaxScore();
         // TODO rapportera spelarens faktiska tid
-        levelManager.reportLevelResult(gameModel.getCurrentLevelNumber(),playerScore,maxScore, new Time(0));
+        levelManager.reportLevelResult(gameModel.getCurrentLevelNumber(),playerScore,maxScore, stopWatch.getTimeElapsedSeconds());
     }
 }
