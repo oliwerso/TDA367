@@ -159,9 +159,9 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
-            String answerText = "mjsifjigkjarhngr uiogah wruign jaer ngje njae gjarneguinreognaeog                  aio ngo rjaogjieajaojiaj ipooj iojat jia jtjaoijtoijtioajtio";
+            String answerText = answerSheets.get(i).getAnswer().getAnswer();
             answerText = answerText.replace("=>", "\n=>");
-            List<String> lines = wrapText(answerText, font,  400);
+            List<String> lines = wrapText(answerText, font,  450);
             double y = 80;
             for (String line : lines) {
                 TextSprite answer = new TextSprite(font, line);
@@ -274,28 +274,4 @@ public class ExamView extends Pane {
 
     }
 
-    private List<String> splitLongWord(String word, double maxWidth) {
-        List<String> parts = new ArrayList<>();
-        String currentPart = "";
-
-        for (char c : word.toCharArray()) {
-            String candidate = currentPart + c;
-
-            if (getTextWidth(candidate) <= maxWidth) {
-                currentPart = candidate;
-            } else {
-                if (!currentPart.isEmpty()) {
-                    parts.add(currentPart);
-                }
-
-                currentPart = String.valueOf(c);
-            }
-        }
-
-        if (!currentPart.isEmpty()) {
-            parts.add(currentPart);
-        }
-
-        return parts;
-    }
 }
