@@ -21,11 +21,11 @@ public class LevelProgress {
     public void setBestGrade(Grade bestGrade) {this.bestGrade = bestGrade;}
 
 
-    public void addResult(int points, int time) {
+    public void addResult(double points, int time) {
         bestResults.add(new LevelResult(points, time));
 
         bestResults.sort((result1, result2) -> {
-            int pointsComparison = Integer.compare(result2.getPoints(), result1.getPoints());
+            int pointsComparison = Double.compare(result2.getPoints(), result1.getPoints());
 
             if (pointsComparison != 0) {
                 return pointsComparison;

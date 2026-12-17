@@ -12,7 +12,7 @@ public class GameProgress {
         this.levels = new HashMap<>();
 
         for (int i = 1; i <= 9; i++) {
-            levels.put(String.valueOf(i), new LevelProgress());
+            levels.put("level" + i, new LevelProgress());
         }
     }
 

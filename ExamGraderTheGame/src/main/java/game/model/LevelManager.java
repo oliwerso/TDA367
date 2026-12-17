@@ -53,35 +53,48 @@ public class LevelManager {
             levels.get(levelNumber -1).setLocked(false);
     }
     public void updateLevelResult(int levelNumber, int playerScore, int maxScore, int time){
-       // updates the levels' results.
-        Grade grade = calculateLevelResult(playerScore, maxScore, time, levelNumber);
+        Grade grade = calculateGrade(playerScore, maxScore);
         Level level = getLevel(levelNumber);
 
         LevelProgress levelProgress = gameProgress.getLevelProgress(levelNumber);
-        levelProgress.addResult(playerScore, time);
+        levelProgress.addResult(calculatePoints(playerScore, maxScore), time);
         levelProgress.updateGrade(grade);
         level.setGrade(levelProgress.getBestGrade());
+
+        updateMoney(grade);
 
         if (grade.getValue() >= 3 && levelNumber < amountOfLevels){
             unLockLevel(levelNumber + 1);
         }
     }
 
-    public void updateMoney(int score){
-        int money = calculateMoney(score);
+    public void updateMoney(Grade grade){
+        int money = calculateMoney(grade);
         gameProgress.setMoney(gameProgress.getMoney() + money);
     }
 
-   // TODO: Skapa jason fil för att spara level resultat. Subtask - läsa skriva till filer.
-
-    private int calculateMoney(int score){
-        int money = score * 100; // ??? uträckning för att få pengar vem får detta?
-        return money;
+    private int calculateMoney(Grade grade){
+        return grade.getValue() * 100;
     }
 
-    private Grade calculateLevelResult(int points, int maxscore, int time, int levelNumber){
-        // TODO: Specifisera hur gränser för level resultat/ betyg/ stjärnor.
-        return Grade.GRADE_3;
+    private double calculatePoints(int playerScore, int maxScore){
+        return ((double) playerScore /maxScore) * 100;
+    }
+
+    private Grade calculateGrade(int playerScore, int maxScore){
+        double gradePercent = calculatePoints(playerScore, maxScore);
+        if (gradePercent < 60) {
+            return Grade.GRADE_U;
+        }
+        else if (gradePercent <= 70) {
+            return Grade.GRADE_3;
+        }
+        else if (gradePercent <= 90) {
+            return Grade.GRADE_4;
+        }
+        else {
+            return Grade.GRADE_5;
+        }
     }
 
     private void applySavedProgress() {
@@ -90,7 +103,7 @@ public class LevelManager {
             LevelProgress progress = gameProgress.getLevelProgress(i);
             level.setGrade(progress.getBestGrade());
 
-            if (progress.getBestGrade() != Grade.GRADE_U && i < amountOfLevels) {
+            if (progress.getBestGrade().getValue() >= 3 && i < amountOfLevels) {
                 getLevel(i + 1).setLocked(false);
             }
         }
