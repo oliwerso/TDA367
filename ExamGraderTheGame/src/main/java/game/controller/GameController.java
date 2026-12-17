@@ -71,7 +71,7 @@ public class GameController {
             view.showErrorMessage("EXAM NOT GRADED!");
             return;
         }
-        if (gameModel.canSubmitCurrentExam()) {
+        if (!gameModel.canSubmitCurrentExam()) {
             view.showErrorMessage("CHECKLIST NOT COMPLETED!");
             return;
 
