@@ -315,6 +315,7 @@ public class GameView extends Pane {
     }
 
     public void showExamAndCheckList() {
+        Media.play("freesound_community-paper-98966.mp3");
         examView.setVisible(true);
         checkListView.setVisible(true);
 
