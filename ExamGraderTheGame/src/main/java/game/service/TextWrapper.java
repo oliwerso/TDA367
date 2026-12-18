@@ -6,7 +6,9 @@ import java.util.List;
 
 public class TextWrapper {
 
-    public List<String> wrapText(String text, double maxWidth, Font font) {
+    private TextWrapper(){}
+
+    public static List<String> wrapText(String text, double maxWidth, Font font) {
         List<String> lines = new ArrayList<>();
 
         // Preserve manual line breaks, e.g. before =>
@@ -65,7 +67,37 @@ public class TextWrapper {
         return lines;
     }
 
-    private List<String> splitLongWord(
+    public static String wrapTextByWidth(String text, int width) {
+        StringBuilder result = new StringBuilder();
+        int lineLength = 0;
+
+        for (String word : text.trim().split("\\s+")) { //wraps after whitespace
+            if (lineLength > 0) {
+                if (lineLength + 1 + word.length() > width) {
+                    result.append('\n');
+                    lineLength = 0;
+                } else {
+                    result.append(' ');
+                    lineLength++;
+                }
+            }
+            while (word.length() > width) {
+                result.append(word, 0, width).append('\n');
+                word = word.substring(width);
+            }
+
+            result.append(word);
+            lineLength += word.length();
+        }
+
+        int lastBreak = result.lastIndexOf("\n");
+        if (lastBreak != -1 && result.length() - lastBreak - 1 < 6) {
+            result.setCharAt(lastBreak, ' ');   // join the short row to the one above
+        }
+        return result.toString();
+    }
+
+    private static List<String> splitLongWord(
             String word, double maxWidth, Font font) {
 
         List<String> parts = new ArrayList<>();
@@ -95,7 +127,7 @@ public class TextWrapper {
         return parts;
     }
 
-    private double getTextWidth(String text, Font font) {
+    private static double getTextWidth(String text, Font font) {
         TextSprite measurement = new TextSprite(font, text);
         return measurement.getLayoutBounds().getWidth();
     }

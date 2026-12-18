@@ -29,12 +29,10 @@ public class ExamView extends Pane {
     private Sprite closeViewButton;
     private static final Font FONT_BOLD = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
     private static final Font FONT = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8);
-    private TextWrapper textWrapper;
 
     public ExamView(Exam exam){
         this.exam = exam;
         createBackground();
-        this.textWrapper = new TextWrapper();
         createCoverSheet(this.exam.getCoverSheet());
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
@@ -170,7 +168,7 @@ public class ExamView extends Pane {
             String answerText = answerSheets.get(i).getAnswer().getAnswer();
             System.out.println(answerSheets.get(i).getAnswer().getAnswer());
             answerText = answerText.replace("=>", "\n=>");
-            List<String> lines = textWrapper.wrapText(answerText, 480, FONT);
+            List<String> lines = TextWrapper.wrapText(answerText, 480, FONT);
             double y = 80;
             for (String line : lines) {
                 TextSprite answer = new TextSprite(FONT, line);
