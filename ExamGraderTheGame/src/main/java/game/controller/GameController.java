@@ -7,6 +7,7 @@ import game.service.Sprite;
 import game.view.GameView;
 import javafx.scene.paint.Color;
 
+import java.util.List;
 import java.sql.Time;
 
 public class GameController {
@@ -16,6 +17,8 @@ public class GameController {
     private final LevelManager levelManager;
     private final ExamController examController;
     private final CheckListController checkListController;
+    private final ComputerController computerController;
+    private boolean stamped = false;
     private boolean submittingExam = false;
 
     public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view,LevelManager levelManager){
@@ -24,6 +27,7 @@ public class GameController {
         this.view = view;
         examController = new ExamController(view.getExamView());
         checkListController = new CheckListController(view.getCheckListView());
+        computerController = new ComputerController(view.getComputerView(), gameModel.getStudentAsStrings(), gameModel.getQuestionsAsString(), view::closeComputerView);
         this.levelManager = levelManager;
         setUpListeners();
         updateExamViewCloseButtonListener();
