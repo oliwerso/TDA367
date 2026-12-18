@@ -16,7 +16,7 @@ public class ExamStatusGenerator {
             }
         }
 
-        if (((double) sum /answerSheetList.size()) >= 0.6) {return ExamStatus.PASSED; }
+        if ( sum >= 3 ) {return ExamStatus.PASSED; }
 
         return ExamStatus.FAILED;
 

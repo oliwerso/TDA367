@@ -8,15 +8,15 @@ public class CoverSheet{
     private int sheetsAmount;
     private boolean invigilatorApproval;
     private boolean studentApproval;
-    private String studentID;
+    private Student student;
     private LocalDate date;
 
-    public CoverSheet(List<Boolean> answeredQuestions, int sheetsAmount, boolean invigilatorApproval, boolean studentApproval, String studentID ,LocalDate date) {
+    public CoverSheet(List<Boolean> answeredQuestions, int sheetsAmount, boolean invigilatorApproval, boolean studentApproval, Student student ,LocalDate date) {
         this.answeredQuestions = answeredQuestions;
         this.sheetsAmount = sheetsAmount;
         this.invigilatorApproval = invigilatorApproval;
         this.studentApproval = studentApproval;
-        this.studentID = studentID;
+        this.student = student;
         this.date = date;
     }
 
@@ -25,8 +25,10 @@ public class CoverSheet{
     public int getSheetsAmount() {return sheetsAmount;}
     public boolean getInvigilatorApproval() {return invigilatorApproval;}
     public boolean getStudentApproval() {return studentApproval;}
-    public String getStudentID(){return studentID;}
+    public String getStudentName(){return student.getName();}
+    public String getStudentID(){return student.getId();}
     public LocalDate getDate() {return date;}
+    public Student getStudent(){return student;}
 
     //setters
     public void setAnsweredQuestions(List<Boolean> answeredQuestions) {this.answeredQuestions = answeredQuestions;}
@@ -40,10 +42,6 @@ public class CoverSheet{
 
     public void setStudentApproval(boolean studentApproval){
         this.studentApproval = studentApproval;
-    }
-
-    public void setStudentID(String studentID) {
-        this.studentID = studentID;
     }
 
     public void setDate(LocalDate date) {this.date = date;}

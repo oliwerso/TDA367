@@ -10,7 +10,7 @@ public class HomeController {
     private final ScreenNavigator screenNavigator;
 
     public HomeController( ScreenNavigator screenNavigator,HomeView view){
-        this.view= view;
+        this.view = view;
         this.screenNavigator = screenNavigator;
 
         setUpListeners();
