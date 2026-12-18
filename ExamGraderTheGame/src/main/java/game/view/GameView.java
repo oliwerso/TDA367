@@ -1,10 +1,6 @@
 package game.view;
 
 import game.model.StampType;
-import game.service.GameSettings;
-import game.service.Media;
-import game.service.Sprite;
-import game.service.SpriteSheet;
 import game.service.*;
 import javafx.animation.*;
 import javafx.scene.layout.Pane;
@@ -186,7 +182,6 @@ public class GameView extends Pane {
         TranslateTransition lift = new TranslateTransition(Duration.millis(200), stamp);
         lift.setByY(-50);
         lift.setInterpolator(Interpolator.EASE_OUT);
-
         // Move down and increase size
         TranslateTransition moveDown = new TranslateTransition(Duration.millis(300), stamp);
         moveDown.setByY(270);
@@ -207,14 +202,15 @@ public class GameView extends Pane {
         // Return to original position
         TranslateTransition returnPosition = new TranslateTransition(Duration.millis(200), stamp);
         returnPosition.setToY(originalY);
-
+        // Play sound when stamp hits paper
+        Media.play("stamp.mp3");
         ScaleTransition returnScale = new ScaleTransition(Duration.millis(200), stamp);
         returnScale.setToX(1);
         returnScale.setToY(1);
 
         ParallelTransition returnAnimation = new ParallelTransition(returnPosition, returnScale);
         // Play the stamp animation when it hits the paper
-        downAnimation.setOnFinished(e -> {
+           downAnimation.setOnFinished(e -> {
             // shake objects when hit papper
             Shakeable.shake(penSprite, computerSprite, penHolderSprite,lampLightSprite,lampSprite,examSprite,checkListSprite);
             // show stamp mark
