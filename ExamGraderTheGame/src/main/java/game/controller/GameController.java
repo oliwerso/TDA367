@@ -70,10 +70,18 @@ public class GameController {
         if (submittingExam) {
             return;
         }
+
         // Check that checklist is complete and exam is stamped
-        if(!gameModel.canSubmitCurrentExam()){
+        if (gameModel.getPlayerStamp() == null) {
+            view.showErrorMessage("EXAM NOT GRADED!");
             return;
         }
+        if (!gameModel.canSubmitCurrentExam()) {
+            view.showErrorMessage("CHECKLIST NOT COMPLETED!");
+            return;
+
+        }
+
         submittingExam = true;
 
         // Animate current exam out of the screen
