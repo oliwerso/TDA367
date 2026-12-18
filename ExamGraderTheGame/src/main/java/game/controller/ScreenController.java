@@ -76,7 +76,7 @@ public class ScreenController implements ScreenNavigator{
 
         GameView gameView = new GameView(new ExamView(gameModel.getCurrentExam()),new MenuView(),new CheckListView(gameModel.getCurrentCheckList()), new ComputerView());
 
-        GameController gameController = new GameController(this,gameModel,gameView);
+        GameController gameController = new GameController(this,gameModel,gameView, levelManager);
 
         show(gameView);
     }
@@ -84,9 +84,12 @@ public class ScreenController implements ScreenNavigator{
     private void show(Pane view) {
         int screenWidth = GameSettings.getBaseWidth() * GameSettings.getScreenScale();
         int screenHeight = GameSettings.getBaseHeight() * GameSettings.getScreenScale();
+
         view.setMinSize(screenWidth, screenHeight);
         view.setPrefSize(screenWidth, screenHeight);
         view.setMaxSize(screenWidth, screenHeight);
+        view.setClip(new Rectangle(screenWidth, screenHeight));
+
         root.getChildren().setAll(view);
     }
 }

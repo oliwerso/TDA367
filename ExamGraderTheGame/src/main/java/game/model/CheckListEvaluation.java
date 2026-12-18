@@ -33,6 +33,8 @@ public class CheckListEvaluation {
         }
         return correctChecks;
     }
-
+    public int amountOfChecks(){
+        return checklist.getCheckList().size() +1;
+    }
 
 }

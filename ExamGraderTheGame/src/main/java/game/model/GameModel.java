@@ -11,6 +11,8 @@ public class GameModel {
     private int currentExamIndex;
     private final List<Student> students;
     private final List<Question> questions;
+    PlayerEvaluation playerEvaluation = new PlayerEvaluation();
+    private List<EvaluationResult> evaluationResultList = new ArrayList<>();
 
     public GameModel(GameLevel gameLevel, List<Student> students, List<Question> questions) {
         this.gameLevel = gameLevel;
@@ -28,7 +30,7 @@ public class GameModel {
     }
 
     private ExamTask getCurrentExamTask() {
-        return gameLevel.getExamTasks().get(currentExamIndex);
+        return gameLevel.getExamTask(currentExamIndex);
     }
 
     public boolean nextExam() {
@@ -109,7 +111,31 @@ public class GameModel {
         return getCurrentExamTask().getPlayerStamp();
     }
 
+    public boolean canSubmitCurrentExam() {
+        CheckListEvaluation evaluation = new CheckListEvaluation(getCurrentCheckList());
+        return evaluation.isCheckListComplete() && getPlayerStamp() != null;
+    }
+
+    public void reportExamTaskResult(){
+        EvaluationResult evaluationResult = playerEvaluation.evaluate(getCurrentExamTask());
+        evaluationResultList.add(evaluationResult);
+    }
+    public int getPlayerScore(){
+        return playerEvaluation.calculateTotalPlayerScore(evaluationResultList);
+    }
+    public int getMaxScore(){
+        return playerEvaluation.maxScore(evaluationResultList);
+    }
+
+    public StampType getPlayerStamp() {
+    return getCurrentExamTask().getPlayerStamp();
+    }
+
     public void stampCurrentExam(StampType stampType) {
         getCurrentExamTask().setPlayerStamp(stampType);
+    }
+
+    public int getCurrentLevelNumber() {
+        return gameLevel.getLevelNumber();
     }
 }

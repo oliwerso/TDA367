@@ -8,25 +8,27 @@ import game.view.GameView;
 import javafx.scene.paint.Color;
 
 import java.util.List;
+import java.sql.Time;
 
 public class GameController {
     private final GameView view;
     private final ScreenNavigator screenNavigator;
     private final GameModel gameModel;
+    private final LevelManager levelManager;
     private final ExamController examController;
     private final CheckListController checkListController;
     private final ComputerController computerController;
     private boolean stamped = false;
     private boolean submittingExam = false;
 
-    public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view){
+    public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view,LevelManager levelManager){
         this.screenNavigator = screenNavigator;
         this.gameModel = gameModel;
         this.view = view;
         examController = new ExamController(view.getExamView());
         checkListController = new CheckListController(view.getCheckListView());
-
         computerController = new ComputerController(view.getComputerView(), gameModel.getStudentAsStrings(), gameModel.getQuestionsAsString(), view::closeComputerView);
+        this.levelManager = levelManager;
         setUpListeners();
         updateExamViewCloseButtonListener();
     }
@@ -68,20 +70,23 @@ public class GameController {
             return;
         }
 
-        CheckListEvaluation evaluation = new CheckListEvaluation(gameModel.getCurrentCheckList());
-
         // Check that checklist is complete and exam is stamped
-        if (!evaluation.isCheckListComplete()) {
-            return;
-        }
         if (gameModel.getPlayerStamp() == null) {
+            view.showErrorMessage("EXAM NOT GRADED!");
             return;
         }
+        if (!gameModel.canSubmitCurrentExam()) {
+            view.showErrorMessage("CHECKLIST NOT COMPLETED!");
+            return;
+
+        }
+
         submittingExam = true;
 
         // Animate current exam out of the screen
         view.animateExamOut(() -> {
 
+            gameModel.reportExamTaskResult();
             view.updateExamPaperStack(gameModel.getRemainingExamsAfterCurrent(), gameModel.getTotalExamCount());
             // Check if there are more exams
             if (!gameModel.nextExam()) {
@@ -95,7 +100,6 @@ public class GameController {
 
             // Reset visual objects
             view.resetExamSprite();
-
 
             // Update listeners
             checkListController.updateListners();
@@ -117,6 +121,9 @@ public class GameController {
     }
 
     private void finishGame(){
-        System.out.println("game done");
+        int playerScore = gameModel.getPlayerScore();
+        int maxScore = gameModel.getMaxScore();
+        // TODO rapportera spelarens faktiska tid
+        levelManager.reportLevelResult(gameModel.getCurrentLevelNumber(),playerScore,maxScore, new Time(0));
     }
 }
