@@ -14,7 +14,7 @@ import java.util.List;
 public class LevelInfoView extends Pane {
     private final SpriteSheet sheet = new SpriteSheet("LevelSelect.png", 220, 160);
     private final SpriteSheet closeSpriteSheet  = new SpriteSheet("CloseLevelSelect.png", 17, 18);
-    private final SpriteSheet startLevelSheet  = new SpriteSheet("LevelSelectPlay.png", 27, 27);
+    private final SpriteSheet startLevelSheet  = new SpriteSheet("LevelSelectPlay.png", 65, 25);
     private final Font font = Font.fromTtf("comic_8/comic-8.ttf", 24, 24,24);
     private final Font fontScore = Font.fromTtf("comic_8/comic-8.ttf", 12, 12,12);
 
@@ -29,7 +29,7 @@ public class LevelInfoView extends Pane {
     private final Sprite BG = new Sprite(BG_SHEET);
 
 
-    public void showLevel(int levelNumber, LevelProgress levelProgress) {
+    public void showLevel(int levelNumber, LevelProgress levelProgress, boolean showClose) {
         hide();
         createBackground();
 
@@ -37,7 +37,9 @@ public class LevelInfoView extends Pane {
         levelSelect.setPosition(130, 55);
         getChildren().add(levelSelect);
 
-        showCloseButton();
+        if (showClose)
+            showCloseButton();
+        
         showLevelNumber(levelNumber);
         showStartLevel();
         showHighScore(levelProgress.getBestResults());
@@ -50,10 +52,6 @@ public class LevelInfoView extends Pane {
             levelSelect = null;
         }
 
-        if (closeButton != null) {
-            getChildren().remove(closeButton);
-            closeButton = null;
-        }
 
         if (levelName != null) {
             getChildren().remove(levelName);
@@ -88,7 +86,7 @@ public class LevelInfoView extends Pane {
 
     public void showLevelNumber(int levelNumber){
         levelName = new TextSprite(font, "Level " + levelNumber + ":");
-        levelName.setPosition(145, 180);
+        levelName.setPosition(142, 175);
         getChildren().add(levelName);
     }
 
@@ -114,7 +112,7 @@ public class LevelInfoView extends Pane {
 
     public void showStartLevel(){
         startLevel = new Sprite(startLevelSheet);
-        startLevel.setPosition(310, 170);
+        startLevel.setPosition(270, 178);
         getChildren().add(startLevel);
     }
 

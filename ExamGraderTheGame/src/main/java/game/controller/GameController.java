@@ -2,6 +2,7 @@ package game.controller;
 
 import game.model.*;
 import game.model.progress.GameProgress;
+import game.model.progress.LevelProgress;
 import game.service.Clickable;
 import game.service.Draggable;
 import game.model.progress.GameProgressService;
@@ -132,5 +133,9 @@ public class GameController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        LevelProgress lp = levelManager.getGameProgress().getLevelProgress(gameModel.getCurrentLevelNumber());
+        view.getLevelInfoView().showLevel(gameModel.getCurrentLevelNumber() ,lp, false);
+        Clickable.enable(view.getLevelInfoView().getStartLevel(), screenNavigator::showLevelScreen, Color.WHITE);
     }
 }

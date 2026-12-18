@@ -84,7 +84,7 @@ public class LevelView extends Pane {
     }
     public Sprite getReturnHomeButton(){return returnHomeButton;}
 
-    public LevelInfoView getLevelSelectView() { return levelInfoView; }
+    public LevelInfoView getLevelInfoView() { return levelInfoView; }
 
     private void enableHorizontalScrolling() {
         scrollPane.addEventFilter(ScrollEvent.SCROLL, event -> {
