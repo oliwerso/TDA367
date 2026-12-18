@@ -25,15 +25,18 @@ public class LevelManager {
         checkListContent.add(RandomizationType.STUDENT_APPROVAL);
 
         levels.add(new Level(1,false, ExamType.MATH,13, 4, Set.of(),checkListContent)); // Exempel
-        levels.add(new Level(2,true, ExamType.MATH,13,10, Set.of(),checkListContent));
-        levels.add(new Level(3,true, ExamType.MATH,13,10, Set.of(),checkListContent));
-        levels.add(new Level(4,true, ExamType.MATH,13,10, Set.of(),checkListContent));
-        levels.add(new Level(5,true, ExamType.MATH,13,10, Set.of(),checkListContent));
-        levels.add(new Level(6,true, ExamType.MATH,13,10, Set.of(),checkListContent));
+        levels.add(new Level(2,true, ExamType.MATH,13,4, Set.of(),checkListContent));
+        levels.add(new Level(3,true, ExamType.MATH,13,4, Set.of(),checkListContent));
+        levels.add(new Level(4,true, ExamType.MATH,13,7, Set.of(),checkListContent));
+        levels.add(new Level(5,true, ExamType.MATH,13,7, Set.of(),checkListContent));
+        levels.add(new Level(6,true, ExamType.MATH,13,7, Set.of(),checkListContent));
         levels.add(new Level(7,true, ExamType.MATH,13,10, Set.of(),checkListContent));
         levels.add(new Level(8,true, ExamType.MATH,13,10, Set.of(),checkListContent));
         levels.add(new Level(9,true, ExamType.MATH,13,10, Set.of(),checkListContent));
 
+    }
+    public List<Level> getLevels(){
+        return levels;
     }
 
     public Level getLevel(int levelNumber){

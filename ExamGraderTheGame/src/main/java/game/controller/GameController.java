@@ -8,6 +8,7 @@ import game.service.StopWatch;
 import game.view.GameView;
 import javafx.scene.paint.Color;
 
+import java.util.List;
 import java.sql.Time;
 
 public class GameController {
@@ -18,6 +19,8 @@ public class GameController {
     private final ExamController examController;
     private final CheckListController checkListController;
     private final StopWatch stopWatch;
+    private final ComputerController computerController;
+    private boolean stamped = false;
     private boolean submittingExam = false;
 
     public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view,LevelManager levelManager){
@@ -28,6 +31,7 @@ public class GameController {
         this.view = view;
         examController = new ExamController(view.getExamView());
         checkListController = new CheckListController(view.getCheckListView());
+        computerController = new ComputerController(view.getComputerView(), gameModel.getStudentAsStrings(), gameModel.getQuestionsAsString(), view::closeComputerView);
         this.levelManager = levelManager;
         setUpListeners();
         updateExamViewCloseButtonListener();
@@ -58,21 +62,25 @@ public class GameController {
         // in menu, quit clicked
         Clickable.enable(view.getMenuView().getQuitButton(), screenNavigator::showHomeScreen,Color.WHITE); // Behöver mer logik
     }
-
     private void updateExamViewCloseButtonListener(){
         // ExamView closeButton clicked - close examView and checklistView
         Clickable.enable(view.getExamView().getCloseViewButton(), view::closeExamAndCheckList, Color.WHITE);
 
     }
 
-
     private void updateCurrentExam() {
 
         if (submittingExam) {
             return;
         }
+
         // Check that checklist is complete and exam is stamped
-        if(!gameModel.canSubmitCurrentExam()){
+        if (gameModel.getPlayerStamp() == null) {
+            view.showErrorMessage("EXAM NOT GRADED!");
+            return;
+        }
+        if (!gameModel.canSubmitCurrentExam()) {
+            view.showErrorMessage("CHECKLIST NOT COMPLETED!");
             return;
         }
         submittingExam = true;

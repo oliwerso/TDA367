@@ -29,7 +29,9 @@ public class CoverSheetFactory {
         String stuId = this.generateStudentId(RSTypes, student.getId(), courseCode);
         LocalDate date = this.generateDate(RSTypes, level);
 
-        return new CoverSheet(answeredQuestion, sheetsAmount, invApproval, stuApproval, stuId, date);
+        student.setId(stuId);
+
+        return new CoverSheet(answeredQuestion, sheetsAmount, invApproval, stuApproval, student, date);
     }
 
     //Generating methods
@@ -53,7 +55,7 @@ public class CoverSheetFactory {
 
     private List<Boolean> generateAnsweredQuestions(Set<RandomizationType> RSTypes, List<Boolean> answeredQuestions) {
         if(RSTypes.contains(RandomizationType.ANSWERS_AMOUNT) && randomGenerator.happens(Probability)) {
-            int index = randomGenerator.generateInt(0, answeredQuestions.size()-1);
+            int index = randomGenerator.generateInt(0, answeredQuestions.size()-2);
             answeredQuestions.set(index, !answeredQuestions.get(index));
         }
         return answeredQuestions;
