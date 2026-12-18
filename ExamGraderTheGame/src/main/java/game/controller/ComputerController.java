@@ -22,7 +22,7 @@ public class ComputerController {
 
         view.setCodes(codes);
         view.setSearchText("");
-        view.setAnswerKey(answerKey);
+        view.setAnswerKey("Answer key:\n\nAmount of correct questions to pass: 3/4\n\n" + answerKey);
 
         setUpWindow(view.getStudentWindow(), closeView);
         setUpWindow(view.getAnswerKeyWindow(), closeView);
