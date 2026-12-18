@@ -11,7 +11,7 @@ public class CheckListItemView extends Pane {
     private final AbstractCheckList checkListItem;
     private static final SpriteSheet CHECKBOX_SHEET = new SpriteSheet("gameChecklistViewCheckbox.png", 18, 15);
     private static final SpriteSheet CHECKMARK_SHEET = new SpriteSheet("gameChecklistViewCheckMark.png", 18, 15);
-    private static final Font FONT = Font.fromTtf("Pixellari.ttf",10,8,11);
+    private static final Font FONT = Font.fromTtf("Pixellari.ttf",12,8,11);
 
     private Sprite greenBox;
     private Sprite redBox;
