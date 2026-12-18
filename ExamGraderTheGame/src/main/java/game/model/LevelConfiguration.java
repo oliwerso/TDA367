@@ -62,7 +62,7 @@ public class LevelConfiguration {
 
         Exam exam = examFactory.createExam(level, student, questions);
 
-            CheckList checkList = configCheckList(level.getCheckListContent(), exam);
+            CheckList checkList = configCheckList(level.getCheckListContent(), exam, student);
 
             ExamTask examTask = new ExamTask(exam, checkList);
 
@@ -72,7 +72,7 @@ public class LevelConfiguration {
     
     }
 
-    private CheckList configCheckList(Set<RandomizationType> checkListContent, Exam exam) {
+    private CheckList configCheckList(Set<RandomizationType> checkListContent, Exam exam, Student student) {
 
         CheckList checkList = new CheckList(exam);
         
@@ -84,7 +84,7 @@ public class LevelConfiguration {
                     break;
                 
                 case STUDENT_ID:
-                    checkList.getCheckList().add(new CheckAnonymousCode());
+                    checkList.getCheckList().add(new CheckAnonymousCode(exam, student.getId()));
                     break;
 
                 case SHEETS_AMOUNT:

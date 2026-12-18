@@ -67,6 +67,14 @@ public class GameModel {
         return allQuestions.toString();
     }
 
+    public List<String> getStudentIds() {
+        List<String> studentIds = new ArrayList<>();
+        for (Student student : students) {
+            studentIds.add(student.getId());
+        }
+        return studentIds;
+    }
+
     private String wrap(String text, int width) {
         StringBuilder result = new StringBuilder();
         int lineLength = 0;
