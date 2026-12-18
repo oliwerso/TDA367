@@ -34,12 +34,12 @@ public class ExamView extends Pane {
     public ExamView(Exam exam){
         this.exam = exam;
         createBackground();
+        this.textWrapper = new TextWrapper();
         createCoverSheet(this.exam.getCoverSheet());
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
         createTurnPageForwardArrow();
         createCloseButton();
-        textWrapper = new TextWrapper();
         setPickOnBounds(false);
     }
 
