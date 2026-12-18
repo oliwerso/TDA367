@@ -84,9 +84,12 @@ public class ScreenController implements ScreenNavigator{
     private void show(Pane view) {
         int screenWidth = GameSettings.getBaseWidth() * GameSettings.getScreenScale();
         int screenHeight = GameSettings.getBaseHeight() * GameSettings.getScreenScale();
+
         view.setMinSize(screenWidth, screenHeight);
         view.setPrefSize(screenWidth, screenHeight);
         view.setMaxSize(screenWidth, screenHeight);
+        view.setClip(new Rectangle(screenWidth, screenHeight));
+
         root.getChildren().setAll(view);
     }
 }

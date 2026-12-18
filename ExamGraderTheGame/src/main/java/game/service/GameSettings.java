@@ -4,7 +4,7 @@ public class GameSettings {
     private static final int baseWidth = 480;
     private static final int baseHeight = 270;
     private static final double maxCrop = 0.20;
-
+    
     private static int screenWidth = baseWidth;
     private static int screenHeight = baseHeight;
     private static int screenScale = 1;
@@ -43,16 +43,9 @@ public class GameSettings {
     }
 
     public static int fitScale(double availableWidth, double availableHeight) {
-        double usableHeight = availableHeight - screenHeightOffset;
-
-        double exact = Math.max(availableWidth / baseWidth, usableHeight / baseHeight);
-        int up = Math.max(1, (int) Math.ceil(exact));
-
-        double cropWidth  = 1 - availableWidth / (baseWidth * up);
-        double cropHeight = 1 - usableHeight   / (baseHeight * up);
-        double crop = Math.max(cropWidth, cropHeight);
-
-        return (crop <= maxCrop || up == 1) ? up : up - 1;
+        int byWidth = (int) (availableWidth / baseWidth);
+        int byHeight = (int) ((availableHeight - screenHeightOffset) / baseHeight);
+        return Math.max(1, Math.min(byWidth, byHeight));
     }
 
     public static int getBaseWidth()  { return baseWidth; }
