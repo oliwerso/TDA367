@@ -15,11 +15,14 @@ import game.service.Holdable;
 import java.util.ArrayList;
 import java.util.List;
 
+
+
 public class LevelView extends Pane {
     private List<Sprite> levelCirkelSprites;
     private ScrollPane scrollPane;
     private Pane levelContent;
-
+    private Sprite leftArrow;
+    private Sprite rightArrow;
 
 
     public LevelView() {
@@ -94,35 +97,29 @@ public class LevelView extends Pane {
     }
     private  Timeline holdScroll;
 
-    private void creatArrows() {
+     private void creatArrows() {
        SpriteSheet arrowSheet = new SpriteSheet("arrow.png", 40 , 40);
-        Sprite leftArrow = new Sprite(arrowSheet);
-        Sprite rightArrow = new Sprite(arrowSheet);
+        leftArrow = new Sprite(arrowSheet);
+        rightArrow = new Sprite(arrowSheet);
 
 
-        int scale = GameSettings.getScreenScale();
         leftArrow.setRotate(-180);
         rightArrow.setRotate(360);
         // Position
         leftArrow.setPosition(10, 115);
         rightArrow.setPosition(430, 115);
-        // Onclick
-        Holdable.enable(rightArrow, null, null);
 
-        // Scrolling
-        Holdable.enable(leftArrow, () ->  startScrolling(-1), () -> stopScrolling());
-        Holdable.enable(rightArrow, () -> startScrolling(1),() -> stopScrolling());
-
-        leftArrow.visibleProperty().bind(
+         leftArrow.visibleProperty().bind(
         scrollPane.hvalueProperty().greaterThan(0)
-        );
+    );
 
-        rightArrow.visibleProperty().bind(
+    rightArrow.visibleProperty().bind(
         scrollPane.hvalueProperty().lessThan(1)
-        );
+    );
 
-        getChildren().addAll(leftArrow, rightArrow);
+    getChildren().addAll(leftArrow, rightArrow);
     }
+
 
     private   void scrollPixels(double pixels) {
 
@@ -142,10 +139,10 @@ public class LevelView extends Pane {
      }
 
     // Funktion som styr hålla inne
-    private void startScrolling(double direction) {
+    public  void startScrolling(double direction) {
         stopScrolling();
         // Flytta en pixle direkt
-        scrollPixels(direction);
+scrollPixels(direction * 120);        
     if (hasReachedEdge(direction)) {
         return;
     }
@@ -164,16 +161,24 @@ public class LevelView extends Pane {
     holdScroll.setCycleCount(Timeline.INDEFINITE);
     holdScroll.play();
 }
-private boolean hasReachedEdge(double direction) {
+public  boolean hasReachedEdge(double direction) {
     double position = scrollPane.getHvalue();
     return (direction < 0 && position <= 0)
         || (direction > 0 && position >= 1);
 }
-    private void stopScrolling() {     
+        public void stopScrolling() {
         if (holdScroll != null) {
             holdScroll.stop();
         }
-    } 
+    }
+
+    public Sprite getLeftArrow() {
+        return leftArrow;
+    }
+
+    public Sprite getRightArrow() {
+        return rightArrow;
+    }
 }
     
     
