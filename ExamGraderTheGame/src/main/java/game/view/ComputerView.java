@@ -9,8 +9,8 @@ public class ComputerView extends Pane {
     private Sprite backgroundSprite;
     private Sprite mouse;
 
-    private ComputerWindow codesWindow;
-    private ComputerWindow answerKeyWindow;
+    private StudentWindow studentWindow;
+    private AnswerKeyWindow answerKeyWindow;
 
     private final Font font = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf", 8, 8, 8);
     private final Font fontBold = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf", 8, 8, 8);
@@ -30,17 +30,11 @@ public class ComputerView extends Pane {
     }
 
     private void createWindows() {
-        ComputerWindow.Sheets sheets = new ComputerWindow.Sheets(
-                new SpriteSheet("computerPage.png", 292, 232),
-                new SpriteSheet("closeWindow.png", 10, 10),
-                new SpriteSheet("computerBackground.png", 259, 193),
-                new SpriteSheet("SearchBar.png", 259, 24));
+        studentWindow = new StudentWindow(font, fontBold, 130, 38);
+        answerKeyWindow = new AnswerKeyWindow(font, 60, 20);
 
-        codesWindow = new ComputerWindow(sheets, font, fontBold, true, 60, 20);
-        answerKeyWindow = new ComputerWindow(sheets, font, fontBold, false, 130, 38);
-
-        codesWindow.addTo(this);
         answerKeyWindow.addTo(this);
+        studentWindow.addTo(this);
     }
 
     private void createMouse() {
@@ -50,19 +44,21 @@ public class ComputerView extends Pane {
         getChildren().add(mouse);
     }
 
-    public void setCodes(List<String> codes) { codesWindow.setCodes(codes); }
 
-    public void showCodes(List<String> visible) { codesWindow.showCodes(visible); }
+    public void setCodes(List<String> codes) { studentWindow.setCodes(codes); }
 
-    public void setSearchText(String query) { codesWindow.setSearchText(query); }
+    public void showCodes(List<String> visible) { studentWindow.showCodes(visible); }
+
+    public void setSearchText(String query) { studentWindow.setSearchText(query); }
 
     public void setAnswerKey(String answerKey) { answerKeyWindow.setText(answerKey); }
+
 
     public Sprite getBackgroundSprite() { return backgroundSprite; }
 
     public Sprite getMouse() { return mouse; }
 
-    public ComputerWindow getCodesWindow() { return codesWindow; }
+    public StudentWindow getStudentWindow() { return studentWindow; }
 
-    public ComputerWindow getAnswerKeyWindow() { return answerKeyWindow; }
+    public AnswerKeyWindow getAnswerKeyWindow() { return answerKeyWindow; }
 }

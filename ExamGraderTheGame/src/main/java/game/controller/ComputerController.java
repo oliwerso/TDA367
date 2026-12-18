@@ -24,7 +24,7 @@ public class ComputerController {
         view.setSearchText("");
         view.setAnswerKey(answerKey);
 
-        setUpWindow(view.getCodesWindow(), closeView);
+        setUpWindow(view.getStudentWindow(), closeView);
         setUpWindow(view.getAnswerKeyWindow(), closeView);
         setUpMouse();
         setUpSearch();
@@ -49,10 +49,10 @@ public class ComputerController {
         view.addEventFilter(MouseEvent.MOUSE_PRESSED, e -> view.requestFocus());
 
         view.setOnKeyTyped(e -> {
-            if (!view.getCodesWindow().isVisible()) return;
+            if (!view.getStudentWindow().isVisible()) return;
 
             String ch = e.getCharacter();
-            if (ch.isEmpty() || ch.charAt(0) < 32 || ch.charAt(0) == 127) return;   // ignore backspace, enter, etc.
+            if (ch.isEmpty() || ch.charAt(0) < 32 || ch.charAt(0) == 127) return;   // ignore backspace, enter
             if (query.length() >= 14) return;
 
             query.append(ch);
@@ -60,7 +60,7 @@ public class ComputerController {
         });
 
         view.setOnKeyPressed(e -> {
-            if (!view.getCodesWindow().isVisible()) return;
+            if (!view.getStudentWindow().isVisible()) return;
 
             if (e.getCode() == KeyCode.BACK_SPACE && query.length() > 0) {
                 query.deleteCharAt(query.length() - 1);

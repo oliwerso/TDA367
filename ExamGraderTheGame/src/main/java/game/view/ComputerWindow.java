@@ -2,125 +2,63 @@ package game.view;
 
 import game.service.*;
 import javafx.scene.layout.Pane;
-import javafx.scene.paint.Color;
 
-import java.util.LinkedHashMap;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
+public abstract class ComputerWindow {
 
-public class ComputerWindow {
+    public static SpriteSheet frameSheet = new SpriteSheet("computerPage.png", 292, 232);
+    public static SpriteSheet close = new SpriteSheet("closeWindow.png", 10, 10);
+    public static SpriteSheet background = new SpriteSheet("computerBackground.png", 259, 193);
 
-    public record Sheets(SpriteSheet frame, SpriteSheet close,
-                         SpriteSheet background, SpriteSheet searchBar) { }
+    protected static final int CLOSE_X = 260, CLOSE_Y = 14;
+    protected static final int WINDOW_X = 12, WINDOW_Y = 25;
 
-    private final Font font;
-    private final boolean searchable;
+    protected final Font font;
+    protected final double x, y;
 
     private final Sprite frame;
     private final Sprite closeButton;
-    private final ScrollWindow scrollWindow;
-    private final Sprite searchBar;          // null if not searchable
-    private final TextSprite searchText;     // null if not searchable
-    private final Map<String, TextSprite> codeSprites = new LinkedHashMap<>();
+    protected final ScrollWindow scrollWindow;
 
-    public ComputerWindow(Sheets sheets, Font font, Font fontBold,
-                          boolean searchable, double x, double y) {
+    protected ComputerWindow(Font font, double x, double y) {
         this.font = font;
-        this.searchable = searchable;
+        this.x = x;
+        this.y = y;
 
-        frame = new Sprite(sheets.frame());
+        frame = new Sprite(frameSheet);
         frame.setPosition(x, y);
 
-        closeButton = new Sprite(sheets.close());
-        closeButton.setPosition(x + 260, y + 14);
+        closeButton = new Sprite(close);
+        closeButton.setPosition(x + CLOSE_X, y + CLOSE_Y);
 
-        scrollWindow = new ScrollWindow(sheets.background(), 0);
-        scrollWindow.setPosition(x + 12, y + 25);
-
-        if (searchable) {
-            searchBar = new Sprite(sheets.searchBar());
-            searchBar.setPosition(x + 12, y + 25);
-
-            searchText = new TextSprite(fontBold, "Search: _");
-            searchText.setFill(Color.BLACK);
-            searchText.setPosition(x + 16, y + 32);
-        } else {
-            searchBar = null;
-            searchText = null;
-        }
+        scrollWindow = new ScrollWindow(background, 0);
+        scrollWindow.setPosition(x + WINDOW_X, y + WINDOW_Y);
     }
 
     public void addTo(Pane parent) {
         parent.getChildren().add(scrollWindow);
         parent.getChildren().add(scrollWindow.getLayer());
-        if (searchable) {
-            parent.getChildren().add(searchBar);
-            parent.getChildren().add(searchText);
-        }
+        addExtrasTo(parent);                     // subclass parts, drawn above the text and below the frame
         parent.getChildren().add(frame);
         parent.getChildren().add(closeButton);
     }
 
-
-    public void setCodes(List<String> codes) {
-        requireSearchable();
-        codeSprites.clear();
-        for (String code : codes) {
-            TextSprite sprite = new TextSprite(font, code);
-            sprite.setFill(Color.BLACK);
-            codeSprites.put(code, sprite);
-        }
-        showCodes(codes);
-    }
-
-    /** Shows only these codes, in this order. Called on every search change. */
-    public void showCodes(List<String> visible) {
-        requireSearchable();
-        scrollWindow.clear();   // also scrolls back to the top
-        int row = 0;
-        for (String code : visible) {
-            scrollWindow.add(codeSprites.get(code), 4, 28 + row * 12);
-            row++;
-        }
-    }
-
-    public void setSearchText(String query) {
-        requireSearchable();
-        searchText.setText("Search: " + query + "_");
-    }
-
-
-    public void setText(String text) {
-        scrollWindow.clear();
-        TextSprite sprite = new TextSprite(font, text);
-        sprite.setFill(Color.BLACK);
-        scrollWindow.add(sprite, 4, 4);
-    }
-
     public BaseSprite[] followers() {
-        if (searchable) {
-            return new BaseSprite[]{closeButton, scrollWindow, searchBar, searchText};
-        }
-        return new BaseSprite[]{closeButton, scrollWindow};
+        List<BaseSprite> parts = new ArrayList<>(List.of(closeButton, scrollWindow));
+        parts.addAll(extraFollowers());
+        return parts.toArray(new BaseSprite[0]);
     }
 
     public void setVisible(boolean visible) {
         frame.setVisible(visible);
         closeButton.setVisible(visible);
         scrollWindow.setVisible(visible);
-        if (searchable) {
-            searchBar.setVisible(visible);
-            searchText.setVisible(visible);
-        }
     }
 
     public boolean isVisible() {
         return frame.isVisible();
-    }
-
-    public boolean isSearchable() {
-        return searchable;
     }
 
     public Sprite getFrame() { return frame; }
@@ -129,7 +67,7 @@ public class ComputerWindow {
 
     public ScrollWindow getScrollWindow() { return scrollWindow; }
 
-    private void requireSearchable() {
-        if (!searchable) throw new IllegalStateException("This window has no search");
-    }
+    protected void addExtrasTo(Pane parent) { }
+
+    protected List<BaseSprite> extraFollowers() { return List.of(); }
 }
