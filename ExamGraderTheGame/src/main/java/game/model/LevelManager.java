@@ -83,13 +83,13 @@ public class LevelManager {
 
     private Grade calculateGrade(int playerScore, int maxScore){
         double gradePercent = calculatePoints(playerScore, maxScore);
-        if (gradePercent < 60) {
+        if (gradePercent < 50) {
             return Grade.GRADE_U;
         }
-        else if (gradePercent <= 70) {
+        else if (gradePercent <= 65) {
             return Grade.GRADE_3;
         }
-        else if (gradePercent <= 90) {
+        else if (gradePercent <= 75) {
             return Grade.GRADE_4;
         }
         else {
