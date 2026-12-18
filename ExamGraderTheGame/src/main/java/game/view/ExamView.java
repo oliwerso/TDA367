@@ -168,7 +168,6 @@ public class ExamView extends Pane {
 
             //Adding answer to answerSheet
             String answerText = answerSheets.get(i).getAnswer().getAnswer();
-            System.out.println(answerSheets.get(i).getAnswer().getAnswer());
             answerText = answerText.replace("=>", "\n=>");
             List<String> lines = textWrapper.wrapText(answerText, 480, FONT);
             double y = 80;
