@@ -1,6 +1,7 @@
 package game.model;
 
 import java.util.List;
+import java.util.Set;
 
 public class GameLevel {
 
@@ -23,5 +24,7 @@ public class GameLevel {
 
     public ExamTask getExamTask(int index){return examTasks.get(index);}
 
-   
+    public Set<RandomizationType> getCheckListContent() {
+        return level.getCheckListContent();
+    }
 }

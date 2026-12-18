@@ -1,5 +1,6 @@
 package game.view;
 
+import game.model.RandomizationType;
 import game.service.*;
 import javafx.scene.layout.Pane;
 
@@ -15,9 +16,9 @@ public class ComputerView extends Pane {
     private final Font font = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf", 8, 8, 8);
     private final Font fontBold = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf", 8, 8, 8);
 
-    public ComputerView() {
+    public ComputerView(boolean showStudentId) {
         createBackground();
-        createWindows();
+        createWindows(showStudentId);
         createMouse();
     }
 
@@ -29,12 +30,13 @@ public class ComputerView extends Pane {
         getChildren().add(backgroundSprite);
     }
 
-    private void createWindows() {
+    private void createWindows(boolean showStudentId) {
         studentWindow = new StudentWindow(font, fontBold, 130, 38);
         answerKeyWindow = new AnswerKeyWindow(font, 60, 20);
 
         answerKeyWindow.addTo(this);
-        studentWindow.addTo(this);
+        if (showStudentId)
+            studentWindow.addTo(this);
     }
 
     private void createMouse() {
