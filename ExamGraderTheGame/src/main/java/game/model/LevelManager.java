@@ -1,20 +1,26 @@
 package game.model;
 
-import java.sql.Time;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import game.model.progress.GameProgress;
+import game.model.progress.LevelProgress;
+
+
 public class LevelManager {
 
     private List<Level> levels;
     private int amountOfLevels;
+    private final GameProgress gameProgress;
 
-    public LevelManager(){
+    public LevelManager(GameProgress gameProgress){
+        this.gameProgress = gameProgress;
         levels = new ArrayList<>();
         amountOfLevels = 9;
         createLevels();
+        applySavedProgress();
     }
 
     private void createLevels(){
@@ -46,17 +52,68 @@ public class LevelManager {
     }
 
     public void unLockLevel(int levelNumber){
-        if (0<=levelNumber && amountOfLevels > levelNumber)
+        if (1 <= levelNumber && amountOfLevels >= levelNumber)
             levels.get(levelNumber -1).setLocked(false);
     }
-    public void reportLevelResult(int levelNumber, int playerScore, int maxScore, long time){
-       // TODO save and show player there result.
+    
+    public void updateLevelResult(int levelNumber, int playerScore, int maxScore, long time){
+        Grade grade = calculateGrade(playerScore, maxScore);
+        Level level = getLevel(levelNumber);
 
+        LevelProgress levelProgress = gameProgress.getLevelProgress(levelNumber);
+        levelProgress.addResult(calculatePoints(playerScore, maxScore), time);
+        levelProgress.updateGrade(grade);
+        level.setGrade(levelProgress.getBestGrade());
+
+        updateMoney(grade);
+
+        if (grade.getValue() >= 3 && levelNumber < amountOfLevels){
+            unLockLevel(levelNumber + 1);
+        }
     }
 
-   // TODO: Skapa jason fil för att spara level resultat. Subtask - läsa skriva till filer.
+    public void updateMoney(Grade grade){
+        int money = calculateMoney(grade);
+        gameProgress.setMoney(gameProgress.getMoney() + money);
+    }
 
-    private void calculateMoney(int score){
-        int money = score * 100; // ??? uträckning för att få pengar vem får detta?
+    private int calculateMoney(Grade grade){
+        return grade.getValue() * 100;
+    }
+
+    private double calculatePoints(int playerScore, int maxScore){
+        return ((double) playerScore /maxScore) * 100;
+    }
+
+    private Grade calculateGrade(int playerScore, int maxScore){
+        double gradePercent = calculatePoints(playerScore, maxScore);
+        if (gradePercent < 60) {
+            return Grade.GRADE_U;
+        }
+        else if (gradePercent <= 70) {
+            return Grade.GRADE_3;
+        }
+        else if (gradePercent <= 90) {
+            return Grade.GRADE_4;
+        }
+        else {
+            return Grade.GRADE_5;
+        }
+    }
+
+    private void applySavedProgress() {
+        for (int i = 1; i <= amountOfLevels; i++) {
+            Level level = getLevel(i);
+            LevelProgress progress = gameProgress.getLevelProgress(i);
+            level.setGrade(progress.getBestGrade());
+
+            if (progress.getBestGrade().getValue() >= 3 && i < amountOfLevels) {
+                getLevel(i + 1).setLocked(false);
+            }
+        }
+    }
+
+    public GameProgress getGameProgress(){
+        return gameProgress;
     }
 }

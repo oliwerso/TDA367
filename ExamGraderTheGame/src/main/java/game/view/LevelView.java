@@ -3,7 +3,6 @@ package game.view;
 import game.service.GameSettings;
 import game.service.Sprite;
 import game.service.SpriteSheet;
-import javafx.application.Platform;
 import javafx.scene.input.ScrollEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.control.ScrollPane;
@@ -16,6 +15,7 @@ public class LevelView extends Pane {
     private ScrollPane scrollPane;
     private Sprite returnHomeButton;
     private Pane levelContent;
+    private LevelInfoView levelInfoView;
 
     public LevelView() {
         levelContent = new Pane();
@@ -38,6 +38,8 @@ public class LevelView extends Pane {
         getChildren().add(scrollPane);
         createReturnHomeButton();
 
+        levelInfoView = new LevelInfoView();
+        getChildren().add(levelInfoView);
     }
 
     private void createLevelContent(){
@@ -82,6 +84,8 @@ public class LevelView extends Pane {
     }
     public Sprite getReturnHomeButton(){return returnHomeButton;}
 
+    public LevelInfoView getLevelInfoView() { return levelInfoView; }
+
     private void enableHorizontalScrolling() {
         scrollPane.addEventFilter(ScrollEvent.SCROLL, event -> {
 
@@ -107,4 +111,7 @@ public class LevelView extends Pane {
         });
     }
 
+    public ScrollPane getScrollPane() {
+        return scrollPane;
+    }
 }

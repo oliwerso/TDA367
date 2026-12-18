@@ -1,8 +1,15 @@
 package game.controller;
 
 import game.model.*;
+import game.model.progress.GameProgress;
+import game.model.progress.LevelProgress;
 import game.service.Clickable;
 import game.service.Draggable;
+import game.model.progress.GameProgressService;
+import game.view.GameView;
+import javafx.scene.paint.Color;
+
+import java.io.IOException;
 import game.service.Sprite;
 import game.service.StopWatch;
 import game.view.GameView;
@@ -16,6 +23,8 @@ public class GameController {
     private final ScreenNavigator screenNavigator;
     private final GameModel gameModel;
     private final LevelManager levelManager;
+    private final GameProgress gameProgress;
+    private final GameProgressService gameProgressService;
     private final ExamController examController;
     private final CheckListController checkListController;
     private final StopWatch stopWatch;
@@ -23,7 +32,7 @@ public class GameController {
     private boolean stamped = false;
     private boolean submittingExam = false;
 
-    public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view,LevelManager levelManager){
+    public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view, LevelManager levelManager, GameProgress gameProgress, GameProgressService gameProgressService){
         this.stopWatch = new StopWatch();
         stopWatch.start();
         this.screenNavigator = screenNavigator;
@@ -33,6 +42,8 @@ public class GameController {
         checkListController = new CheckListController(view.getCheckListView());
         computerController = new ComputerController(view.getComputerView(), gameModel.getStudentAsStrings(), gameModel.getQuestionsAsString(), view::closeComputerView);
         this.levelManager = levelManager;
+        this.gameProgress = gameProgress;
+        this.gameProgressService = gameProgressService;
         setUpListeners();
         updateExamViewCloseButtonListener();
     }
@@ -126,6 +137,16 @@ public class GameController {
         stopWatch.stop();
         int playerScore = gameModel.getPlayerScore();
         int maxScore = gameModel.getMaxScore();
-        levelManager.reportLevelResult(gameModel.getCurrentLevelNumber(),playerScore,maxScore, stopWatch.getTimeElapsedSeconds());
+        levelManager.updateLevelResult(gameModel.getCurrentLevelNumber(),playerScore, maxScore, stopWatch.getTimeElapsedSeconds());
+
+        try {
+            gameProgressService.saveProgress(gameProgress);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        LevelProgress lp = levelManager.getGameProgress().getLevelProgress(gameModel.getCurrentLevelNumber());
+        view.getLevelInfoView().showLevel(gameModel.getCurrentLevelNumber() ,lp, false);
+        Clickable.enable(view.getLevelInfoView().getStartLevel(), screenNavigator::showLevelScreen, Color.WHITE);
     }
 }

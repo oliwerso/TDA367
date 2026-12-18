@@ -15,6 +15,7 @@ public class GameView extends Pane {
     private ExamView examView;
     private CheckListView checkListView;
     private MenuView menuView;
+    private LevelInfoView levelInfoView;
     private Sprite examSprite;
     private Sprite checkListSprite;
     private Sprite toggleLightSprite;
@@ -65,6 +66,9 @@ public class GameView extends Pane {
         createMenuButton();
         createSubmitExamButton();
         createPenSprite();
+
+        levelInfoView = new LevelInfoView();
+        getChildren().add(levelInfoView);
     }
 
     private void createBackground(){
@@ -361,4 +365,6 @@ public class GameView extends Pane {
     public Sprite getSubmitExamButton() {
         return submitExamButton;
     }
+
+    public LevelInfoView getLevelInfoView(){ return levelInfoView; }
 }
