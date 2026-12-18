@@ -68,10 +68,16 @@ public class LevelInfoView extends Pane {
             grade = null;
         }
 
+        if (closeButton != null) {
+            getChildren().remove(closeButton);
+            closeButton = null;
+        }
+
         for(TextSprite score : HiScores) {
             getChildren().remove(score);
             score = null;
         }
+
         HiScores.clear();
 
         getChildren().remove(BG);
