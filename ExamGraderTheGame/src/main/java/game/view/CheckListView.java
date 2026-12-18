@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class CheckListView  extends Pane {
+    private static final SpriteSheet CHECKLIST_SHEET = new SpriteSheet("gameCheclistView.png",160,200);
     private Sprite checkList;
     private List<CheckListItemView> items = new ArrayList<>();
 
@@ -19,16 +20,15 @@ public class CheckListView  extends Pane {
         createItems(checklist);
     }
     public void updateCheckList(CheckList checkList){
-       getChildren().clear();
-       items.clear();
-       createChecklist();
-       createItems(checkList);
+        getChildren().clear();
+        items.clear();
+        createChecklist();
+        createItems(checkList);
 
     }
 
     private void createChecklist(){
-        SpriteSheet sheet = new SpriteSheet("gameCheclistView.png",160,200);
-        checkList = new Sprite(sheet);
+        checkList = new Sprite(CHECKLIST_SHEET);
         checkList.setPosition(60,30);
         getChildren().add(checkList);
     }

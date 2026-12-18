@@ -18,7 +18,7 @@ import java.util.Map;
 public final class Font {
     private static final int SPACING = 1;
     private static final int SPACE_WIDTH = 3;
-    private static final String CHARACTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!?#%&/():=.,*+-^><'";
+    private static final String CHARACTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!?#%&/():=.,*+-^><'_";
     private final Image original;
     private final int letterWidth, letterHeight;
     private final Map<Character, Rectangle2D> letters = new HashMap<>();

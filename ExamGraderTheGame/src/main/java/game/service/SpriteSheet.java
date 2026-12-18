@@ -135,4 +135,13 @@ public class SpriteSheet {
             }
         return out;
     }
+    public Rectangle2D getFrame(int index) {
+        ArrayList<Rectangle2D> frames = chopUpFrames(0);
+
+        if (index < 0 || index >= frames.size()) {
+            throw new IllegalArgumentException("Invalid frame index");
+        }
+
+        return frames.get(index);
+    }
 }

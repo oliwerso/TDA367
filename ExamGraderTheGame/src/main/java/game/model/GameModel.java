@@ -1,36 +1,108 @@
 package game.model;
 
 import game.model.checkItems.CheckList;
+import game.service.TextWrapper;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class GameModel {
 
-        private final GameLevel gameLevel;
-        private int currentExamIndex;
+    private final GameLevel gameLevel;
+    private int currentExamIndex;
+    private final List<Student> students;
+    private final List<Question> questions;
+    PlayerEvaluation playerEvaluation = new PlayerEvaluation();
+    private List<EvaluationResult> evaluationResultList = new ArrayList<>();
 
-        public GameModel(GameLevel gameLevel) {
-            this.gameLevel = gameLevel;
-            this.currentExamIndex = 0;
+    public GameModel(GameLevel gameLevel, List<Student> students, List<Question> questions) {
+        this.gameLevel = gameLevel;
+        this.students = students;
+        this.currentExamIndex = 0;
+        this.questions = questions;
+    }
+
+    public Exam getCurrentExam() {
+        return getCurrentExamTask().getExam();
+    }
+
+    public CheckList getCurrentCheckList() {
+        return getCurrentExamTask().getCheckList();
+    }
+
+    private ExamTask getCurrentExamTask() {
+        return gameLevel.getExamTask(currentExamIndex);
+    }
+
+    public boolean nextExam() {
+        if (currentExamIndex < gameLevel.getExamTasks().size() - 1) {
+            currentExamIndex++;
+            return true;
+        }
+        return false;
+    }
+
+    public boolean hasMoreExams() {
+        return currentExamIndex < gameLevel.getExamTasks().size() - 1;
+    }
+
+    public List<Student> getStudents(){
+        return students;
+    }
+
+    public List<String> getStudentAsStrings(){
+        List<String> codesAndNames = new ArrayList<>();
+        for(Student student : getStudents()){
+            codesAndNames.add(student.getId() + "  -  " + student.getName());
         }
 
-        public Exam getCurrentExam() {
-            return getCurrentExamTask().getExam();
-        }
+        return codesAndNames;
+    }
 
-        public CheckList getCurrentCheckList() {
-            return getCurrentExamTask().getCheckList();
+    public String getQuestionsAsString() {
+        StringBuilder allQuestions = new StringBuilder();
+        int questionNumber = 1;
+        for (Question question : questions) {
+            allQuestions.append(questionNumber).append(". ").append(TextWrapper.wrapTextByWidth(question.getQuestion(), 30))
+                    .append('\n').append("Answer: ").append(question.getCorrectAnswer()).append("\n\n");
+            questionNumber += 1;
         }
+        return allQuestions.toString();
+    }
 
-        private ExamTask getCurrentExamTask() {
-            return gameLevel.getExamTasks().get(currentExamIndex);
-        }
+    public int getTotalExamCount() {
+        return gameLevel.getExamTasks().size();
+    }
 
-        public void nextExam() {
-            if (currentExamIndex < gameLevel.getExamTasks().size() - 1) {
-                currentExamIndex++;
-            }
-        }
+    public int getRemainingExamsAfterCurrent() {
+        return getTotalExamCount() - currentExamIndex - 1;
+    }
 
-        public boolean hasMoreExams() {
-            return currentExamIndex < gameLevel.getExamTasks().size() - 1;
-        }
+    public boolean canSubmitCurrentExam() {
+        CheckListEvaluation evaluation = new CheckListEvaluation(getCurrentCheckList());
+        return evaluation.isCheckListComplete() && getPlayerStamp() != null;
+    }
+
+    public void reportExamTaskResult(){
+        EvaluationResult evaluationResult = playerEvaluation.evaluate(getCurrentExamTask());
+        evaluationResultList.add(evaluationResult);
+    }
+    public int getPlayerScore(){
+        return playerEvaluation.calculateTotalPlayerScore(evaluationResultList);
+    }
+    public int getMaxScore(){
+        return playerEvaluation.maxScore(evaluationResultList);
+    }
+
+    public StampType getPlayerStamp() {
+        return getCurrentExamTask().getPlayerStamp();
+    }
+
+    public void stampCurrentExam(StampType stampType) {
+        getCurrentExamTask().setPlayerStamp(stampType);
+    }
+
+    public int getCurrentLevelNumber() {
+        return gameLevel.getLevelNumber();
+    }
 }
