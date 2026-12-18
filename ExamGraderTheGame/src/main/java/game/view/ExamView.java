@@ -29,6 +29,7 @@ public class ExamView extends Pane {
     private Sprite closeViewButton;
     private static final Font FONT_BOLD = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
     private static final Font FONT = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8);
+    private final Font FONT_ANSWER = Font.fromTtf("comic_8/comic-8.ttf", 12, 12,12);
 
     public ExamView(Exam exam){
         this.exam = exam;
@@ -161,18 +162,20 @@ public class ExamView extends Pane {
             TextSprite code = new TextSprite(FONT_BOLD, answerSheets.get(i).getAnonymousCode());
 
             code.setFill(Color.BLACK);
-            code.setPosition(270,45);
+            code.setPosition(295,45);
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
             String answerText = answerSheets.get(i).getAnswer().getAnswer();
             answerText = answerText.replace("=>", "\n=>");
-            List<String> lines = TextWrapper.wrapText(answerText, 440, FONT);
-            double y = 80;
+            answerText = answerText.replace("^", "**");
+            answerText = (i + 1) + ". " + answerText;
+            List<String> lines = TextWrapper.wrapText(answerText, 420, FONT);
+            double y = 62;
             for (String line : lines) {
-                TextSprite answer = new TextSprite(FONT, line);
+                TextSprite answer = new TextSprite(FONT_ANSWER, line);
                 answer.setFill(Color.BLACK);
-                answer.setPosition(260, y);
+                answer.setPosition(254, y);
                 pages.get(i+1).getChildren().add(answer);
 
                 y += 16;
