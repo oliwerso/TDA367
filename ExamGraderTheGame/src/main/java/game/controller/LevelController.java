@@ -27,7 +27,7 @@ public class LevelController {
                     LevelProgress lp = levelManager.getGameProgress().getLevelProgress(level.getLevelNumber());
                     view.getLevelInfoView().showLevel(level.getLevelNumber() ,lp, true);
                     Clickable.enable(view.getLevelInfoView().getStartLevel(), () -> screenNavigator.showGameScreen(level.getLevelNumber()), Color.WHITE);
-            });
+            }, Color.WHITE);
             }
         }
     }
