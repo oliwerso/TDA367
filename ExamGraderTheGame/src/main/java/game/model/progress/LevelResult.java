@@ -2,10 +2,10 @@ package game.model.progress;
 
 public class LevelResult {
     private double points;
-    private int time;
+    private long time;
 
     public LevelResult(){} //reading JSONfile needs this one
-    public LevelResult(double points, int time){
+    public LevelResult(double points, long time){
         this.points = points;
         this.time = time;
     }
@@ -13,6 +13,6 @@ public class LevelResult {
     public double getPoints() {return points;}
     public void setPoints(double points) {this.points = points;}
 
-    public int getTime() {return time;}
+    public long getTime() {return time;}
     public void setTime(int time) {this.time = time;}
 }

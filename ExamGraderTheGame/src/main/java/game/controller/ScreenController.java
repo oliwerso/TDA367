@@ -15,8 +15,11 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.StackPane;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+
+import java.util.List;
 
 
 public class ScreenController implements ScreenNavigator{
@@ -72,7 +75,7 @@ public class ScreenController implements ScreenNavigator{
 
         GameLevel gameLevel = levelConfiguration.configureLevel(level);// Creates a Gamelevel from Level object structure.
         List<Student> students = levelConfiguration.generateStudentsForComputer(gameLevel);
-        GameModel gameModel = new GameModel(gameLevel,students, levelConfiguration.getQuestions());
+        GameModel gameModel = new GameModel(gameLevel, students, levelConfiguration.getQuestions());
 
         GameView gameView = new GameView(new ExamView(gameModel.getCurrentExam()),new MenuView(),new CheckListView(gameModel.getCurrentCheckList()), new ComputerView());
 

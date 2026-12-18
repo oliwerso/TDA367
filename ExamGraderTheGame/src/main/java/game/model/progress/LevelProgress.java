@@ -21,7 +21,7 @@ public class LevelProgress {
     public void setBestGrade(Grade bestGrade) {this.bestGrade = bestGrade;}
 
 
-    public void addResult(double points, int time) {
+    public void addResult(double points, long time) {
         bestResults.add(new LevelResult(points, time));
 
         bestResults.sort((result1, result2) -> {
@@ -30,7 +30,7 @@ public class LevelProgress {
             if (pointsComparison != 0) {
                 return pointsComparison;
             }
-            return Integer.compare(result1.getTime(), result2.getTime());
+            return Long.compare(result1.getTime(), result2.getTime());
         });
 
         if (bestResults.size() > 5) {
