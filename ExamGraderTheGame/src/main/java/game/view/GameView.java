@@ -21,6 +21,7 @@ public class GameView extends Pane {
     private Sprite toggleLightSprite;
     private Sprite lampLightSprite;
     private Sprite lampSprite;
+    private ComputerView computerView;
     private Sprite computerSprite;
     private Sprite keyboardSprite;
     private Sprite clockSprite;
@@ -37,10 +38,11 @@ public class GameView extends Pane {
     private static final int STACK_FRAME_COUNT = 11;
     private static final Font FONT_BOLD = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
 
-    public GameView(ExamView examView, MenuView menuView,CheckListView checkListView){
+    public GameView(ExamView examView, MenuView menuView,CheckListView checkListView, ComputerView computerView){
         this.examView = examView;
         this.menuView = menuView;
         this.checkListView = checkListView;
+        this.computerView = computerView;
         createBackground();
         createRainWindow();
         createPenHolder();
@@ -331,16 +333,19 @@ public class GameView extends Pane {
     public void createMenuView(){getChildren().add(menuView);}
     public void closeMenuView(){getChildren().remove(menuView);}
     public void createComputerView(){
-        // TODO skapa dator vyn
+        Media.play("universfield-computer-mouse-click-352734.mp3");
+        getChildren().add(computerView);
     }
     public void closeComputerView(){
-        //TODO stäng dator vy
+        getChildren().remove(computerView);
     }
 
     public ExamView getExamView(){return examView;}
     public MenuView getMenuView(){return menuView;}
 
     public CheckListView getCheckListView(){return checkListView;}
+
+    public ComputerView getComputerView() { return computerView; }
 
     public Sprite getExamSprite(){return examSprite;}
 

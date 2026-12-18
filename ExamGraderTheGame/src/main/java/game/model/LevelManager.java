@@ -55,6 +55,7 @@ public class LevelManager {
         if (1 <= levelNumber && amountOfLevels >= levelNumber)
             levels.get(levelNumber -1).setLocked(false);
     }
+    
     public void updateLevelResult(int levelNumber, int playerScore, int maxScore, int time){
         Grade grade = calculateGrade(playerScore, maxScore);
         Level level = getLevel(levelNumber);

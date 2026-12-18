@@ -10,6 +10,13 @@ import game.view.GameView;
 import javafx.scene.paint.Color;
 
 import java.io.IOException;
+import game.service.Sprite;
+import game.service.StopWatch;
+import game.view.GameView;
+import javafx.scene.paint.Color;
+
+import java.util.List;
+import java.sql.Time;
 
 public class GameController {
     private final GameView view;
@@ -20,14 +27,20 @@ public class GameController {
     private final GameProgressService gameProgressService;
     private final ExamController examController;
     private final CheckListController checkListController;
+    private final StopWatch stopWatch;
+    private final ComputerController computerController;
+    private boolean stamped = false;
     private boolean submittingExam = false;
 
     public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view, LevelManager levelManager, GameProgress gameProgress, GameProgressService gameProgressService){
+        this.stopWatch = new StopWatch();
+        stopWatch.start();
         this.screenNavigator = screenNavigator;
         this.gameModel = gameModel;
         this.view = view;
         examController = new ExamController(view.getExamView());
         checkListController = new CheckListController(view.getCheckListView());
+        computerController = new ComputerController(view.getComputerView(), gameModel.getStudentAsStrings(), gameModel.getQuestionsAsString(), view::closeComputerView);
         this.levelManager = levelManager;
         this.gameProgress = gameProgress;
         this.gameProgressService = gameProgressService;
@@ -52,9 +65,9 @@ public class GameController {
         //Submit exam clicked
         Clickable.enable(view.getSubmitExamButton(),this::updateCurrentExam, Color.WHITE);
         //menu clicked
-        Clickable.enable(view.getMenuButton(), view::createMenuView,Color.WHITE);
+        Clickable.enable(view.getMenuButton(), () -> {stopWatch.pause(); view.createMenuView(); },Color.WHITE);
         // in menu, Continue clicked
-        Clickable.enable(view.getMenuView().getContinueButton(),view::closeMenuView, Color.WHITE);
+        Clickable.enable(view.getMenuView().getContinueButton(),() -> {stopWatch.resume(); view.closeMenuView();}, Color.WHITE);
         // in menu, levels clicked
         Clickable.enable(view.getMenuView().getLevelButton(), screenNavigator::showLevelScreen, Color.WHITE); // Behöver mer logik bakom
         // in menu, quit clicked
@@ -80,9 +93,7 @@ public class GameController {
         if (!gameModel.canSubmitCurrentExam()) {
             view.showErrorMessage("CHECKLIST NOT COMPLETED!");
             return;
-
         }
-
         submittingExam = true;
 
         // Animate current exam out of the screen
@@ -123,10 +134,10 @@ public class GameController {
     }
 
     private void finishGame(){
+        stopWatch.stop();
         int playerScore = gameModel.getPlayerScore();
         int maxScore = gameModel.getMaxScore();
-        // TODO rapportera spelarens faktiska tid just nu bara "0"
-        levelManager.updateLevelResult(gameModel.getCurrentLevelNumber(),playerScore, maxScore, 0);
+        levelManager.updateLevelResult(gameModel.getCurrentLevelNumber(),playerScore, maxScore, stopWatch.getTimeElapsedSeconds());
 
         try {
             gameProgressService.saveProgress(gameProgress);

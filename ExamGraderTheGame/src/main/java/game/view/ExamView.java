@@ -24,14 +24,17 @@ public class ExamView extends Pane {
     private List<Pane> pages = new ArrayList<>();
     private List<AnimatedSprite> pageSprites = new ArrayList<>();
     private Sprite turnPageForwardSprite;
+    private Sprite turnPageBackwardSprite;
     private Sprite backgroundSprite;
     private Sprite closeViewButton;
     private static final Font FONT_BOLD = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
-    private static final Font FONT = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8);;
+    private static final Font FONT = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8);
+    private TextWrapper textWrapper;
 
     public ExamView(Exam exam){
         this.exam = exam;
         createBackground();
+        this.textWrapper = new TextWrapper();
         createCoverSheet(this.exam.getCoverSheet());
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
@@ -138,7 +141,19 @@ public class ExamView extends Pane {
         pages.get(0).getChildren().add(submittedPages);
 
         // Answered questions report adding to coverSheet
-        // TODO
+        double margin = 18;
+        double posX = 245;
+        List<Boolean> answeredQuestions = coverSheet.getAnsweredQuestions();
+        SpriteSheet Cross = new SpriteSheet("gameChecklistViewCheckMark.png",15,15);
+
+        for(int i = 0; i < answeredQuestions.size(); i++){
+            if(answeredQuestions.get(i)){
+                Sprite sCross = new Sprite(Cross);
+                sCross.setPosition(posX,113);
+                pages.get(0).getChildren().add(sCross);
+            }
+            posX = posX + margin;
+        }
 
     }
 
@@ -148,14 +163,22 @@ public class ExamView extends Pane {
             TextSprite code = new TextSprite(FONT_BOLD, answerSheets.get(i).getAnonymousCode());
 
             code.setFill(Color.BLACK);
-            code.setPosition(280,45);
+            code.setPosition(270,45);
             pages.get(i+1).getChildren().add(code);
 
             //Adding answer to answerSheet
-            TextSprite answer = new TextSprite(FONT,answerSheets.get(i).getAnswer().getAnswer());
-            answer.setFill(Color.BLACK);
-            answer.setPosition(280,160);
-            pages.get(i+1).getChildren().add(answer);
+            String answerText = answerSheets.get(i).getAnswer().getAnswer();
+            answerText = answerText.replace("=>", "\n=>");
+            List<String> lines = textWrapper.wrapText(answerText, 480, FONT);
+            double y = 80;
+            for (String line : lines) {
+                TextSprite answer = new TextSprite(FONT, line);
+                answer.setFill(Color.BLACK);
+                answer.setPosition(260, y);
+                pages.get(i+1).getChildren().add(answer);
+
+                y += 16;
+            }
 
             // Adding pageNumber to answerSheet
             TextSprite pageNumber = new TextSprite(FONT,String.valueOf(answerSheets.get(i).getPageNumber()));
@@ -164,9 +187,9 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(pageNumber);
 
             // Adding Question number to answerSheet
-            TextSprite questionNr = new TextSprite(FONT, String.valueOf(answerSheets.get(i).getPageNumber()));
+            TextSprite questionNr = new TextSprite(FONT,"Question nr: "+ String.valueOf(answerSheets.get(i).getQuestionNumber()));
             questionNr.setFill(Color.BLACK);
-            questionNr.setPosition(260,60);
+            questionNr.setPosition(240,32);
             pages.get(i+1).getChildren().add(questionNr);
 
         }
