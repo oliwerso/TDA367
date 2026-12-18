@@ -24,21 +24,15 @@ public class LevelManager {
     }
 
     private void createLevels(){
-        // skapa ett skal för de nio levlar som ska finnas.
-        Set<RandomizationType> checkListContent = new HashSet<>();
-        checkListContent.add(RandomizationType.DATE);
-        checkListContent.add(RandomizationType.INVIGILATOR_APPROVAL);
-        checkListContent.add(RandomizationType.STUDENT_APPROVAL);
-
-        levels.add(new Level(1,false, ExamType.MATH,13, 4, Set.of(),checkListContent)); // Exempel
-        levels.add(new Level(2,true, ExamType.MATH,13,4, Set.of(),checkListContent));
-        levels.add(new Level(3,true, ExamType.MATH,13,4, Set.of(),checkListContent));
-        levels.add(new Level(4,true, ExamType.MATH,13,7, Set.of(),checkListContent));
-        levels.add(new Level(5,true, ExamType.MATH,13,7, Set.of(),checkListContent));
-        levels.add(new Level(6,true, ExamType.MATH,13,7, Set.of(),checkListContent));
-        levels.add(new Level(7,true, ExamType.MATH,13,10, Set.of(),checkListContent));
-        levels.add(new Level(8,true, ExamType.MATH,13,10, Set.of(),checkListContent));
-        levels.add(new Level(9,true, ExamType.MATH,13,10, Set.of(),checkListContent));
+        levels.add(new Level(1,false, ExamType.MATH,13, 4, Set.of(),Set.of(RandomizationType.SHEETS_AMOUNT,RandomizationType.INVIGILATOR_APPROVAL)));
+        levels.add(new Level(2,true, ExamType.PROGRAMMING,13,4, Set.of(),Set.of(RandomizationType.STUDENT_ID,RandomizationType.SHEETS_AMOUNT,RandomizationType.STUDENT_APPROVAL,RandomizationType.INVIGILATOR_APPROVAL)));
+        levels.add(new Level(3,true, ExamType.MATH,13,4, Set.of(),Set.of(RandomizationType.STUDENT_ID,RandomizationType.SHEETS_AMOUNT,RandomizationType.STUDENT_APPROVAL,RandomizationType.INVIGILATOR_APPROVAL)));
+        levels.add(new Level(4,true, ExamType.PROGRAMMING,13,7, Set.of(),Set.of(RandomizationType.STUDENT_ID,RandomizationType.SHEETS_AMOUNT,RandomizationType.STUDENT_APPROVAL,RandomizationType.INVIGILATOR_APPROVAL,RandomizationType.ANSWERS_AMOUNT)));
+        levels.add(new Level(5,true, ExamType.MATH,13,7, Set.of(),Set.of(RandomizationType.STUDENT_ID,RandomizationType.SHEETS_AMOUNT,RandomizationType.STUDENT_APPROVAL,RandomizationType.INVIGILATOR_APPROVAL,RandomizationType.ANSWERS_AMOUNT)));
+        levels.add(new Level(6,true, ExamType.PROGRAMMING,13,7, Set.of(),Set.of(RandomizationType.STUDENT_ID,RandomizationType.SHEETS_AMOUNT,RandomizationType.STUDENT_APPROVAL,RandomizationType.INVIGILATOR_APPROVAL,RandomizationType.ANSWERS_AMOUNT)));
+        levels.add(new Level(7,true, ExamType.MATH,13,10, Set.of(),Set.of(RandomizationType.STUDENT_ID,RandomizationType.SHEETS_AMOUNT,RandomizationType.STUDENT_APPROVAL,RandomizationType.INVIGILATOR_APPROVAL,RandomizationType.ANSWERS_AMOUNT)));
+        levels.add(new Level(8,true, ExamType.PROGRAMMING,13,10, Set.of(),Set.of(RandomizationType.STUDENT_ID,RandomizationType.SHEETS_AMOUNT,RandomizationType.STUDENT_APPROVAL,RandomizationType.INVIGILATOR_APPROVAL,RandomizationType.ANSWERS_AMOUNT)));
+        levels.add(new Level(9,true, ExamType.MATH,13,10, Set.of(),Set.of(RandomizationType.STUDENT_ID,RandomizationType.SHEETS_AMOUNT,RandomizationType.STUDENT_APPROVAL,RandomizationType.INVIGILATOR_APPROVAL,RandomizationType.ANSWERS_AMOUNT)));
 
     }
     public List<Level> getLevels(){

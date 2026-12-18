@@ -1,15 +1,10 @@
 
 
 package game.model;
+import game.model.checkItems.*;
 import game.model.factory.ExamFactory;
 import game.model.factory.StudentFactory;
 import game.model.generator.CategoryGenerator;
-import game.model.checkItems.CheckAnonymousCode;
-import game.model.checkItems.CheckDate;
-import game.model.checkItems.CheckInvigilatorApproval;
-import game.model.checkItems.CheckList;
-import game.model.checkItems.CheckSheetAmount;
-import game.model.checkItems.CheckStudentApproval;
 import game.service.ReadJSON;
 import com.fasterxml.jackson.core.type.TypeReference;
 import java.io.IOException;
@@ -98,12 +93,10 @@ public class LevelConfiguration {
                 case INVIGILATOR_APPROVAL:
                     checkList.getCheckList().add(new CheckInvigilatorApproval(exam));
                     break;
-                
-                case STUDENT_NAME:
+
                 case ANSWERS_AMOUNT:
-                        throw new UnsupportedOperationException(
-                            "Missing checklinst item: " + type
-                        );
+                    checkList.getCheckList().add(new CheckQuestionNumbers(exam));
+                    break;
 
             }       
         }
