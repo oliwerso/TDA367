@@ -39,7 +39,7 @@ public class LevelInfoView extends Pane {
 
         if (showClose)
             showCloseButton();
-        
+
         showLevelNumber(levelNumber);
         showStartLevel();
         showHighScore(levelProgress.getBestResults());
@@ -93,7 +93,7 @@ public class LevelInfoView extends Pane {
     public void showHighScore(List<LevelResult> results){
         int i = 0;
         for (LevelResult result : results) {
-            TextSprite text = new TextSprite(fontScore, (i + 1) + ". " + result.getTime() + " ...... " + result.getPoints() + "/30p");
+            TextSprite text = new TextSprite(fontScore, (i + 1) + ". " + result.getTime() + " ...... " + result.getPoints() + "p");
             text.setPosition(145, 90 + (i*14));
             i += 1;
             HiScores.add(text);
