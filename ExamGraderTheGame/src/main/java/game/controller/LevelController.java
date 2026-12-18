@@ -2,6 +2,7 @@ package game.controller;
 
 import game.model.Level;
 import game.model.LevelManager;
+import game.model.progress.LevelProgress;
 import game.service.Clickable;
 import game.service.Highlight;
 import game.view.LevelView;
@@ -23,10 +24,10 @@ public class LevelController {
         Clickable.enable(view.getReturnHomeButton(),screenNavigator::showHomeScreen,Color.WHITE);
         for (Level level: levelManager.getLevels()) {
             if(!level.getIsLocked()){
-                            Clickable.enable(view.getLevelCircle(i),
-                    () -> {
-                view.getLevelSelectView().showLevel(level);
-                Clickable.enable(view.getLevelSelectView().getStartLevel(), () -> screenNavigator.showGameScreen(levelNum), Color.WHITE);
+                Clickable.enable(view.getLevelCircle(level.getLevelNumber() - 1), () -> {
+                    LevelProgress lp = levelManager.getGameProgress().getLevelProgress(level.getLevelNumber());
+                    view.getLevelSelectView().showLevel(level.getLevelNumber() ,lp);
+                    Clickable.enable(view.getLevelSelectView().getStartLevel(), () -> screenNavigator.showGameScreen(level.getLevelNumber()), Color.WHITE);
             });
             }
         }

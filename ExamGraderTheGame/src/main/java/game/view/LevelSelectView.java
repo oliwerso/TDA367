@@ -1,22 +1,31 @@
 package game.view;
 
+import game.model.Grade;
 import game.model.Level;
+import game.model.progress.LevelProgress;
+import game.model.progress.LevelResult;
 import game.service.*;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
+
+import java.util.ArrayList;
+import java.util.List;
 
 
 public class LevelSelectView extends Pane {
     private final SpriteSheet sheet = new SpriteSheet("LevelSelect.png", 220, 160);
     private final SpriteSheet closeSpriteSheet  = new SpriteSheet("CloseLevelSelect.png", 17, 18);
     private final SpriteSheet startLevelSheet  = new SpriteSheet("LevelSelectPlay.png", 27, 27);
-    private final Font font = Font.fromTtf("AngryBirdsPixela.ttf", 32, 32,32);
+    private final Font font = Font.fromTtf("comic_8/comic-8.ttf", 24, 24,24);
+    private final Font fontScore = Font.fromTtf("comic_8/comic-8.ttf", 12, 12,12);
     private Sprite levelSelect;
     private Sprite closeButton;
     private TextSprite levelName;
     private Sprite startLevel;
+    private List<TextSprite> HiScores = new ArrayList<>();
+    private TextSprite grade;
 
-    public void showLevel(Level level) {
+    public void showLevel(int levelNumber, LevelProgress levelProgress) {
         hide();
 
         levelSelect = new Sprite(sheet);
@@ -24,8 +33,10 @@ public class LevelSelectView extends Pane {
         getChildren().add(levelSelect);
 
         showCloseButton();
-        showLevelName();
+        showLevelNumber(levelNumber);
         showStartLevel();
+        showHighScore(levelProgress.getBestResults());
+        showGrade(levelProgress.getBestGrade());
     }
 
     public void hide() {
@@ -48,6 +59,17 @@ public class LevelSelectView extends Pane {
             getChildren().remove(startLevel);
             startLevel = null;
         }
+
+        if (grade != null) {
+            getChildren().remove(grade);
+            grade = null;
+        }
+
+        for(TextSprite score : HiScores) {
+            getChildren().remove(score);
+            score = null;
+        }
+        HiScores.clear();
     }
 
     public void showCloseButton(){
@@ -57,10 +79,30 @@ public class LevelSelectView extends Pane {
         getChildren().add(closeButton);
     }
 
-    public void showLevelName(){
-        levelName = new TextSprite(font, "Tutorial:");
-        levelName.setPosition(145, 170);
+    public void showLevelNumber(int levelNumber){
+        levelName = new TextSprite(font, "Level " + levelNumber + ":");
+        levelName.setPosition(145, 180);
         getChildren().add(levelName);
+    }
+
+    public void showHighScore(List<LevelResult> results){
+        int i = 0;
+        for (LevelResult result : results) {
+            TextSprite text = new TextSprite(fontScore, (i + 1) + ". " + result.getTime() + " ...... " + result.getPoints() + "/30p");
+            text.setPosition(145, 90 + (i*14));
+            i += 1;
+            HiScores.add(text);
+        }
+        getChildren().addAll(HiScores);
+    }
+
+    public void showGrade(Grade g){
+        String s = String.valueOf(g.getValue());
+        if (s.equals("0"))
+            s = "U";
+        grade = new TextSprite(font, s);
+        grade.setPosition(285,106);
+        getChildren().add(grade);
     }
 
     public void showStartLevel(){

@@ -111,4 +111,8 @@ public class LevelManager {
             }
         }
     }
+
+    public GameProgress getGameProgress(){
+        return gameProgress;
+    }
 }
