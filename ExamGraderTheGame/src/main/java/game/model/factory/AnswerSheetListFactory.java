@@ -23,16 +23,16 @@ public class AnswerSheetListFactory {
 
         for (int i = 0; i < questions.size(); i++) {
 
-            // int amountOfSheets = Rg.generateInt(1,2); // Slumpa antal sidor
+            Question question = questions.get(i);
 
+            if (question == null) {
+                continue;
+            }
 
-          //  for (int i = 0; i < amountOfSheets; i++) {
+            AnswerSheet sheet = AsFactory.createAnswerSheet(i+1, question, pageNumber, anonymousCode);
+            answerSheetList.add(sheet);
+            pageNumber++;
 
-                AnswerSheet sheet = AsFactory.createAnswerSheet(i, questions.get(i), pageNumber, anonymousCode);
-                answerSheetList.add(sheet);
-                pageNumber++;
-
-            //}
         }
 
         return answerSheetList;

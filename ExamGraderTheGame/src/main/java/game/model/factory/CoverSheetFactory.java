@@ -55,7 +55,7 @@ public class CoverSheetFactory {
 
     private List<Boolean> generateAnsweredQuestions(Set<RandomizationType> RSTypes, List<Boolean> answeredQuestions) {
         if(RSTypes.contains(RandomizationType.ANSWERS_AMOUNT) && randomGenerator.happens(Probability)) {
-            int index = randomGenerator.generateInt(0, answeredQuestions.size()-1);
+            int index = randomGenerator.generateInt(0, answeredQuestions.size()-2);
             answeredQuestions.set(index, !answeredQuestions.get(index));
         }
         return answeredQuestions;
