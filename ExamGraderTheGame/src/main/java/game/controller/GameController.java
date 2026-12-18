@@ -1,9 +1,6 @@
 package game.controller;
 
-import game.model.GameModel;
-import game.model.Exam;
-import game.model.ExamStatus;
-import game.model.StampType;
+import game.model.*;
 import game.service.Clickable;
 import game.service.Draggable;
 import game.service.Sprite;
@@ -16,7 +13,7 @@ public class GameController {
     private final GameModel gameModel;
     private final ExamController examController;
     private final CheckListController checkListController;
-    private boolean stamped = false;
+    private boolean submittingExam = false;
 
     public GameController(ScreenNavigator screenNavigator, GameModel gameModel, GameView view){
         this.screenNavigator = screenNavigator;
@@ -25,6 +22,7 @@ public class GameController {
         examController = new ExamController(view.getExamView());
         checkListController = new CheckListController(view.getCheckListView());
         setUpListeners();
+        updateExamViewCloseButtonListener();
     }
 
     private void setUpListeners(){
@@ -32,8 +30,6 @@ public class GameController {
         Clickable.enable(view.getExamSprite(),()-> view.showExamAndCheckList(),Color.WHITE);
         //CheckList clicked
         Clickable.enable(view.getCheckListSprite(),()-> view.showExamAndCheckList(),Color.WHITE);
-        // ExamView background clicked - close examView and checklistView
-        Clickable.enable(view.getExamView().getBackgroundSprite(), ()-> view.closeExamAndCheckList());
         // Lamp clicked
         Clickable.enable(view.getToggleLightSprite(), ()-> view.toggleLight(), Color.WHITE);
         //Computer clicked
@@ -43,34 +39,78 @@ public class GameController {
         Clickable.enable(view.getPassStampSprite(),()->stampExam(StampType.PASSED),Color.WHITE);
         //Pen draggable
         Draggable.enable(view.getPenSprite(),Color.WHITE);
+        //Submit exam clicked
+        Clickable.enable(view.getSubmitExamButton(),this::updateCurrentExam, Color.WHITE);
         //menu clicked
-        Clickable.enable(view.getMenuButton(), ()->view.createMenuView(),Color.WHITE);
+        Clickable.enable(view.getMenuButton(), view::createMenuView,Color.WHITE);
         // in menu, Continue clicked
-        Clickable.enable(view.getMenuView().getContinueButton(),()-> view.closeMenuView(), Color.WHITE);
+        Clickable.enable(view.getMenuView().getContinueButton(),view::closeMenuView, Color.WHITE);
         // in menu, levels clicked
-        Clickable.enable(view.getMenuView().getLevelButton(), ()-> screenNavigator.showLevelScreen(), Color.WHITE); // Behöver mer logik bakom
+        Clickable.enable(view.getMenuView().getLevelButton(), screenNavigator::showLevelScreen, Color.WHITE); // Behöver mer logik bakom
         // in menu, quit clicked
-        Clickable.enable(view.getMenuView().getQuitButton(), ()-> screenNavigator.showHomeScreen(),Color.WHITE); // Behöver mer logik
+        Clickable.enable(view.getMenuView().getQuitButton(), screenNavigator::showHomeScreen,Color.WHITE); // Behöver mer logik
+    }
+    private void updateExamViewCloseButtonListener(){
+        // ExamView closeButton clicked - close examView and checklistView
+        Clickable.enable(view.getExamView().getCloseViewButton(), view::closeExamAndCheckList, Color.WHITE);
+
     }
 
-    private void updateCurrentExam(){
-        gameModel.nextExam();
-        view.getExamView().updateExam(gameModel.getCurrentExam());
-        view.getCheckListView().updateCheckList(gameModel.getCurrentCheckList());
+    private void updateCurrentExam() {
 
-        checkListController.updateListners();
-        examController.reset();
-        examController.updateListener();
-
-    }
-    private void stampExam(StampType stampType){
-        if(!stamped) {
-            view.showStampAnimation(stampType);
-            stamped=true;
-            // TODO jämnför spelarens svar med exams examStatus- CheckListEvalution
+        if (submittingExam) {
+            return;
         }
+
+        CheckListEvaluation evaluation = new CheckListEvaluation(gameModel.getCurrentCheckList());
+
+        // Check that checklist is complete and exam is stamped
+        if (!evaluation.isCheckListComplete()) {
+            return;
+        }
+        if (gameModel.getPlayerStamp() == null) {
+            return;
+        }
+        submittingExam = true;
+
+        // Animate current exam out of the screen
+        view.animateExamOut(() -> {
+
+            view.updateExamPaperStack(gameModel.getRemainingExamsAfterCurrent(), gameModel.getTotalExamCount());
+            // Check if there are more exams
+            if (!gameModel.nextExam()) {
+                finishGame();
+                return;
+            }
+
+            // Update to next exam
+            view.getExamView().updateExam(gameModel.getCurrentExam());
+            view.getCheckListView().updateCheckList(gameModel.getCurrentCheckList());
+
+            // Reset visual objects
+            view.resetExamSprite();
+
+
+            // Update listeners
+            checkListController.updateListners();
+            examController.reset();
+            examController.updateListener();
+
+            updateExamViewCloseButtonListener();
+
+            submittingExam = false;
+        });
     }
 
+    private void stampExam(StampType stampType){
+        if (gameModel.getPlayerStamp() != null) {
+            return;
+        }
+        gameModel.stampCurrentExam(stampType);
+        view.showStampAnimation(stampType);
+    }
 
-
+    private void finishGame(){
+        System.out.println("game done");
+    }
 }

@@ -12,15 +12,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ExamView extends Pane {
+
+    private static final SpriteSheet BACKGROUND_SHEET = new SpriteSheet("gameExamViewBackground.png",480,350);
+    private static final SpriteSheet CLOSE_BUTTON_SHEET = new SpriteSheet("gameCloseViewButton.png",30,30);
+    private static final SpriteSheet COVER_SHEET_SHEET = new SpriteSheet("gameExamCoverSheet.png", 230, 250);
+    private static final SpriteSheet ANSWER_SHEET_SHEET = new SpriteSheet("gameExamAnswer.png",230,250);
+    private static final SpriteSheet TURN_PAGE_ARROW_SHEET = new SpriteSheet("turnPageArrow.png",24,24);
+    private static final SpriteSheet CHECK_MARK_SHEET = new SpriteSheet("gameValidCheck.png",20,20);
+
     private Exam exam;
     private List<Pane> pages = new ArrayList<>();
     private List<AnimatedSprite> pageSprites = new ArrayList<>();
     private Sprite turnPageForwardSprite;
     private Sprite turnPageBackwardSprite;
     private Sprite backgroundSprite;
-    private final Font fontBold;
-    private final Font font;
-    private final TextWrapper textWrapper = new TextWrapper();
+    private Sprite closeViewButton;
+    private static final Font FONT_BOLD = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
+    private static final Font FONT = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8);;
 
     public ExamView(Exam exam){
         fontBold = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
@@ -31,6 +39,7 @@ public class ExamView extends Pane {
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
         createTurnPageForwardArrow();
+        createCloseButton();
         setPickOnBounds(false);
     }
 
@@ -45,24 +54,25 @@ public class ExamView extends Pane {
         createAnswerSheets(this.exam.getAnswerSheets());
         showPage(0); // First page on top.
         createTurnPageForwardArrow();
+        createCloseButton();
     }
 
     private void createBackground(){
-        SpriteSheet backgroundSheet = new SpriteSheet("gameExamViewBackground.png",480,350);
-        backgroundSprite = new Sprite(backgroundSheet);
-
+        backgroundSprite = new Sprite(BACKGROUND_SHEET);
         backgroundSprite.setPosition(0,-GameSettings.getScreenHeightOffset());
 
         getChildren().add(backgroundSprite);
     }
+    private void createCloseButton(){
+        closeViewButton = new Sprite(CLOSE_BUTTON_SHEET);
+        closeViewButton.setPosition(430,10);
+        getChildren().add(closeViewButton);
+    }
 
     private void createCoverSheet(CoverSheet coverSheet) {
-        SpriteSheet coverSheetSheet = new SpriteSheet("gameExamCoverSheet.png", 230, 250);
-        coverSheetSheet.define("turnPage", 0, 100);
-
+        COVER_SHEET_SHEET.define("turnPage", 0, 100);
         Pane page = new Pane();
-
-        AnimatedSprite cover = new AnimatedSprite(coverSheetSheet, "turnPage");
+        AnimatedSprite cover = new AnimatedSprite(COVER_SHEET_SHEET, "turnPage");
         cover.setPosition(180, 40 - GameSettings.getScreenHeightOffset());
 
         page.getChildren().add(cover);
@@ -73,13 +83,11 @@ public class ExamView extends Pane {
     }
 
     private void createAnswerSheets(List<AnswerSheet> answers){
-        SpriteSheet answersSheet = new SpriteSheet("gameExamAnswer.png",230,250);
-        answersSheet.define("turnPage",0,100);
-
+        ANSWER_SHEET_SHEET.define("turnPage",0,100);
         for (AnswerSheet answer : answers) {
             Pane page = new Pane();
 
-            AnimatedSprite paper = new AnimatedSprite(answersSheet, "turnPage");
+            AnimatedSprite paper = new AnimatedSprite(ANSWER_SHEET_SHEET, "turnPage");
             paper.setPosition(180, 40 - GameSettings.getScreenHeightOffset());
             page.getChildren().add(paper);
 
@@ -92,8 +100,7 @@ public class ExamView extends Pane {
     }
 
     private void createTurnPageForwardArrow(){
-        SpriteSheet turnPageArrowSheet = new SpriteSheet("turnPageArrow.png",24,24);
-        turnPageForwardSprite = new Sprite(turnPageArrowSheet);
+        turnPageForwardSprite = new Sprite(TURN_PAGE_ARROW_SHEET);
 
         turnPageForwardSprite.setPosition(380,220);
         getChildren().add(turnPageForwardSprite);
@@ -101,17 +108,17 @@ public class ExamView extends Pane {
     private void addInformationToCoverSheet(CoverSheet coverSheet){
         // Adding StudentID to coverSheet
 
-        TextSprite code = new TextSprite(fontBold,coverSheet.getStudentID());
+        TextSprite code = new TextSprite(FONT_BOLD,coverSheet.getStudentID());
+
         code.setFill(Color.BLACK);
         code.setPosition(280,40);
         pages.get(0).getChildren().add(code);
 
         // Student- and Invigilator-Approval adding to coverSheet
-        SpriteSheet checkSheet = new SpriteSheet("gameValidCheck.png",20,20);
-        Sprite checkIvigilatorSprite = new Sprite(checkSheet);
+        Sprite checkIvigilatorSprite = new Sprite(CHECK_MARK_SHEET);
         checkIvigilatorSprite.setPosition(370,195);
 
-        Sprite checkStudentSprite = new Sprite(checkSheet);
+        Sprite checkStudentSprite = new Sprite(CHECK_MARK_SHEET);
         checkStudentSprite.setPosition(370,181);
 
         if(coverSheet.getInvigilatorApproval()){
@@ -122,13 +129,13 @@ public class ExamView extends Pane {
         }
         // Date adding to coverSheet
         LocalDate date = coverSheet.getDate();
-        TextSprite dateText = new TextSprite(fontBold, date.toString());
+        TextSprite dateText = new TextSprite(FONT_BOLD, date.toString());
         dateText.setFill(Color.BLACK);
         dateText.setPosition(280,220);
         pages.get(0).getChildren().add(dateText);
 
         //Submitted pages adding to coverSheet
-        TextSprite submittedPages = new TextSprite(fontBold, String.valueOf(coverSheet.getSheetsAmount()));
+        TextSprite submittedPages = new TextSprite(FONT_BOLD, String.valueOf(coverSheet.getSheetsAmount()));
         submittedPages.setFill(Color.BLACK);
         submittedPages.setPosition(343,158);
         pages.get(0).getChildren().add(submittedPages);
@@ -153,7 +160,8 @@ public class ExamView extends Pane {
     private void addTextToAnswerSheets(List<AnswerSheet> answerSheets){
         for (int i = 0; i<answerSheets.size(); i++){
             //Adding anonymousCode to answerSheet
-            TextSprite code = new TextSprite(fontBold, answerSheets.get(i).getAnonymousCode());
+            TextSprite code = new TextSprite(FONT_BOLD, answerSheets.get(i).getAnonymousCode());
+
             code.setFill(Color.BLACK);
             code.setPosition(270,45);
             pages.get(i+1).getChildren().add(code);
@@ -174,12 +182,13 @@ public class ExamView extends Pane {
             }
 
             // Adding pageNumber to answerSheet
-            TextSprite pageNumber = new TextSprite(font,String.valueOf(answerSheets.get(i).getPageNumber()));
+            TextSprite pageNumber = new TextSprite(FONT,String.valueOf(answerSheets.get(i).getPageNumber()));
             pageNumber.setFill(Color.BLACK);
             pageNumber.setPosition(390,32);
             pages.get(i+1).getChildren().add(pageNumber);
 
             // Adding Question number to answerSheet
+            TextSprite questionNr = new TextSprite(FONT, String.valueOf(answerSheets.get(i).getPageNumber()));
             TextSprite questionNr = new TextSprite(font,"Question nr: "+ String.valueOf(answerSheets.get(i).getQuestionNumber()));
             questionNr.setFill(Color.BLACK);
             questionNr.setPosition(240,32);
@@ -203,10 +212,6 @@ public class ExamView extends Pane {
             turnPageForwardSprite.toFront();
             onFinished.run();
         });
-    }
-    public void turnPageBackward(int currentPage){
-        //TODO lösa så att man kan göra animationen baklänges in i skärmen
-
     }
     public void showPage(int pageIndex) {
         for (int i = 0; i < pages.size(); i++) {
@@ -237,9 +242,7 @@ public class ExamView extends Pane {
 
     public Sprite getTurnPageForwardSprite(){return turnPageForwardSprite;}
     public Sprite getBackgroundSprite(){return backgroundSprite;}
-
-    public Sprite getTurnPageBackwardSprite() {
-        return turnPageBackwardSprite;
+    public Sprite getCloseViewButton() {
+        return closeViewButton;
     }
-
 }
