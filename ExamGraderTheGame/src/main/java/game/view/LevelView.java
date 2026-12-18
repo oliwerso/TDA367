@@ -98,7 +98,7 @@ public class LevelView extends Pane {
     private  Timeline holdScroll;
 
      private void creatArrows() {
-       SpriteSheet arrowSheet = new SpriteSheet("arrow.png", 40 , 40);
+       SpriteSheet arrowSheet = new SpriteSheet("arrow.png", 32, 32);
         leftArrow = new Sprite(arrowSheet);
         rightArrow = new Sprite(arrowSheet);
 
