@@ -78,7 +78,6 @@ public class ScreenController implements ScreenNavigator{
 
         GameController gameController = new GameController(this,gameModel,gameView);
 
-
         show(gameView);
     }
 
