@@ -99,8 +99,8 @@ public class LevelInfoView extends Pane {
     public void showHighScore(List<LevelResult> results){
         int i = 0;
         for (LevelResult result : results) {
-            TextSprite text = new TextSprite(fontScore, (i + 1) + ". " + result.getTime() + " ...... " + result.getPoints() + "p");
-            text.setPosition(145, 90 + (i*14));
+            TextSprite text = new TextSprite(fontScore, (i + 1) + ". " + result.getTime() + "s " + " ...... " + result.getPoints() + "p");
+            text.setPosition(148, 90 + (i*14));
             i += 1;
             HiScores.add(text);
         }

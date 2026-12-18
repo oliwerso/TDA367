@@ -23,13 +23,16 @@ public class LevelController {
         Clickable.enable(view.getReturnHomeButton(),screenNavigator::showHomeScreen,Color.WHITE);
         for (Level level: levelManager.getLevels()) {
             if(!level.getIsLocked()){
-                Clickable.enable(view.getLevelCircle(level.getLevelNumber() - 1), () -> {
-                    LevelProgress lp = levelManager.getGameProgress().getLevelProgress(level.getLevelNumber());
-                    view.getLevelInfoView().showLevel(level.getLevelNumber() ,lp, true);
-                    Clickable.enable(view.getLevelInfoView().getStartLevel(), () -> screenNavigator.showGameScreen(level.getLevelNumber()), Color.WHITE);
-            }, Color.WHITE);
+                enableLevelSelect(level);
             }
         }
     }
 
+    public void enableLevelSelect(Level level){
+        Clickable.enable(view.getLevelCircle(level.getLevelNumber() - 1), () -> {
+            LevelProgress lp = levelManager.getGameProgress().getLevelProgress(level.getLevelNumber());
+            view.getLevelInfoView().showLevel(level.getLevelNumber() ,lp, true);
+            Clickable.enable(view.getLevelInfoView().getStartLevel(), () -> screenNavigator.showGameScreen(level.getLevelNumber()), Color.WHITE);
+        }, Color.WHITE);
+    }
 }
