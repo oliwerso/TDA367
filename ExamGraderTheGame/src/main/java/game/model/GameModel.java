@@ -107,10 +107,6 @@ public class GameModel {
         return getTotalExamCount() - currentExamIndex - 1;
     }
 
-    public StampType getPlayerStamp() {
-        return getCurrentExamTask().getPlayerStamp();
-    }
-
     public boolean canSubmitCurrentExam() {
         CheckListEvaluation evaluation = new CheckListEvaluation(getCurrentCheckList());
         return evaluation.isCheckListComplete() && getPlayerStamp() != null;
@@ -128,7 +124,7 @@ public class GameModel {
     }
 
     public StampType getPlayerStamp() {
-    return getCurrentExamTask().getPlayerStamp();
+        return getCurrentExamTask().getPlayerStamp();
     }
 
     public void stampCurrentExam(StampType stampType) {
