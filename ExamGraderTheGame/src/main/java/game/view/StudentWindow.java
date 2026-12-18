@@ -48,6 +48,7 @@ public class StudentWindow extends ComputerWindow {
     }
 
     public void setSearchText(String query) {
+        Media.setVolume("soundsgreat-keyboard-chspsil-146640.mp3", 0.4);
         Media.play("soundsgreat-keyboard-chspsil-146640.mp3");
         searchText.setText("Search: " + query + "_");
     }
