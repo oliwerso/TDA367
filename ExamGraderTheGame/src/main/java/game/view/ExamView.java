@@ -28,11 +28,10 @@ public class ExamView extends Pane {
     private Sprite backgroundSprite;
     private Sprite closeViewButton;
     private static final Font FONT_BOLD = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
-    private static final Font FONT = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8);;
+    private static final Font FONT = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8);
+    private TextWrapper textWrapper;
 
     public ExamView(Exam exam){
-        fontBold = Font.fromTtf("pixel_operator/PixelOperatorMono8-Bold.ttf",8,8,8);
-        font = Font.fromTtf("pixel_operator/PixelOperatorMono8.ttf",8,8,8); // 8px minsta möjliga
         this.exam = exam;
         createBackground();
         createCoverSheet(this.exam.getCoverSheet());
@@ -40,6 +39,7 @@ public class ExamView extends Pane {
         showPage(0); // First page on top.
         createTurnPageForwardArrow();
         createCloseButton();
+        textWrapper = new TextWrapper();
         setPickOnBounds(false);
     }
 
@@ -170,10 +170,10 @@ public class ExamView extends Pane {
             String answerText = answerSheets.get(i).getAnswer().getAnswer();
             System.out.println(answerSheets.get(i).getAnswer().getAnswer());
             answerText = answerText.replace("=>", "\n=>");
-            List<String> lines = textWrapper.wrapText(answerText, 480, font);
+            List<String> lines = textWrapper.wrapText(answerText, 480, FONT);
             double y = 80;
             for (String line : lines) {
-                TextSprite answer = new TextSprite(font, line);
+                TextSprite answer = new TextSprite(FONT, line);
                 answer.setFill(Color.BLACK);
                 answer.setPosition(260, y);
                 pages.get(i+1).getChildren().add(answer);
@@ -188,8 +188,7 @@ public class ExamView extends Pane {
             pages.get(i+1).getChildren().add(pageNumber);
 
             // Adding Question number to answerSheet
-            TextSprite questionNr = new TextSprite(FONT, String.valueOf(answerSheets.get(i).getPageNumber()));
-            TextSprite questionNr = new TextSprite(font,"Question nr: "+ String.valueOf(answerSheets.get(i).getQuestionNumber()));
+            TextSprite questionNr = new TextSprite(FONT,"Question nr: "+ String.valueOf(answerSheets.get(i).getQuestionNumber()));
             questionNr.setFill(Color.BLACK);
             questionNr.setPosition(240,32);
             pages.get(i+1).getChildren().add(questionNr);
